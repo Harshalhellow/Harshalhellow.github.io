@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Harshal Mishra</title>
-  <meta name="description" content="Explore my Python battle agent, machine learning research, full-stack volunteer platform and C++ projects, with links to the code.">
+  <meta name="description" content="Try Ask Harshal, explore my rail prediction and imaging projects, and review the code and tests for my Python battle agent.">
   <link rel="canonical" href="https://harshalhellow.github.io/projects.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Projects | Harshal Mishra">
-  <meta property="og:description" content="Explore my Python battle agent, machine learning research, full-stack volunteer platform and C++ projects, with links to the code.">
+  <meta property="og:description" content="Try Ask Harshal, explore my rail prediction and imaging projects, and review the code and tests for my Python battle agent.">
   <meta property="og:url" content="https://harshalhellow.github.io/projects.html">
   <meta property="og:image" content="https://harshalhellow.github.io/profile.jpg">
   <meta name="theme-color" content="#faf9f6">
@@ -30,6 +30,7 @@
         <a href="./#experience">Experience</a>
         <a href="./#skills">Skills</a>
         <a href="writings.html">Writing</a>
+        <a href="ask.html">Ask Harshal</a>
       </nav>
       <a class="button outline" href="resume.html">Résumé <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
     </div>
@@ -41,15 +42,45 @@
       <a class="link" href="https://github.com/Harshalhellow?tab=repositories">All repositories <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
     </div>
 
+    <article class="block project" id="ask">
+      <div class="art"><img src="assets/ask.svg" width="640" height="392" alt=""></div>
+      <div>
+        <p class="label">Portfolio assistant · Personal project</p>
+        <h2>Ask Harshal</h2>
+        <p>I built a chat interface for people who want to explore my work by asking questions. It remembers which project you’re discussing so you can follow up with “What was your role?”</p>
+        <p>The Python version sends portfolio facts and recent conversation history to OpenAI’s Responses API. If GPT is unavailable, it switches to prepared answers. The public demo uses that fallback entirely in your browser.</p>
+        <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Python</li><li>OpenAI API</li></ul>
+        <div class="actions">
+          <a class="link" href="ask.html">Try the demo <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
+          <a class="link" href="https://github.com/Harshalhellow/Harshalhellow.github.io/tree/main/ask">View demo code <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="block project" id="rail">
+      <div class="art"><img src="assets/rail.svg" width="640" height="392" alt=""></div>
+      <div>
+        <p class="label">Applied machine learning · Team of nine</p>
+        <h2>Rail break prediction</h2>
+        <p>Our team used historical rail and sensor data to identify sections of track at risk of breaking. Breaks were rare, so the team had to account for an imbalance between positive and negative examples.</p>
+        <h3 id="rail-method">My work on the pipeline</h3>
+        <p>I built separate Databricks stages for cleaning records, creating and selecting features, training models and submitting predictions to the leaderboard. We tracked runs in MLflow and used SHAP to see which features influenced predictions.</p>
+        <ul class="tags" aria-label="Technologies"><li>Python</li><li>SQL</li><li>PySpark</li><li>LightGBM</li><li>MLflow</li></ul>
+      </div>
+    </article>
+
     <article class="block project" id="showdown">
       <div class="art"><img src="assets/showdown.svg" width="640" height="392" alt=""></div>
       <div>
         <p class="label">Game AI</p>
         <h2>Pokémon Showdown AI</h2>
         <p>I built a Python agent that connects to a local Pokémon Showdown server over WebSockets. It tracks each battle and ranks available actions using type matchups and remaining health.</p>
-        <p>Each turn leaves a record of the options, scores and final choice. That makes it possible to trace a poor decision back to the rule that produced it. Tests cover forced switches and disabled moves.</p>
+        <p>I log each option, score and reason in JSONL so I can trace a poor decision back to the rule that produced it. The tests cover cases such as forced switches and disabled moves.</p>
         <ul class="tags" aria-label="Technologies"><li>Python</li><li>asyncio</li><li>WebSockets</li></ul>
-        <a class="link" href="https://github.com/Harshalhellow/pokemon-showdown-aibestai-/blob/main/src/agents/heuristic_agent.py">View agent code on GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+        <div class="actions">
+          <a class="link" href="https://github.com/Harshalhellow/pokemon-showdown-aibestai-/blob/main/src/agents/heuristic_agent.py">View agent code on GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+          <a class="link" href="https://github.com/Harshalhellow/pokemon-showdown-aibestai-/blob/main/tests/test_legal_actions.py">View tests <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+        </div>
       </div>
     </article>
 
@@ -82,7 +113,7 @@
       <div class="rows">
         <article id="sadtalker">
           <h3>SadTalker facial animation</h3>
-          <p>I compared a retrained model with the original SadTalker model to see how limited training data affected the expressions it generated.</p>
+          <p>I retrained SadTalker on a small dataset and compared it with the original model using the same monologue. The original model showed a wider range of expressions and better lip sync.</p>
           <div class="actions">
             <a class="link" href="writings.html#sadtalker">Read about the experiment <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
             <a class="link" href="https://github.com/Harshalhellow/Sadtalker-project">GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
@@ -104,7 +135,10 @@
 
   <footer class="wrap" id="contact">
     <div class="contact">
-      <h2>Get in touch<span class="accent">.</span></h2>
+      <div>
+        <h2>Get in touch<span class="accent">.</span></h2>
+        <p>Open to graduate roles in software engineering and applied AI.</p>
+      </div>
       <a class="contact-email" href="mailto:hmishra123456789@gmail.com">hmishra123456789@gmail.com <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
     </div>
     <div class="footer-row">

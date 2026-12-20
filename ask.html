@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask Harshal | Portfolio Assistant</title>
+  <meta name="description" content="Try my portfolio assistant in your browser. Explore my work at C3L, machine learning projects, software skills and education.">
+  <link rel="canonical" href="https://harshalhellow.github.io/ask.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ask Harshal | Portfolio Assistant">
+  <meta property="og:description" content="Try my portfolio assistant in your browser. Explore my work at C3L, machine learning projects, software skills and education.">
+  <meta property="og:url" content="https://harshalhellow.github.io/ask.html">
+  <meta property="og:image" content="https://harshalhellow.github.io/profile.jpg">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="nav.js"></script>
+  <link rel="stylesheet" href="ask/chat.css">
+  <script defer src="ask/portfolio.js"></script>
+  <script defer src="ask/answers.js"></script>
+  <script defer src="ask/chat.js"></script>
+</head>
+<body id="home">
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="./" aria-label="Harshal Mishra, home">HM<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>
+        Menu <span aria-hidden="true"></span>
+      </button>
+      <nav id="navigation" aria-label="Main">
+        <a href="projects.html">Projects</a>
+        <a href="./#experience">Experience</a>
+        <a href="./#skills">Skills</a>
+        <a href="writings.html">Writing</a>
+        <a href="ask.html" aria-current="page">Ask Harshal</a>
+      </nav>
+      <a class="button outline" href="resume.html">Résumé <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap">
+    <section class="assistant" aria-labelledby="ask-heading">
+      <div class="ask-intro">
+        <p class="label">Interactive project</p>
+        <h1 id="ask-heading">Ask Harshal<span class="accent">.</span></h1>
+        <p>Explore my work by asking about a project, a skill or my role on a team.</p>
+        <p>This demo matches questions to portfolio facts in your browser. It doesn’t send your questions to GPT or save your chat.</p>
+        <a class="link" href="projects.html#ask">How I built the GPT version <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
+      </div>
+      <noscript>Enable JavaScript for the interactive demo, or <a href="projects.html">browse my projects</a>.</noscript>
+      <div class="chat" hidden>
+        <div class="chat-header">
+          <span><img src="profile.webp" width="40" height="40" alt="">Portfolio assistant</span>
+          <button id="reset" type="button" hidden>New chat</button>
+        </div>
+        <div class="starters">
+          <h2>Try a question</h2>
+          <div class="suggestions">
+            <button type="button">What did Harshal ship at C3L?</button>
+            <button type="button">Which projects use machine learning?</button>
+            <button type="button">What did Harshal build in Python?</button>
+            <button type="button">How does Ask Harshal work?</button>
+          </div>
+        </div>
+        <div class="history" role="log" aria-label="Conversation" aria-live="polite" tabindex="0" hidden></div>
+        <div class="followups suggestions"></div>
+        <form id="ask-form">
+          <input type="text" id="question" maxlength="600" placeholder="Ask about Harshal’s work…" aria-label="Ask about Harshal’s work" autocomplete="off" required>
+          <button type="submit" aria-label="Send question" disabled><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap" id="contact">
+    <div class="contact">
+      <div>
+        <h2>Get in touch<span class="accent">.</span></h2>
+        <p>Open to graduate roles in software engineering and applied AI.</p>
+      </div>
+      <a class="contact-email" href="mailto:hmishra123456789@gmail.com">hmishra123456789@gmail.com <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+    </div>
+    <div class="footer-row">
+      <span>© 2026 Harshal Mishra</span>
+      <div class="actions">
+        <a class="social" href="https://github.com/Harshalhellow"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#github"></use></svg> GitHub</a>
+        <a class="social" href="https://www.linkedin.com/in/harshal-mishra-507b77187/"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#linkedin"></use></svg> LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

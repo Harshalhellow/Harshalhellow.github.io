@@ -1,0 +1,92 @@
+/* Browser assistant */
+.assistant {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  align-items: start;
+  gap: 7%;
+  padding: clamp(52px, 6vw, 96px) 0;
+}
+.ask-intro h1 { font-size: clamp(2.4rem, 5vw, 4.25rem); margin: 12px 0 20px; }
+.ask-intro h1 + p { color: var(--ink); font-weight: 500; font-size: 1.25rem; line-height: 1.45; }
+.ask-intro p + p { margin: 22px 0 14px; }
+.assistant noscript a { text-decoration: underline; }
+.chat {
+  padding: 26px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 12px 42px #28251f08;
+  min-width: 0;
+}
+.chat button, .chat input { color: inherit; font: inherit; background: none; border: 0; padding: 0; }
+.chat button { cursor: pointer; }
+.chat-header, .chat-header span, .starters button, #ask-form { display: flex; align-items: center; gap: 12px; }
+.chat-header, .starters button { justify-content: space-between; }
+.chat-header { font-weight: 650; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.chat-header img { width: 38px; border-radius: 50%; }
+.chat-header button { color: var(--link); font-size: .9rem; white-space: nowrap; }
+.starters { padding: 26px 0; }
+.starters h2 { font-size: 1.5rem; margin-bottom: 16px; }
+.suggestions button {
+  padding: 11px 14px;
+  text-align: left;
+  font-weight: 500;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.suggestions button:hover, .suggestions button:focus-visible { background: var(--paper); border-color: var(--ink); }
+.starters button { width: 100%; margin-top: 9px; }
+.starters button::after { content: "↗"; color: var(--link); font-size: 1.2rem; line-height: 1; }
+#ask-form { padding: 7px 7px 7px 17px; border: 1px solid #93948d; border-radius: 30px; }
+#ask-form:focus-within { outline: 2px solid var(--ink); outline-offset: 1px; }
+#ask-form input { width: 100%; min-width: 0; outline: none; }
+#ask-form input::placeholder { color: #666760; }
+#ask-form button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+}
+#ask-form button:hover { background: var(--link); }
+#ask-form button:disabled { background: #e5e4df; color: var(--body); cursor: default; }
+.history { overflow-y: auto; max-height: min(46dvh, 440px); overflow-wrap: anywhere; }
+.history section { padding: 20px 8px 22px 0; }
+.history section + section { border-top: 1px solid var(--line); }
+.history h2 {
+  font-size: 1rem;
+  line-height: 1.45;
+  font-weight: 550;
+  letter-spacing: 0;
+  margin: 0 0 18px auto;
+  width: fit-content;
+  max-width: 90%;
+  background: #ffebe1;
+  border-radius: 14px 14px 2px 14px;
+  padding: 10px 16px;
+}
+.history p { white-space: pre-line; color: var(--ink); }
+.history a { color: var(--link); text-decoration: underline; font-weight: 600; font-size: .925rem; display: inline-block; margin: 10px 18px 4px 0; }
+.followups:not(:empty) { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0 20px; }
+.followups button { font-size: .875rem; padding: 8px 11px; }
+@media (max-width: 900px) {
+  .assistant { grid-template-columns: 1fr; gap: 24px; max-width: 640px; margin: auto; padding-block: 34px; }
+  .ask-intro .label, .ask-intro h1 + p { display: none; }
+  .ask-intro h1 { margin: 0; }
+  .ask-intro p + p { margin: 12px 0 6px; font-size: .95rem; }
+  .history { max-height: 45dvh; }
+}
+@media (max-width: 520px) {
+  .chat { padding: 16px; border-radius: 16px; }
+  .chat-header { font-size: .94rem; padding-bottom: 14px; }
+  .chat-header img { width: 30px; }
+  .chat-header span { gap: 7px; }
+  .starters { padding-block: 18px; }
+  .starters h2 { font-size: 1.25rem; }
+  .starters button { font-size: .94rem; padding: 10px; }
+  .followups button { font-size: .83rem; }
+  #ask-form { padding-left: 13px; gap: 4px; }
+}

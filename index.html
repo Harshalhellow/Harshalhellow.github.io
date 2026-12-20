@@ -30,6 +30,7 @@
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="writings.html">Writing</a>
+        <a href="ask.html">Ask Harshal</a>
       </nav>
       <a class="button outline" href="resume.html">Résumé <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
     </div>
@@ -44,9 +45,10 @@
         </div>
         <h1 id="intro">Harshal Mishra<span class="accent">.</span></h1>
         <p class="role">Software developer &amp; ML researcher</p>
-        <p class="summary">I built features for C3L’s AI teaching platform with Django and JavaScript. At Adelaide University, I’m researching whether CT scans can show if colon cancer has spread.</p>
+        <p class="summary">At <a href="#chatmate">C3L</a>, I used Django and JavaScript to give educators control over student uploads and word limits. My Honours research asks whether AI can spot the spread of colon cancer on CT scans.</p>
         <div class="actions">
-          <a class="button" href="mailto:hmishra123456789@gmail.com"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#email"></use></svg> Get in touch</a>
+          <a class="button" href="resume.pdf" download="Harshal-Mishra-Resume.pdf"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#download"></use></svg> Download résumé</a>
+          <a class="social" href="mailto:hmishra123456789@gmail.com"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#email"></use></svg> Email</a>
           <a class="social" href="https://github.com/Harshalhellow"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#github"></use></svg> GitHub</a>
           <a class="social" href="https://www.linkedin.com/in/harshal-mishra-507b77187/"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#linkedin"></use></svg> LinkedIn</a>
         </div>
@@ -73,22 +75,25 @@
       </div>
       <div class="project-grid">
         <article class="card">
+          <div class="art"><img src="assets/ask.svg" width="640" height="392" alt=""></div>
+          <h3><a href="projects.html#ask">Ask Harshal <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a></h3>
+          <p>I built a portfolio assistant with an optional GPT backend. Try the browser demo with a question about my work.</p>
+          <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Python</li><li>OpenAI API</li></ul>
+          <a class="link card-link" href="ask.html">Try the demo <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
+        </article>
+        <article class="card">
+          <div class="art"><img src="assets/rail.svg" width="640" height="392" alt=""></div>
+          <h3><a href="projects.html#rail">Rail break prediction <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a></h3>
+          <p>I built data pipelines for a nine-person team predicting which sections of railway track were at risk of breaking.</p>
+          <ul class="tags" aria-label="Technologies"><li>Databricks</li><li>PySpark</li><li>LightGBM</li></ul>
+          <a class="link card-link" href="projects.html#rail-method">How the pipeline works <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
+        </article>
+        <article class="card">
           <div class="art"><img src="assets/showdown.svg" width="640" height="392" alt=""></div>
           <h3><a href="projects.html#showdown">Pokémon Showdown AI <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a></h3>
-          <p>A battle agent that scores legal moves and switches, then logs why it chose each action.</p>
+          <p>I built a battle agent that ranks legal moves and records its reasoning so I can trace mistakes back to individual rules.</p>
           <ul class="tags" aria-label="Technologies"><li>Python</li><li>asyncio</li><li>WebSockets</li></ul>
-        </article>
-        <article class="card">
-          <div class="art"><img src="assets/imaging.svg" width="640" height="392" alt=""></div>
-          <h3><a href="projects.html#imaging">AI for colon cancer staging <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a></h3>
-          <p>My Honours research explores whether CT scans can reveal lymph node involvement before surgery.</p>
-          <ul class="tags" aria-label="Technologies"><li>PyTorch</li><li>Python</li><li>Swin Transformer</li></ul>
-        </article>
-        <article class="card">
-          <div class="art"><img src="assets/volunteers.svg" width="640" height="392" alt=""></div>
-          <h3><a href="projects.html#volunteers">Volunteer platform <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a></h3>
-          <p>A web app where volunteers find community groups and organisers publish events and updates.</p>
-          <ul class="tags" aria-label="Technologies"><li>Vue.js</li><li>Express.js</li><li>MySQL</li></ul>
+          <a class="link card-link" href="https://github.com/Harshalhellow/pokemon-showdown-aibestai-/blob/main/src/agents/heuristic_agent.py">View agent code <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
         </article>
       </div>
     </section>
@@ -96,22 +101,26 @@
     <section class="block split" id="experience">
       <h2>Experience <br>&amp; education</h2>
       <div class="rows">
+        <article id="chatmate">
+          <div class="row-head">
+            <h3>Assistant Researcher &amp; Software Developer</h3>
+            <span class="date">2025 – 2026</span>
+          </div>
+          <p class="org">C3L · Chatmate</p>
+          <p>I delivered new features and production fixes across 10+ tickets for Chatmate, an AI teaching platform.</p>
+          <ul class="highlights">
+            <li>Built controls for word limits, attachments and task complexity, from the JavaScript interface to Django and the database migrations.</li>
+            <li>Preserved filters and the current page after an edit so administrators could keep working through a list without starting over.</li>
+          </ul>
+        </article>
         <article>
           <div class="row-head">
             <h3>Honours in Machine Learning &amp; AI</h3>
             <span class="date">2026</span>
           </div>
           <p class="org">Adelaide University</p>
-          <p>I’m investigating how well models trained on one set of CT scans predict lymph node involvement in a separate patient group.</p>
+          <p>I’m exploring whether a Swin Transformer trained on one patient group can predict lymph node involvement from CT scans of a different group.</p>
           <a class="link" href="writings.html#research">Research overview <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
-        </article>
-        <article>
-          <div class="row-head">
-            <h3>Assistant Researcher &amp; Software Developer</h3>
-            <span class="date">2025 – 2026</span>
-          </div>
-          <p class="org">C3L · Chatmate</p>
-          <p>I shipped features that let educators control student attachments and set word limits in Chatmate. I also fixed interface issues using Django and JavaScript.</p>
         </article>
         <article>
           <div class="row-head">
@@ -119,7 +128,8 @@
             <span class="date">2025</span>
           </div>
           <p class="org">University of Adelaide</p>
-          <p>I focused on artificial intelligence, including a project comparing facial animations from two versions of the SadTalker model.</p>
+          <p>I focused on artificial intelligence and compared a pretrained model with one I retrained for facial animation.</p>
+          <a class="link" href="writings.html#sadtalker">See the comparison <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
         </article>
       </div>
     </section>
@@ -128,16 +138,19 @@
       <h2>Technical skills</h2>
       <dl class="skills rows">
         <div><dt>Languages</dt><dd>Python, C++, JavaScript, SQL</dd></div>
-        <div><dt>Machine learning</dt><dd>PyTorch, OpenCV, NumPy, CUDA</dd></div>
+        <div><dt>Machine learning</dt><dd>PyTorch, scikit-learn, LightGBM, OpenCV, CUDA</dd></div>
         <div><dt>Web development</dt><dd>Django, Vue.js, Node.js, Express.js, HTML, CSS</dd></div>
-        <div><dt>Data &amp; tools</dt><dd>MySQL, Git, WebSockets, Google Colab</dd></div>
+        <div><dt>Data &amp; tools</dt><dd>Databricks, PySpark, MLflow, Pandas, NumPy, MySQL, Git</dd></div>
       </dl>
     </section>
   </main>
 
   <footer class="wrap" id="contact">
     <div class="contact">
-      <h2>Get in touch<span class="accent">.</span></h2>
+      <div>
+        <h2>Get in touch<span class="accent">.</span></h2>
+        <p>Open to graduate roles in software engineering and applied AI.</p>
+      </div>
       <a class="contact-email" href="mailto:hmishra123456789@gmail.com">hmishra123456789@gmail.com <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
     </div>
     <div class="footer-row">

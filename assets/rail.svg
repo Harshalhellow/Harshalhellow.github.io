@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 392" fill="none">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#624caf" opacity=".15"/>
+    </pattern>
+    <g id="tie" stroke="#282438" stroke-width="3.5">
+      <path d="M-98-32v-8l28-14L98 32v8L70 54Z" fill="#7667ba"/>
+      <path d="M-98-40l28-14L98 32 70 46Z" fill="#b1a3ed"/>
+    </g>
+    <g id="rail" stroke="#282438" stroke-width="3.5" stroke-linejoin="round">
+      <path d="M-137 68v-15L122-80l15 7v15L-122 75Z" fill="#7667ba"/>
+      <path d="M-137 53 122-80l15 7L-122 60Z" fill="#fffaf2"/>
+      <path d="M-122 60v15"/>
+    </g>
+  </defs>
+  <path fill="#e0dbff" d="M0 0h640v392H0z"/>
+  <path fill="url(#grid)" d="M0 0h640v392H0z"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(318 225)">
+      <use href="#tie" x="115" y="-59"/><use href="#tie" x="69" y="-35"/>
+      <use href="#tie" x="23" y="-12"/><use href="#tie" x="-23" y="12"/>
+      <use href="#tie" x="-69" y="35"/><use href="#tie" x="-115" y="59"/>
+      <use href="#rail" x="-58" y="-30"/><use href="#rail" x="58" y="30"/>
+    </g>
+    <g stroke="#282438" stroke-width="4">
+      <path d="M401 165v67m-15-8 15 8 15-8" stroke-dasharray="5 7"/>
+      <circle cx="401" cy="232" r="9" fill="#ff8151"/>
+      <rect x="145" y="55" width="264" height="119" rx="21" fill="#8372da"/>
+      <rect x="137" y="46" width="264" height="119" rx="21" fill="#fffaf2"/>
+      <path d="M159 109h29l9-15 14 30 16-29 13 14h18l12-42 22 80 17-53 9 15h59" stroke="#da502e" stroke-width="6"/>
+      <path d="M467 70q25 1 30 26m-31-42q40 1 48 40m-49-9q12 1 16 13"/>
+      <circle cx="465" cy="102" r="5" fill="#29253a"/>
+      <path d="M118 182v15m-7.5-7.5h15M504 270v20m-10-10h20" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

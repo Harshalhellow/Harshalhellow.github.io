@@ -1,22 +1,16 @@
-# Harshal Mishra — Portfolio
+# Harshal Mishra
 
-A lightweight static portfolio showcasing my software-development experience,
-machine-learning research, selected projects and technical writing.
+[harshalhellow.github.io](https://harshalhellow.github.io/) is the primary portfolio. GitHub Pages serves these static files from the repository root. The [older site](https://github.com/Harshalhellow/harshal.github.io) forwards existing links here.
 
-## Local preview
+## Preview
 
-From the repository root, run:
+Run `python -m http.server 8000` in this directory and open [localhost:8000](http://localhost:8000/). No package installation or build is required.
 
-```bash
-python3 -m http.server 8000
-```
+## Content
 
-Then open `http://localhost:8000`.
+- `index.html` introduces Harshal and lists selected work, experience and skills.
+- `projects.html` links the portfolio entries to their code or research. Keep the section IDs in sync with the homepage.
+- `writings.html` links to the two original university papers.
+- `resume.html` is the editable résumé. To refresh `resume.pdf`, print that page from Chrome on A4 at 100% with headers and footers off. Check it fits on one page and refresh the legacy download as well.
 
-## Structure
-
-- `index.html` — introduction, selected work, experience and skills
-- `projects.html` — personal software projects
-- `writings.html` — reports and research
-- `resume.html` — embedded and downloadable résumé
-- `styles.css` — shared responsive design system
+The pages share `styles.css`, `nav.js` and local assets. The font is [DM Sans](https://github.com/googlefonts/dm-fonts), distributed under the [SIL Open Font License](assets/OFL.txt). The mobile navigation also works without JavaScript.

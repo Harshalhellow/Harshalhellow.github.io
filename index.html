@@ -1,259 +1,152 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Harshal Mishra | Software Developer</title>
-    <meta
-      name="description"
-      content="Harshal Mishra is an Adelaide-based software developer and ML/AI Honours researcher building practical software and applied AI systems."
-    />
-    <meta name="theme-color" content="#fffdfa" />
-    <meta property="og:title" content="Harshal Mishra | Software Developer" />
-    <meta
-      property="og:description"
-      content="Software developer and ML/AI Honours researcher working across education technology, medical AI and full-stack development."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://harshalhellow.github.io/" />
-    <meta
-      property="og:image"
-      content="https://harshalhellow.github.io/profile.jpg"
-    />
-    <link rel="canonical" href="https://harshalhellow.github.io/" />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harshal Mishra | Software Developer &amp; ML Researcher</title>
+  <meta name="description" content="Adelaide-based software developer and machine learning researcher. Explore my work in education technology, medical imaging and full-stack development.">
+  <link rel="canonical" href="https://harshalhellow.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Harshal Mishra | Software Developer &amp; ML Researcher">
+  <meta property="og:description" content="Adelaide-based software developer and machine learning researcher. Explore my work in education technology, medical imaging and full-stack development.">
+  <meta property="og:url" content="https://harshalhellow.github.io/">
+  <meta property="og:image" content="https://harshalhellow.github.io/profile.jpg">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="nav.js"></script>
+</head>
+<body id="home">
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#home" aria-label="Harshal Mishra, home">HM<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>
+        Menu <span aria-hidden="true"></span>
+      </button>
+      <nav id="navigation" aria-label="Main">
+        <a href="#work">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="writings.html">Writing</a>
+      </nav>
+      <a class="button outline" href="resume.html">Résumé <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+    </div>
+  </header>
 
-    <header class="site-header">
-      <div class="container nav-container">
-        <a class="brand" href="index.html" aria-label="Harshal Mishra, home">
-          Harshal Mishra
-        </a>
-        <nav aria-label="Primary navigation">
-          <ul>
-            <li><a href="#work">Work</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="resume.html">Résumé</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-
-    <main id="main-content">
-      <section id="home" class="home-section hero-section">
-        <div class="container home-container">
-          <div class="home-text">
-            <p class="eyebrow">
-              Computer Science graduate · ML &amp; AI Honours researcher
-            </p>
-            <h1>Software developer building practical, human-centred systems with AI.</h1>
-            <p class="hero-summary">
-              Hi, I’m Harshal. I build practical software and apply machine learning
-              to real-world problems—from education technology to deep learning for
-              preoperative colon-cancer staging.
-            </p>
-            <div class="hero-actions">
-              <a href="#work" class="btn">View selected work</a>
-              <a href="resume.html" class="btn btn-secondary">View résumé</a>
-            </div>
-            <div class="hero-links">
-              <a
-                href="https://github.com/Harshalhellow"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub</a
-              >
-              <a
-                href="https://www.linkedin.com/in/harshal-mishra-507b77187/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >LinkedIn</a
-              >
-            </div>
-          </div>
-
-          <figure class="home-image">
-            <img
-              src="profile.webp"
-              width="720"
-              height="720"
-              alt="Portrait of Harshal Mishra"
-            />
-            <figcaption>Adelaide, Australia · Open to graduate opportunities</figcaption>
-          </figure>
+  <main id="main-content" class="wrap">
+    <section class="hero" id="about" aria-labelledby="intro">
+      <div class="intro">
+        <div class="meta">
+          <span class="availability">Open to graduate roles</span>
+          <span class="location"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#pin"></use></svg> Adelaide, Australia</span>
         </div>
-      </section>
-
-      <section id="work" class="portfolio-section">
-        <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow">Selected work</p>
-            <h2>Work that connects software with real-world problems.</h2>
-            <p>
-              A selection of professional, research and full-stack projects that
-              demonstrate how I approach useful, maintainable software.
-            </p>
-          </div>
-
-          <div class="project-grid">
-            <article class="work-card">
-              <p class="card-label">Professional experience</p>
-              <h3>C3L Chatmate</h3>
-              <p>
-                Shipped features for an educational AI platform, including student
-                attachment controls, word-count constraints and interface reliability
-                improvements.
-              </p>
-              <ul class="tag-list">
-                <li>Django</li>
-                <li>JavaScript</li>
-                <li>Product development</li>
-              </ul>
-            </article>
-
-            <article class="work-card featured-card">
-              <p class="card-label">Honours research · In progress</p>
-              <h3>AI for colon-cancer staging</h3>
-              <p>
-                Investigating deep learning and external validation for preoperative
-                lymph-node metastasis prediction using staging CT scans.
-              </p>
-              <ul class="tag-list">
-                <li>Python</li>
-                <li>PyTorch</li>
-                <li>Medical imaging</li>
-                <li>Swin Transformer</li>
-              </ul>
-            </article>
-
-            <article class="work-card">
-              <p class="card-label">Full-stack project</p>
-              <h3>Volunteer management platform</h3>
-              <p>
-                Built a responsive platform with authentication, events, email
-                functionality and administrative dashboards for connecting volunteers
-                with community opportunities.
-              </p>
-              <ul class="tag-list">
-                <li>Vue.js</li>
-                <li>Express.js</li>
-                <li>MongoDB</li>
-              </ul>
-              <a
-                class="card-link"
-                href="https://github.com/Harshalhellow/VolunteeringWebsite"
-                target="_blank"
-                rel="noopener noreferrer"
-                >View repository <span aria-hidden="true">↗</span></a
-              >
-            </article>
-          </div>
-
-          <a class="text-link" href="projects.html">
-            Explore all projects <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </section>
-
-      <section id="experience" class="portfolio-section section-muted">
-        <div class="container split-layout">
-          <div class="section-heading">
-            <p class="eyebrow">Experience</p>
-            <h2>Learning by building, researching and collaborating.</h2>
-            <p>
-              My experience spans production software, applied machine learning and
-              team-based university projects.
-            </p>
-          </div>
-
-          <div class="timeline">
-            <article class="timeline-item">
-              <p class="timeline-date">2026–Present</p>
-              <h3>Honours in Machine Learning and AI</h3>
-              <p>Adelaide University · Medical AI research</p>
-            </article>
-            <article class="timeline-item">
-              <p class="timeline-date">2025–2026</p>
-              <h3>Assistant Researcher · Software Developer</h3>
-              <p>C3L · Educational technology</p>
-            </article>
-            <article class="timeline-item">
-              <p class="timeline-date">Completed 2025</p>
-              <h3>Bachelor of Computer Science (Advanced)</h3>
-              <p>University of Adelaide · Artificial intelligence</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="about" class="portfolio-section">
-        <div class="container about-layout">
-          <div class="section-heading">
-            <p class="eyebrow">About</p>
-            <h2>Curious about the technical details and the people using them.</h2>
-          </div>
-          <div class="about-copy">
-            <p>
-              I enjoy understanding how systems work, turning ambiguous problems into
-              practical steps and seeing a feature become useful to real people. I’m
-              particularly interested in software engineering, applied AI and projects
-              where reliable implementation matters as much as the model.
-            </p>
-            <dl class="skills-list">
-              <div>
-                <dt>Languages</dt>
-                <dd>Python · C++ · JavaScript · SQL</dd>
-              </div>
-              <div>
-                <dt>Frameworks</dt>
-                <dd>Django · Vue.js · Express.js · PyTorch</dd>
-              </div>
-              <div>
-                <dt>Focus</dt>
-                <dd>Software engineering · Machine learning · Web development</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      <section class="contact-section" aria-labelledby="contact-heading">
-        <div class="container contact-card">
-          <div>
-            <p class="eyebrow">Get in touch</p>
-            <h2 id="contact-heading">Interested in working together?</h2>
-            <p>
-              I’m open to graduate software engineering and applied AI opportunities.
-            </p>
-          </div>
-          <a class="btn" href="mailto:hmishra123456789@gmail.com">Send me an email</a>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="container footer-container">
-        <p>© 2026 Harshal Mishra. Designed and built in Adelaide.</p>
-        <div class="footer-links">
-          <a href="mailto:hmishra123456789@gmail.com">Email</a>
-          <a href="writings.html">Writing</a>
-          <a
-            href="https://github.com/Harshalhellow"
-            target="_blank"
-            rel="noopener noreferrer"
-            >GitHub</a
-          >
-          <a
-            href="https://www.linkedin.com/in/harshal-mishra-507b77187/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >LinkedIn</a
-          >
+        <h1 id="intro">Harshal Mishra<span class="accent">.</span></h1>
+        <p class="role">Software developer &amp; ML researcher</p>
+        <p class="summary">I built features for C3L’s AI teaching platform with Django and JavaScript. At Adelaide University, I’m researching whether CT scans can show if colon cancer has spread.</p>
+        <div class="actions">
+          <a class="button" href="mailto:hmishra123456789@gmail.com"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#email"></use></svg> Get in touch</a>
+          <a class="social" href="https://github.com/Harshalhellow"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#github"></use></svg> GitHub</a>
+          <a class="social" href="https://www.linkedin.com/in/harshal-mishra-507b77187/"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#linkedin"></use></svg> LinkedIn</a>
         </div>
       </div>
-    </footer>
-  </body>
+      <div class="portrait">
+        <svg class="orbit" viewBox="0 0 440 400" aria-hidden="true">
+          <ellipse cx="220" cy="200" rx="231" ry="121" transform="rotate(-28 220 200)"/>
+        </svg>
+        <img src="profile.webp" width="720" height="720" alt="Harshal Mishra" fetchpriority="high">
+        <svg class="orbit front" viewBox="0 0 440 400" aria-hidden="true">
+          <g transform="rotate(-28 220 200)">
+            <path d="M-11 200a231 121 0 0 0 462 0"/>
+            <circle cx="22" cy="262" r="8"/>
+          </g>
+          <path class="burst" d="M373 20v70m-35-35h70m-60-25 50 50m0-50-50 50"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="block" id="work" aria-labelledby="projects">
+      <div class="heading">
+        <h2 id="projects">Selected projects</h2>
+        <a class="link" href="projects.html">All projects <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
+      </div>
+      <div class="project-grid">
+        <article class="card">
+          <div class="art"><img src="assets/showdown.svg" width="640" height="392" alt=""></div>
+          <h3><a href="projects.html#showdown">Pokémon Showdown AI <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a></h3>
+          <p>A battle agent that scores legal moves and switches, then logs why it chose each action.</p>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>asyncio</li><li>WebSockets</li></ul>
+        </article>
+        <article class="card">
+          <div class="art"><img src="assets/imaging.svg" width="640" height="392" alt=""></div>
+          <h3><a href="projects.html#imaging">AI for colon cancer staging <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a></h3>
+          <p>My Honours research explores whether CT scans can reveal lymph node involvement before surgery.</p>
+          <ul class="tags" aria-label="Technologies"><li>PyTorch</li><li>Python</li><li>Swin Transformer</li></ul>
+        </article>
+        <article class="card">
+          <div class="art"><img src="assets/volunteers.svg" width="640" height="392" alt=""></div>
+          <h3><a href="projects.html#volunteers">Volunteer platform <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a></h3>
+          <p>A web app where volunteers find community groups and organisers publish events and updates.</p>
+          <ul class="tags" aria-label="Technologies"><li>Vue.js</li><li>Express.js</li><li>MySQL</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="block split" id="experience">
+      <h2>Experience <br>&amp; education</h2>
+      <div class="rows">
+        <article>
+          <div class="row-head">
+            <h3>Honours in Machine Learning &amp; AI</h3>
+            <span class="date">2026</span>
+          </div>
+          <p class="org">Adelaide University</p>
+          <p>I’m investigating how well models trained on one set of CT scans predict lymph node involvement in a separate patient group.</p>
+          <a class="link" href="writings.html#research">Research overview <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
+        </article>
+        <article>
+          <div class="row-head">
+            <h3>Assistant Researcher &amp; Software Developer</h3>
+            <span class="date">2025 – 2026</span>
+          </div>
+          <p class="org">C3L · Chatmate</p>
+          <p>I shipped features that let educators control student attachments and set word limits in Chatmate. I also fixed interface issues using Django and JavaScript.</p>
+        </article>
+        <article>
+          <div class="row-head">
+            <h3>Bachelor of Computer Science (Advanced)</h3>
+            <span class="date">2025</span>
+          </div>
+          <p class="org">University of Adelaide</p>
+          <p>I focused on artificial intelligence, including a project comparing facial animations from two versions of the SadTalker model.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block split" id="skills">
+      <h2>Technical skills</h2>
+      <dl class="skills rows">
+        <div><dt>Languages</dt><dd>Python, C++, JavaScript, SQL</dd></div>
+        <div><dt>Machine learning</dt><dd>PyTorch, OpenCV, NumPy, CUDA</dd></div>
+        <div><dt>Web development</dt><dd>Django, Vue.js, Node.js, Express.js, HTML, CSS</dd></div>
+        <div><dt>Data &amp; tools</dt><dd>MySQL, Git, WebSockets, Google Colab</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="wrap" id="contact">
+    <div class="contact">
+      <h2>Get in touch<span class="accent">.</span></h2>
+      <a class="contact-email" href="mailto:hmishra123456789@gmail.com">hmishra123456789@gmail.com <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+    </div>
+    <div class="footer-row">
+      <span>© 2026 Harshal Mishra</span>
+      <div class="actions">
+        <a class="social" href="https://github.com/Harshalhellow"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#github"></use></svg> GitHub</a>
+        <a class="social" href="https://www.linkedin.com/in/harshal-mishra-507b77187/"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#linkedin"></use></svg> LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
 </html>

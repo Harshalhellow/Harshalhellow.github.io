@@ -1,118 +1,89 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Writing and Research | Harshal Mishra</title>
-    <meta
-      name="description"
-      content="Technical writing and research by Harshal Mishra across artificial intelligence, game development and medical imaging."
-    />
-    <meta name="theme-color" content="#fffdfa" />
-    <link rel="canonical" href="https://harshalhellow.github.io/writings.html" />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing &amp; Research | Harshal Mishra</title>
+  <meta name="description" content="My Honours research on CT imaging and reports on facial animation, SadTalker and emotional expression in AI game characters.">
+  <link rel="canonical" href="https://harshalhellow.github.io/writings.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Writing &amp; Research | Harshal Mishra">
+  <meta property="og:description" content="My Honours research on CT imaging and reports on facial animation, SadTalker and emotional expression in AI game characters.">
+  <meta property="og:url" content="https://harshalhellow.github.io/writings.html">
+  <meta property="og:image" content="https://harshalhellow.github.io/profile.jpg">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="nav.js"></script>
+</head>
+<body id="home">
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="./" aria-label="Harshal Mishra, home">HM<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>
+        Menu <span aria-hidden="true"></span>
+      </button>
+      <nav id="navigation" aria-label="Main">
+        <a href="projects.html">Projects</a>
+        <a href="./#experience">Experience</a>
+        <a href="./#skills">Skills</a>
+        <a href="writings.html" aria-current="page">Writing</a>
+      </nav>
+      <a class="button outline" href="resume.html">Résumé <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+    </div>
+  </header>
 
-    <header class="site-header">
-      <div class="container nav-container">
-        <a class="brand" href="index.html" aria-label="Harshal Mishra, home">
-          Harshal Mishra
-        </a>
-        <nav aria-label="Primary navigation">
-          <ul>
-            <li><a href="index.html#work">Work</a></li>
-            <li><a href="index.html#experience">Experience</a></li>
-            <li><a href="index.html#about">About</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="resume.html">Résumé</a></li>
-          </ul>
-        </nav>
+  <main id="main-content" class="wrap">
+    <div class="page-heading">
+      <h1>Writing &amp; research<span class="accent">.</span></h1>
+    </div>
+
+    <section class="block split reading" id="research">
+      <p class="label">Honours research · 2026</p>
+      <div>
+        <h2>Predicting lymph node involvement from CT scans</h2>
+        <p>My Honours project at Adelaide University asks whether a model can use a CT scan taken before surgery to predict if colon cancer has spread to nearby lymph nodes.</p>
+        <p>I’m exploring Swin Transformers in PyTorch. One question is how the model performs on a separate patient cohort. This external validation tests whether what the model learns carries over to new data.</p>
+        <a class="link" href="mailto:hmishra123456789@gmail.com?subject=Honours%20research">Ask me about this research <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#email"></use></svg></a>
       </div>
-    </header>
+    </section>
 
-    <main id="main-content">
-      <section class="page-hero">
-        <div class="container page-heading">
-          <p class="eyebrow">Writing and research</p>
-          <h1>Exploring how intelligent systems behave and create value.</h1>
-          <p>
-            Literature reviews, technical reports and ongoing research covering
-            machine learning, interactive systems and medical imaging.
-          </p>
-        </div>
-      </section>
-
-      <section class="page-section" aria-label="Writing list">
-        <div class="container content-grid">
-          <article class="writing-item">
-            <p class="card-label">Literature review</p>
-            <h3>Enhancing AI NPC Reactions</h3>
-            <p>
-              Reviews approaches for making non-player characters more reactive and
-              adaptive, including the practical challenges of producing convincing
-              behaviour in real time.
-            </p>
-            <a
-              class="card-link"
-              href="Literature%20review.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Read the review <span aria-hidden="true">↗</span></a
-            >
-          </article>
-
-          <article class="writing-item">
-            <p class="card-label">Machine-learning project report</p>
-            <h3>Improving SadTalker for Non-Human Faces</h3>
-            <p>
-              Documents an experiment retraining SadTalker to better recognise and
-              animate non-human faces, with the goal of producing more flexible facial
-              animation.
-            </p>
-            <a
-              class="card-link"
-              href="report.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Read the report <span aria-hidden="true">↗</span></a
-            >
-          </article>
-
-          <article class="writing-item featured-card">
-            <p class="card-label">Current Honours research · In progress</p>
-            <h3>Deep Learning for Preoperative Lymph-Node Prediction</h3>
-            <p>
-              Investigating contrast-enhanced staging CT, external validation and
-              modern deep-learning architectures for predicting lymph-node metastasis
-              in colon cancer.
-            </p>
-          </article>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="container footer-container">
-        <p>© 2026 Harshal Mishra. Designed and built in Adelaide.</p>
-        <div class="footer-links">
-          <a href="mailto:hmishra123456789@gmail.com">Email</a>
-          <a href="writings.html" aria-current="page">Writing</a>
-          <a
-            href="https://github.com/Harshalhellow"
-            target="_blank"
-            rel="noopener noreferrer"
-            >GitHub</a
-          >
-          <a
-            href="https://www.linkedin.com/in/harshal-mishra-507b77187/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >LinkedIn</a
-          >
+    <article class="block split reading" id="sadtalker">
+      <p class="label">Technical report · 3 pages</p>
+      <div>
+        <h2>Training SadTalker for facial animation</h2>
+        <p>How much can a small training set change a model’s ability to convey emotion? I retrained SadTalker and compared its animations with those from the pretrained model. The report examines the limits of the training data and how to evaluate facial expressions.</p>
+        <div class="actions">
+          <a class="link" href="report.pdf">Read the report (PDF) <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+          <a class="link" href="https://github.com/Harshalhellow/Sadtalker-project">GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
         </div>
       </div>
-    </footer>
-  </body>
+    </article>
+
+    <article class="block split reading">
+      <p class="label">Literature review · 3 pages</p>
+      <div>
+        <h2>Emotional nuance in AI game characters</h2>
+        <p>What makes a character’s reaction feel believable? I reviewed how non-player characters express emotion, where existing approaches fall short and how training data affects the subtlety of facial animation.</p>
+        <a class="link" href="Literature%20review.pdf">Read the review (PDF) <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap" id="contact">
+    <div class="contact">
+      <h2>Get in touch<span class="accent">.</span></h2>
+      <a class="contact-email" href="mailto:hmishra123456789@gmail.com">hmishra123456789@gmail.com <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+    </div>
+    <div class="footer-row">
+      <span>© 2026 Harshal Mishra</span>
+      <div class="actions">
+        <a class="social" href="https://github.com/Harshalhellow"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#github"></use></svg> GitHub</a>
+        <a class="social" href="https://www.linkedin.com/in/harshal-mishra-507b77187/"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#linkedin"></use></svg> LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
 </html>

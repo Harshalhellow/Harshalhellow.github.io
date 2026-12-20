@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 392" fill="none">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#287768" opacity=".14"/>
+    </pattern>
+    <path id="spark" d="M0-20Q1-1 16 0 1 1 0 20-1 1-16 0-1-1 0-20Z"/>
+    <g id="person" stroke-width="3.5">
+      <path d="M-24 20q0-19 24-19t24 19Q0 37-24 20Z"/>
+      <circle cy="-9" r="13" fill="#fff6dc"/>
+    </g>
+  </defs>
+  <path fill="#cceadf" d="M0 0h640v392H0z"/>
+  <path fill="url(#grid)" d="M0 0h640v392H0z"/>
+  <g stroke="#202f2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
+    <path d="M525 62v18m-9-9h18M134 282v15m-7.5-7.5h15" stroke-width="3"/>
+    <g fill="#fffbee" stroke-width="3.4">
+      <use href="#spark" x="104" y="109"/><use href="#spark" x="553" y="140"/>
+    </g>
+    <g transform="rotate(-7 302 194)">
+      <rect x="158" y="96" width="333" height="228" rx="19" fill="#298060" stroke="none" opacity=".22"/>
+      <rect x="150" y="84" width="333" height="228" rx="19" fill="#33846b"/>
+      <rect x="143" y="76" width="333" height="228" rx="19" fill="#fffcf1"/>
+      <path d="M143 122V95q0-19 19-19h295q19 0 19 19v27z" fill="#49be93"/>
+      <g fill="#fffbea" stroke-width="3">
+        <circle cx="168" cy="99" r="6"/><circle cx="189" cy="99" r="6"/><circle cx="210" cy="99" r="6"/>
+        <rect x="242" y="92" width="208" height="14" rx="7"/>
+      </g>
+      <rect x="165" y="147" width="117" height="130" rx="11" fill="#e0f4e9" stroke-width="3.5"/>
+      <use href="#person" x="199" y="207" fill="#ffe4ae"/>
+      <use href="#person" x="248" y="207" fill="#ffe4ae"/>
+      <use href="#person" transform="translate(223 212) scale(1.4)" fill="#ff9661"/>
+      <path d="M308 162h108" stroke-width="11"/>
+      <path d="M307 190h139m-139 19h106" stroke-width="6"/>
+      <rect x="306" y="238" width="73" height="29" rx="14" fill="#49be93" stroke-width="3.5"/>
+    </g>
+    <g transform="translate(464 260) rotate(11)">
+      <path d="M-52-34a63 63 0 1 1 23 90l-37 9 9-37a63 63 0 0 1 5-62Z" fill="#ffc784"/>
+      <path d="M0 33c-10-9-36-26-36-45 0-24 24-28 36-9 12-19 36-15 36 9 0 19-26 36-36 45Z" fill="#fc7851"/>
+    </g>
+  </g>
+</svg>

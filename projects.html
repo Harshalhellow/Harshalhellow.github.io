@@ -1,142 +1,119 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Projects | Harshal Mishra</title>
-    <meta
-      name="description"
-      content="Selected software engineering, full-stack development and artificial intelligence projects by Harshal Mishra."
-    />
-    <meta name="theme-color" content="#fffdfa" />
-    <link rel="canonical" href="https://harshalhellow.github.io/projects.html" />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Harshal Mishra</title>
+  <meta name="description" content="Explore my Python battle agent, machine learning research, full-stack volunteer platform and C++ projects, with links to the code.">
+  <link rel="canonical" href="https://harshalhellow.github.io/projects.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projects | Harshal Mishra">
+  <meta property="og:description" content="Explore my Python battle agent, machine learning research, full-stack volunteer platform and C++ projects, with links to the code.">
+  <meta property="og:url" content="https://harshalhellow.github.io/projects.html">
+  <meta property="og:image" content="https://harshalhellow.github.io/profile.jpg">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="nav.js"></script>
+</head>
+<body id="home">
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="./" aria-label="Harshal Mishra, home">HM<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>
+        Menu <span aria-hidden="true"></span>
+      </button>
+      <nav id="navigation" aria-label="Main">
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="./#experience">Experience</a>
+        <a href="./#skills">Skills</a>
+        <a href="writings.html">Writing</a>
+      </nav>
+      <a class="button outline" href="resume.html">Résumé <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+    </div>
+  </header>
 
-    <header class="site-header">
-      <div class="container nav-container">
-        <a class="brand" href="index.html" aria-label="Harshal Mishra, home">
-          Harshal Mishra
-        </a>
-        <nav aria-label="Primary navigation">
-          <ul>
-            <li><a href="index.html#work">Work</a></li>
-            <li><a href="index.html#experience">Experience</a></li>
-            <li><a href="index.html#about">About</a></li>
-            <li><a href="projects.html" aria-current="page">Projects</a></li>
-            <li><a href="resume.html">Résumé</a></li>
-          </ul>
-        </nav>
+  <main id="main-content" class="wrap">
+    <div class="page-heading">
+      <h1>Projects<span class="accent">.</span></h1>
+      <a class="link" href="https://github.com/Harshalhellow?tab=repositories">All repositories <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+    </div>
+
+    <article class="block project" id="showdown">
+      <div class="art"><img src="assets/showdown.svg" width="640" height="392" alt=""></div>
+      <div>
+        <p class="label">Game AI</p>
+        <h2>Pokémon Showdown AI</h2>
+        <p>I built a Python agent that connects to a local Pokémon Showdown server over WebSockets. It tracks each battle and ranks available actions using type matchups and remaining health.</p>
+        <p>Each turn leaves a record of the options, scores and final choice. That makes it possible to trace a poor decision back to the rule that produced it. Tests cover forced switches and disabled moves.</p>
+        <ul class="tags" aria-label="Technologies"><li>Python</li><li>asyncio</li><li>WebSockets</li></ul>
+        <a class="link" href="https://github.com/Harshalhellow/pokemon-showdown-aibestai-/blob/main/src/agents/heuristic_agent.py">View agent code on GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
       </div>
-    </header>
+    </article>
 
-    <main id="main-content">
-      <section class="page-hero">
-        <div class="container page-heading">
-          <p class="eyebrow">Project archive</p>
-          <h1>Projects built to explore, learn and solve problems.</h1>
-          <p>
-            These projects span full-stack development, object-oriented C++ and
-            evolutionary algorithms. Each one helped me strengthen a different part of
-            the software-development process.
-          </p>
-        </div>
-      </section>
-
-      <section class="page-section" aria-label="Project list">
-        <div class="container content-grid">
-          <article class="project">
-            <p class="card-label">Full-stack web application</p>
-            <h3>Volunteer management platform</h3>
-            <p>
-              Built a responsive platform for connecting volunteers with community
-              opportunities, including Google Sign-In, authentication, events, email
-              functionality and administrative dashboards.
-            </p>
-            <ul class="tag-list">
-              <li>Vue.js</li>
-              <li>Express.js</li>
-              <li>MongoDB</li>
-              <li>Responsive CSS</li>
-            </ul>
-            <a
-              class="card-link"
-              href="https://github.com/Harshalhellow/VolunteeringWebsite"
-              target="_blank"
-              rel="noopener noreferrer"
-              >View repository <span aria-hidden="true">↗</span></a
-            >
-          </article>
-
-          <article class="project">
-            <p class="card-label">C++ game development</p>
-            <h3>Farming Simulator</h3>
-            <p>
-              Developed a 2D farming game using object-oriented design and SFML,
-              building gameplay, resource and rendering systems while practising
-              maintainable C++ structure.
-            </p>
-            <ul class="tag-list">
-              <li>C++</li>
-              <li>SFML</li>
-              <li>Object-oriented design</li>
-            </ul>
-            <a
-              class="card-link"
-              href="https://github.com/Harshalhellow/Farming-Simulator-Game-"
-              target="_blank"
-              rel="noopener noreferrer"
-              >View repository <span aria-hidden="true">↗</span></a
-            >
-          </article>
-
-          <article class="project">
-            <p class="card-label">Artificial intelligence experiment</p>
-            <h3>2048 Genetic Algorithm</h3>
-            <p>
-              Explored evolutionary optimisation by representing, evaluating and
-              iterating candidate strategies for the game 2048, with a focus on
-              fitness design and algorithm tuning.
-            </p>
-            <ul class="tag-list">
-              <li>Genetic algorithms</li>
-              <li>Optimisation</li>
-              <li>Simulation</li>
-            </ul>
-            <a
-              class="card-link"
-              href="https://github.com/Harshalhellow/GenticAlgorithim2048"
-              target="_blank"
-              rel="noopener noreferrer"
-              >View repository <span aria-hidden="true">↗</span></a
-            >
-          </article>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="container footer-container">
-        <p>© 2026 Harshal Mishra. Designed and built in Adelaide.</p>
-        <div class="footer-links">
-          <a href="mailto:hmishra123456789@gmail.com">Email</a>
-          <a href="writings.html">Writing</a>
-          <a
-            href="https://github.com/Harshalhellow"
-            target="_blank"
-            rel="noopener noreferrer"
-            >GitHub</a
-          >
-          <a
-            href="https://www.linkedin.com/in/harshal-mishra-507b77187/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >LinkedIn</a
-          >
-        </div>
+    <article class="block project" id="imaging">
+      <div class="art"><img src="assets/imaging.svg" width="640" height="392" alt=""></div>
+      <div>
+        <p class="label">Honours research</p>
+        <h2>AI for colon cancer staging</h2>
+        <p>Can a deep learning model predict whether colon cancer has spread to nearby lymph nodes using a preoperative CT scan? This is the question behind my Honours research at Adelaide University.</p>
+        <p>I’m studying Swin Transformer models in PyTorch and how to evaluate their predictions on scans from a separate patient cohort.</p>
+        <ul class="tags" aria-label="Technologies"><li>PyTorch</li><li>Python</li><li>Swin Transformer</li></ul>
+        <a class="link" href="writings.html#research">Research overview <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
       </div>
-    </footer>
-  </body>
+    </article>
+
+    <article class="block project" id="volunteers">
+      <div class="art"><img src="assets/volunteers.svg" width="640" height="392" alt=""></div>
+      <div>
+        <p class="label">Full-stack development</p>
+        <h2>Volunteer platform</h2>
+        <p>I helped build a platform where volunteers sign in with Google, find community groups and browse events. Organisers can post updates and create events from a dashboard.</p>
+        <p>The Vue.js interface calls an Express API that stores group memberships, posts and notification preferences in MySQL.</p>
+        <ul class="tags" aria-label="Technologies"><li>Vue.js</li><li>Express.js</li><li>MySQL</li></ul>
+        <a class="link" href="https://github.com/Harshalhellow/VolunteeringWebsite">View code on GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+      </div>
+    </article>
+
+    <section class="block split">
+      <h2>More projects</h2>
+      <div class="rows">
+        <article id="sadtalker">
+          <h3>SadTalker facial animation</h3>
+          <p>I compared a retrained model with the original SadTalker model to see how limited training data affected the expressions it generated.</p>
+          <div class="actions">
+            <a class="link" href="writings.html#sadtalker">Read about the experiment <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
+            <a class="link" href="https://github.com/Harshalhellow/Sadtalker-project">GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+          </div>
+        </article>
+        <article id="farming">
+          <h3>Farming simulator</h3>
+          <p>I used C++ and SFML to build a 2D game where players plant and harvest crops, manage their inventory and sell produce. Player actions trigger events that update the farm and inventory.</p>
+          <a class="link" href="https://github.com/Harshalhellow/Farming-Simulator-Game-">View code on GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+        </article>
+        <article id="2048">
+          <h3>2048 move evaluator</h3>
+          <p>For this C++ prototype, I simulated each legal move and scored the resulting board with a set of weights. The agent compares the scores to pick a direction.</p>
+          <a class="link" href="https://github.com/Harshalhellow/GenticAlgorithim2048">View code on GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap" id="contact">
+    <div class="contact">
+      <h2>Get in touch<span class="accent">.</span></h2>
+      <a class="contact-email" href="mailto:hmishra123456789@gmail.com">hmishra123456789@gmail.com <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+    </div>
+    <div class="footer-row">
+      <span>© 2026 Harshal Mishra</span>
+      <div class="actions">
+        <a class="social" href="https://github.com/Harshalhellow"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#github"></use></svg> GitHub</a>
+        <a class="social" href="https://www.linkedin.com/in/harshal-mishra-507b77187/"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#linkedin"></use></svg> LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
 </html>

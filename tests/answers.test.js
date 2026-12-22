@@ -64,3 +64,15 @@ test('unavailable personal details, unsupported performance figures and unknown 
   assert.match(ask('What is its win rate?', 'showdown').text, /doesn’t report/);
   assert.match(ask('Does Harshal fly helicopters?').text, /couldn’t match/);
 });
+
+test('visitors can launch each browser demo from chat and follow up about it', () => {
+  const demos = ask('Which projects can I try here?');
+  assert.deepEqual(Object.values(demos.links), ['projects.html#rail-demo', 'battle.html', 'volunteer.html', 'games.html#farming', 'games.html#tiles']);
+  assert.deepEqual(Object.values(ask('What can I play?').links), ['battle.html', 'games.html#farming', 'games.html#tiles']);
+  for (const { id, demo } of data.projects.filter(p => p.demo)) {
+    const reply = ask(demo.label);
+    assert.equal(reply.topic, id);
+    assert.equal(reply.links[demo.label], demo.path);
+    assert.equal(ask('Can I try it?', id).links[demo.label], demo.path);
+  }
+});

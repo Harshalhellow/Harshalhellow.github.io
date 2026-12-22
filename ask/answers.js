@@ -10,7 +10,7 @@ function portfolioAnswer(data, question, previous = null) {
   const byId = id => projects.find(p => p.id === id);
   const contact = { 'Contact Harshal': links.Contact, LinkedIn: links.LinkedIn };
   const resume = { 'View résumé': links.Résumé };
-  const starters = ['What did Harshal ship at C3L?', 'Which projects use machine learning?', 'What did he study?'];
+  const starters = ['What can I play?', 'Which projects use machine learning?', 'What did he study?'];
   const result = (text, urls = {}, prompts = starters, topic = null) =>
     ({ text, links: urls, prompts, topic });
   const followups = ['What was his role?', 'What tools did he use?', 'How does it work?'];
@@ -37,9 +37,10 @@ function portfolioAnswer(data, question, previous = null) {
   const metrics = asks(/\b(accuracy|auc|win rate|won|awards?|benchmark|metrics?|how many users|how much|f1|leaderboard rank|high score|results|outcomes?)\b/);
   const explicit = projects.filter(p => contains(p.title) || p.aliases.some(contains));
   const last = byId(previous);
+  const demoLinks = items => Object.fromEntries(items.filter(p => p.demo).map(p => [p.demo.label, p.demo.path]));
 
   function answerProject(p, focus = true) {
-    const urls = { [p.id === 'chatmate' ? 'View experience' : 'View project']: p.url };
+    const urls = { ...demoLinks([p]), [p.id === 'chatmate' ? 'View experience' : 'View project']: p.url };
     if (p.code) urls[p.id === 'ask' ? 'View demo code' : 'View code'] = p.code;
     let text = p.summary + ' ' + p.details;
     let omit = -1;
@@ -68,11 +69,19 @@ function portfolioAnswer(data, question, previous = null) {
     if (items.length === 1) return answerProject(items[0], false);
     // Keep broad queries scannable while preserving every matching project name.
     const text = items.map(p => '• ' + p.title + (items.length > 4 ? ' (' + p.category + ')' : ' — ' + p.summary)).join('\n');
-    return result(text, { 'All projects': links.Projects }, items.slice(0, 3).map(p => 'Tell me about ' + p.title));
+    return result(text, { ...demoLinks(items), 'All projects': links.Projects }, items.slice(0, 3).map(p => 'Tell me about ' + p.title));
   }
 
   if (explicit.length > 1) return list(explicit);
   if (explicit.length) return answerProject(explicit[0]);
+  if (asks(/\b(play|playable|try|demos?|interactive)\b/)) {
+    if (last && asks(/\b(it|this|that|the game)\b/)) return answerProject(last);
+    const games = asks(/\b(play|playable|games?)\b/);
+    return result('Challenge the battle bot, grow and sell crops in Market garden or compare moves in Crop slide.' +
+      (games ? '' : ' You can also organise a volunteer event or see how a risk threshold changes rail alerts.'),
+      demoLinks(projects.filter(p => !games || p.category.startsWith('Game'))),
+      ['How does the bot work?', 'Tell me about Market garden', 'How does Crop slide score moves?']);
+  }
   if (!last && asks(/\b(how does this work|how do you work|how are you built|are you ai)\b/))
     return answerProject(byId('ask'));
   if (asks(/\b(research|researching|currently working|working on now|current work|current project|what is (he|harshal) working on)\b/))

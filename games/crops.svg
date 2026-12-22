@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="Seed" viewBox="0 0 80 80">
+    <g stroke="#243927" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#e19b52" d="M27 31c7-7 24-10 35-9 0 11-2 26-10 35-9 10-21 9-27 1-7-8-6-19 2-27Z"/>
+      <path fill="#fed98a" stroke="none" d="M29 34c7-6 18-9 29-10-14 20-18 17-29 32-7-6-6-16 0-22Z"/>
+      <path fill="none" stroke="#fffbdb" stroke-width="5" d="M32 40q4-6 11-7"/>
+    </g>
+  </symbol>
+  <symbol id="Sprout" viewBox="0 0 80 80">
+    <g stroke="#243927" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#88bf56" d="M39 43Q12 52 8 24q24-6 31 19Z"/>
+      <path fill="#b7dd65" d="M41 35Q41 8 72 12 70 39 41 35Z"/>
+      <path fill="none" d="M40 62v-9q0-10-19-20m19 20q-1-23 17-30"/>
+      <path fill="#ba7e4e" d="M15 68q4-11 15-9 9-11 20 0 11-2 15 9Z"/>
+    </g>
+  </symbol>
+  <symbol id="Radish" viewBox="0 0 80 80">
+    <g stroke="#243927" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#9ad462" d="M40 36Q30 22 36 12T48 6q10 3 3 15 9-12 16-5t-5 12Z"/>
+      <path fill="#63ad60" d="M39 39Q8 29 14 18q3-7 11-3 7-9 12 3Z"/>
+      <path fill="#fc6870" d="M16 43c2-15 15-19 28-14 13-3 25 9 18 24-4 10-17 12-24 19-12-12-25-14-22-29Z"/>
+      <path fill="#fff3de" stroke="none" d="M19 51c8 3 16 3 22 1 8-3 14-4 20-3-3 11-15 12-23 21-6-7-15-10-19-19Z"/>
+      <path fill="none" stroke="#ffdad0" stroke-width="5" d="M26 43q0-5 7-7"/>
+      <path fill="none" d="M38 72q-2 4-8 2"/>
+    </g>
+  </symbol>
+  <symbol id="Carrot" viewBox="0 0 80 80">
+    <g stroke="#243927" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#88bf56" d="M44 32Q31 9 40 7q8-3 10 11Q58 0 65 6q6 5-6 18 14-4 15 3 0 10-25 10Z"/>
+      <path fill="#ff9848" d="M31 29c10-10 19-5 25 2q12 10-4 22T13 72q-11 0 18-43Z"/>
+      <path fill="#f26928" stroke="none" d="M14 70q33-23 44-35 7 10-15 22T14 70"/>
+      <path fill="none" d="m26 37 8 6m14 12-6-6m-23 3 4 3"/>
+      <path fill="none" stroke="#ffda92" stroke-width="5" d="M37 32q4-3 8-1"/>
+    </g>
+  </symbol>
+  <symbol id="Pumpkin" viewBox="0 0 80 80">
+    <g stroke="#243927" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#9ad462" d="M43 32Q36 9 15 13q1 21 28 19Z"/>
+      <path fill="#64944b" d="M35 31q1-15 10-23l9 3Q42 21 45 33Z"/>
+      <path fill="#ed7335" d="M39 28C-5 7-7 76 30 66l14-4c37 22 39-53 5-36Z"/>
+      <ellipse cx="40" cy="47" rx="18" ry="23" fill="#ffad39"/>
+      <path fill="none" stroke="#ffdc7b" stroke-width="5" d="M31 43q1-9 7-11"/>
+    </g>
+  </symbol>
+  <symbol id="Plant" viewBox="0 0 80 80">
+    <circle cx="40" cy="40" r="21" fill="#ffedca" stroke="#503b23" stroke-width="3"/>
+    <path stroke="#503b23" stroke-width="4" stroke-linecap="round" d="M40 30v20M30 40h20"/>
+  </symbol>
+</svg>

@@ -4,18 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Harshal Mishra</title>
-  <meta name="description" content="Try Ask Harshal, explore my rail prediction and imaging projects, and review the code and tests for my Python battle agent.">
+  <meta name="description" content="Chat with my portfolio assistant, challenge my battle bot, play two games and try the volunteer platform in your browser.">
   <link rel="canonical" href="https://harshalhellow.github.io/projects.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Projects | Harshal Mishra">
-  <meta property="og:description" content="Try Ask Harshal, explore my rail prediction and imaging projects, and review the code and tests for my Python battle agent.">
+  <meta property="og:description" content="Chat with my portfolio assistant, challenge my battle bot, play two games and try the volunteer platform in your browser.">
   <meta property="og:url" content="https://harshalhellow.github.io/projects.html">
   <meta property="og:image" content="https://harshalhellow.github.io/profile.jpg">
   <meta name="theme-color" content="#faf9f6">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="rail/demo.css">
   <script defer src="nav.js"></script>
+  <script defer src="rail/demo.js"></script>
 </head>
 <body id="home">
   <a class="skip" href="#main-content">Skip to content</a>
@@ -42,16 +44,25 @@
       <a class="link" href="https://github.com/Harshalhellow?tab=repositories">All repositories <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
     </div>
 
+    <section class="try-links" aria-labelledby="demos">
+      <h2 id="demos">Try it here</h2>
+      <a href="ask.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chat"></use></svg>Ask Harshal</a>
+      <a href="battle.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bot"></use></svg>Battle the bot</a>
+      <a href="volunteer.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#group"></use></svg>Volunteer platform</a>
+      <a href="games.html#farming"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sprout"></use></svg>Market garden</a>
+      <a href="games.html#tiles"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tiles"></use></svg>Crop slide</a>
+      <a href="#rail-demo"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#signal"></use></svg>Rail alerts</a>
+    </section>
     <article class="block project" id="ask">
       <div class="art"><img src="assets/ask.svg" width="640" height="392" alt=""></div>
       <div>
         <p class="label">Portfolio assistant · Personal project</p>
         <h2>Ask Harshal</h2>
-        <p>I built a chat interface for people who want to explore my work by asking questions. It remembers which project you’re discussing so you can follow up with “What was your role?”</p>
-        <p>The Python version sends portfolio facts and recent conversation history to OpenAI’s Responses API. If GPT is unavailable, it switches to prepared answers. The public demo uses that fallback entirely in your browser.</p>
+        <p>I built a chat interface for people who want to explore my work by asking questions. It remembers which project you’re discussing so you can follow up with “What was Harshal’s role?”</p>
+        <p>The Python version uses OpenAI’s Responses API. I also built a version that can use a language model in the browser. When AI is unavailable, it matches questions to the same public facts and links.</p>
         <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Python</li><li>OpenAI API</li></ul>
         <div class="actions">
-          <a class="link" href="ask.html">Try the demo <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
+          <a class="link launch" href="ask.html">Start a chat <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
           <a class="link" href="https://github.com/Harshalhellow/Harshalhellow.github.io/tree/main/ask">View demo code <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
         </div>
       </div>
@@ -59,7 +70,7 @@
 
     <article class="block project" id="rail">
       <div class="art"><img src="assets/rail.svg" width="640" height="392" alt=""></div>
-      <div>
+      <div class="rail-copy">
         <p class="label">Applied machine learning · Team of nine</p>
         <h2>Rail break prediction</h2>
         <p>Our team used historical rail and sensor data to identify sections of track at risk of breaking. Breaks were rare, so the team had to account for an imbalance between positive and negative examples.</p>
@@ -67,6 +78,16 @@
         <p>I built separate Databricks stages for cleaning records, creating and selecting features, training models and submitting predictions to the leaderboard. We tracked runs in MLflow and used SHAP to see which features influenced predictions.</p>
         <ul class="tags" aria-label="Technologies"><li>Python</li><li>SQL</li><li>PySpark</li><li>LightGBM</li><li>MLflow</li></ul>
       </div>
+      <section id="rail-demo" aria-labelledby="rail-label" hidden>
+        <h3><label id="rail-label" for="rail-threshold">Alert threshold</label><span id="rail-value" aria-hidden="true"></span></h3>
+        <p id="rail-example">In this fictional example, 3 of 100 track sections break. Move the slider to flag risk scores at or above the threshold.</p>
+        <input id="rail-threshold" type="range" min="0" max="100" value="50" aria-describedby="rail-example">
+        <dl aria-live="polite" aria-atomic="true">
+          <div><dt>Breaks found</dt><dd><b id="rail-found"></b> / 3</dd></div>
+          <div><dt>Breaks missed</dt><dd><b id="rail-missed"></b> / 3</dd></div>
+          <div><dt>False alarms</dt><dd><b id="rail-false"></b> / 97</dd></div>
+        </dl>
+      </section>
     </article>
 
     <article class="block project" id="showdown">
@@ -75,10 +96,11 @@
         <p class="label">Game AI</p>
         <h2>Pokémon Showdown AI</h2>
         <p>I built a Python agent that connects to a local Pokémon Showdown server over WebSockets. It tracks each battle and ranks available actions using type matchups and remaining health.</p>
-        <p>I log each option, score and reason in JSONL so I can trace a poor decision back to the rule that produced it. The tests cover cases such as forced switches and disabled moves.</p>
+        <p>The agent logs each score and reason in JSONL. Try its scoring rules in a three-on-three robot battle, then inspect the options it considered on each turn.</p>
         <ul class="tags" aria-label="Technologies"><li>Python</li><li>asyncio</li><li>WebSockets</li></ul>
         <div class="actions">
-          <a class="link" href="https://github.com/Harshalhellow/pokemon-showdown-aibestai-/blob/main/src/agents/heuristic_agent.py">View agent code on GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+          <a class="link launch" href="battle.html">Play against the bot <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
+          <a class="link" href="https://github.com/Harshalhellow/pokemon-showdown-aibestai-/blob/main/src/agents/heuristic_agent.py">View agent code <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
           <a class="link" href="https://github.com/Harshalhellow/pokemon-showdown-aibestai-/blob/main/tests/test_legal_actions.py">View tests <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
         </div>
       </div>
@@ -104,7 +126,10 @@
         <p>I helped build a platform where volunteers sign in with Google, find community groups and browse events. Organisers can post updates and create events from a dashboard.</p>
         <p>The Vue.js interface calls an Express API that stores group memberships, posts and notification preferences in MySQL.</p>
         <ul class="tags" aria-label="Technologies"><li>Vue.js</li><li>Express.js</li><li>MySQL</li></ul>
-        <a class="link" href="https://github.com/Harshalhellow/VolunteeringWebsite">View code on GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+        <div class="actions">
+          <a class="link launch" href="volunteer.html">Try both roles <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
+          <a class="link" href="https://github.com/Harshalhellow/VolunteeringWebsite">View code on GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+        </div>
       </div>
     </article>
 
@@ -122,12 +147,18 @@
         <article id="farming">
           <h3>Farming simulator</h3>
           <p>I used C++ and SFML to build a 2D game where players plant and harvest crops, manage their inventory and sell produce. Player actions trigger events that update the farm and inventory.</p>
-          <a class="link" href="https://github.com/Harshalhellow/Farming-Simulator-Game-">View code on GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+          <div class="actions">
+            <a class="link launch" href="games.html#farming">Play Market garden <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
+            <a class="link" href="https://github.com/Harshalhellow/Farming-Simulator-Game-">View code on GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+          </div>
         </article>
         <article id="2048">
           <h3>2048 move evaluator</h3>
           <p>For this C++ prototype, I simulated each legal move and scored the resulting board with a set of weights. The agent compares the scores to pick a direction.</p>
-          <a class="link" href="https://github.com/Harshalhellow/GenticAlgorithim2048">View code on GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+          <div class="actions">
+            <a class="link launch" href="games.html#tiles">Play Crop slide <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
+            <a class="link" href="https://github.com/Harshalhellow/GenticAlgorithim2048">View code on GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+          </div>
         </article>
       </div>
     </section>

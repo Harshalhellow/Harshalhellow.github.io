@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Battle the bot | Harshal Mishra</title>
+  <meta name="description" content="Challenge the scoring rules from my Pokémon Showdown AI in a three-on-three robot battle. See how the bot ranks each move.">
+  <link rel="canonical" href="https://harshalhellow.github.io/battle.html">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="battle/game.css">
+  <script defer src="nav.js"></script>
+  <script defer src="battle/engine.js"></script>
+  <script defer src="battle/game.js"></script>
+</head>
+<body id="home">
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="./" aria-label="Harshal Mishra, home">HM<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>
+        Menu <span aria-hidden="true"></span>
+      </button>
+      <nav id="navigation" aria-label="Main">
+        <a href="projects.html">Projects</a>
+        <a href="./#experience">Experience</a>
+        <a href="./#skills">Skills</a>
+        <a href="writings.html">Writing</a>
+        <a href="ask.html">Ask Harshal</a>
+      </nav>
+      <a class="button outline" href="resume.html">Résumé <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap">
+    <header class="battle-intro">
+      <h1>Battle the bot<span class="accent">.</span></h1>
+      <p>This three-on-three robot battle uses scoring rules from my <a href="projects.html#showdown">Pokémon Showdown AI</a>. The whole match runs in your browser.</p>
+    </header>
+    <noscript>Enable JavaScript to play, or <a class="link" href="projects.html#showdown">read about the agent</a>.</noscript>
+    <div class="battle" hidden>
+      <section aria-label="Robot battle">
+        <div class="battle-bar">
+          <h2 id="turn"></h2>
+          <button id="restart" type="button">Restart</button>
+        </div>
+        <div class="arena">
+          <div id="you" class="team"></div>
+          <svg class="bolt" aria-hidden="true" viewBox="0 0 52 70">
+            <path d="M35 3 4 39h17l-5 28 32-38H31Z" fill="#ffca5d" stroke="#28251f" stroke-width="3.5" stroke-linejoin="round"/>
+          </svg>
+          <div id="bot" class="team"></div>
+        </div>
+        <p id="report" role="status" aria-atomic="true"></p>
+        <div class="battle-bar">
+          <h3 id="next"></h3>
+          <span id="order"></span>
+        </div>
+        <div id="controls" role="group" aria-labelledby="next"></div>
+      </section>
+      <aside aria-label="Bot decisions and rules">
+        <div class="battle-bar">
+          <h2>Inside the bot</h2>
+          <select id="history" aria-label="Review the bot’s decision" hidden></select>
+        </div>
+        <div id="analysis">
+          <p>The bot scores its options before it sees your choice. Play a turn to reveal what it picked and why.</p>
+        </div>
+        <section class="guide">
+          <h3>How to play</h3>
+          <p>Knock out all three rivals. If you reach the end of turn 20, the team with more total HP wins.</p>
+          <p><strong>Fire beats Grass, Grass beats Water, and Water beats Fire.</strong> Damage previews assume the bot stays in.</p>
+          <p>Switches go first, then Quick jab. Ties alternate each turn. Each robot can repair once. Replacing a knocked-out robot is free.</p>
+        </section>
+        <a class="link" href="https://github.com/Harshalhellow/pokemon-showdown-aibestai-/blob/main/src/agents/heuristic_agent.py">View the Python agent <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="wrap" id="contact">
+    <div class="contact">
+      <div>
+        <h2>Get in touch<span class="accent">.</span></h2>
+        <p>Open to graduate roles in software engineering and applied AI.</p>
+      </div>
+      <a class="contact-email" href="mailto:hmishra123456789@gmail.com">hmishra123456789@gmail.com <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+    </div>
+    <div class="footer-row">
+      <span>© 2026 Harshal Mishra</span>
+      <div class="actions">
+        <a class="social" href="https://github.com/Harshalhellow"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#github"></use></svg> GitHub</a>
+        <a class="social" href="https://www.linkedin.com/in/harshal-mishra-507b77187/"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#linkedin"></use></svg> LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

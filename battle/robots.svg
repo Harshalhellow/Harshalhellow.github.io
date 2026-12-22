@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <g id="eyes">
+      <rect x="62" y="58" width="74" height="35" rx="16" fill="#242431"/>
+      <path d="M71 71q2-6 9-6h12" stroke="#5e5d66" stroke-width="3"/>
+      <path d="M94 72v9m25-9v9" stroke="#ffffe9" stroke-width="7"/>
+    </g>
+    <g id="feet" fill="#53505a">
+      <path d="m63 100-10 22 25 2 7-21m26-2 2 21h24l-7-21"/>
+      <path d="M50 125q0-11 10-11h15q10 0 10 11zm59 0q0-11 10-11h11q11 0 11 11z"/>
+    </g>
+  </defs>
+  <symbol id="Kiln" viewBox="0 0 180 140">
+    <g stroke="#28251f" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round" fill="#ff7041">
+      <use href="#feet"/>
+      <path d="M57 101 24 94l7-9-19-14 15-4-3-15 39 18" fill="#ffcb50"/>
+      <path d="M64 72 50 24l32 16c2-12 12-23 29-32-2 10 0 19 5 25l18-9-5 36" fill="#ffcb50"/>
+      <path d="M81 57q-5-11-14-18l23 8 9-16 6 19 14-6-1 15" fill="#ff7041" stroke="none"/>
+      <path d="M41 85 70 50q8-9 25-9h11q21 0 30 16l15 29q10 25-17 25H62q-34 0-21-26Z"/>
+      <path d="M56 78 75 55q5-6 16-6h16" fill="none" stroke="#ffb488" stroke-width="5"/>
+      <use href="#eyes"/>
+      <path d="M90 101h27m-75-7h19"/>
+      <path d="M32 78h18q8 0 8 8v13q0 7-8 7H32q-8 0-8-7V86q0-8 8-8Z"/>
+      <circle cx="41" cy="92" r="7" fill="#ffcb50"/>
+      <path d="M151 50v-8m-4 4h8M31 36l4 4" fill="none"/>
+    </g>
+  </symbol>
+  <symbol id="Rill" viewBox="0 0 180 140">
+    <g stroke="#28251f" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round" fill="#59b6e5">
+      <use href="#feet"/>
+      <path d="M42 64V39h22V26h17v13h24V27h17v30" fill="#53505a"/>
+      <circle cx="72" cy="23" r="10" fill="#b6edfa"/>
+      <circle cx="114" cy="26" r="7" fill="#b6edfa"/>
+      <path d="M46 69Q11 33 20 73q-10 36 27 9"/>
+      <rect x="35" y="40" width="120" height="73" rx="35"/>
+      <path d="M48 60q8-12 23-12h30" stroke="#b6edfa" fill="none" stroke-width="5"/>
+      <path d="M43 98h104q-9 15-32 15H75q-20 0-32-15Z" fill="#b6edfa"/>
+      <use href="#eyes"/>
+      <path d="M52 88q-28-4-29 19 23 8 29-19Z" fill="#b6edfa"/>
+      <circle cx="147" cy="32" r="6" fill="#fff9e6"/>
+      <circle cx="158" cy="14" r="3" fill="#fff9e6"/>
+      <path d="M60 70h-9m9 9h-9"/>
+    </g>
+  </symbol>
+  <symbol id="Fern" viewBox="0 0 180 140">
+    <g stroke="#28251f" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round" fill="#7dcc89">
+      <use href="#feet"/>
+      <path d="M88 49Q68 58 50 17q34-2 38 32ZM89 47Q89 7 133 8q-13 39-44 39Z"/>
+      <path d="M68 29q18 14 23 24 2-14 22-30" fill="none"/>
+      <path d="M56 89Q28 53 17 73q16 0 9 10-17 21 24 24Z"/>
+      <path d="M154 71q8-3 14 1-10 5-7 22 1 12-29 12"/>
+      <path d="M44 56h104l-11 48q-2 9-12 9H67q-11 0-14-12Z" fill="#4ca573"/>
+      <rect x="37" y="42" width="120" height="56" rx="15"/>
+      <path d="M45 57q1-7 8-7h50" stroke="#c5eca4" fill="none" stroke-width="5"/>
+      <use href="#eyes"/>
+      <circle cx="41" cy="77" r="14" fill="#c5eca4"/>
+      <path d="M41 72v10m-5-5h10m37 28h28M30 29v10m-5-5h10"/>
+    </g>
+  </symbol>
+</svg>

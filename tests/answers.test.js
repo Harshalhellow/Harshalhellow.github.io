@@ -50,7 +50,8 @@ test('aliases, skill search, team roles and education stay distinct', () => {
   assert.match(ask('Python projects').text, /Pokémon Showdown/);
   assert.match(ask('What tools did he use on rail?').text, /MLflow/);
   assert.match(ask('Which database does the volunteering site use?').text, /MySQL/);
-  assert.match(ask('Which projects use C++?').text, /Farming simulator.*2048 move evaluator/s);
+  assert.match(ask('Which projects use C++?').text, /Farming simulator.*2048 genetic algorithm/s);
+  assert.match(ask('How does the genetic algorithm work?').text, /crossover and mutation/);
   assert.match(ask('Where did he study?').text, /University of Adelaide/);
   assert.match(ask('Tell me about his AI research.').text, /CT scans/);
   assert.match(ask('Tell me about teamwork.').text, /nine-person team.*Volunteer platform/s);
@@ -67,8 +68,8 @@ test('unavailable personal details, unsupported performance figures and unknown 
 
 test('visitors can launch each browser demo from chat and follow up about it', () => {
   const demos = ask('Which projects can I try here?');
-  assert.deepEqual(Object.values(demos.links), ['projects.html#rail-demo', 'battle.html', 'volunteer.html', 'games.html#farming', 'games.html#tiles']);
-  assert.deepEqual(Object.values(ask('What can I play?').links), ['battle.html', 'games.html#farming', 'games.html#tiles']);
+  assert.deepEqual(Object.values(demos.links), ['projects.html#rail-demo', 'battle.html', 'volunteer.html', 'games.html#farming', '2048.html', 'games.html#tiles']);
+  assert.deepEqual(Object.values(ask('What can I play?').links), ['battle.html', 'games.html#farming', '2048.html', 'games.html#tiles']);
   for (const { id, demo } of data.projects.filter(p => p.demo)) {
     const reply = ask(demo.label);
     assert.equal(reply.topic, id);

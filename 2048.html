@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Train a 2048 bot | Harshal Mishra</title>
+  <meta name="description" content="Train a 2048 player in your browser, compare generations and watch a genetic algorithm choose its moves.">
+  <link rel="canonical" href="https://harshalhellow.github.io/2048.html">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="learn/trainer.css">
+  <script defer src="nav.js"></script>
+  <script type="module" src="learn/trainer.mjs"></script>
+</head>
+<body id="home">
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="./" aria-label="Harshal Mishra, home">HM<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>
+        Menu <span aria-hidden="true"></span>
+      </button>
+      <nav id="navigation" aria-label="Main">
+        <a href="projects.html">Projects</a>
+        <a href="./#experience">Experience</a>
+        <a href="./#skills">Skills</a>
+        <a href="writings.html">Writing</a>
+        <a href="ask.html">Ask Harshal</a>
+      </nav>
+      <a class="button outline" href="resume.html">Résumé <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap">
+    <header class="trainer-intro">
+      <div>
+        <p class="label">Game AI · C++ and WebAssembly</p>
+        <h1>Train a 2048 bot<span class="accent">.</span></h1>
+      </div>
+      <p>Watch a trained player or evolve your own. Each generation mixes the strategies of high-scoring players and tries small changes to their weights.</p>
+    </header>
+    <noscript>Enable JavaScript to run the trainer or <a href="https://github.com/Harshalhellow/GenticAlgorithim2048">explore the C++ code</a>.</noscript>
+    <p id="loading" role="status">Loading the trainer…</p>
+    <div class="lab" id="lab" hidden>
+      <section class="training" aria-labelledby="progress-heading">
+        <div class="line">
+          <h2 id="progress-heading">Training progress</h2>
+          <span class="seed" id="seed"></span>
+        </div>
+        <p id="progress" role="status"></p>
+        <div class="plot">
+          <div class="legend">
+            <span>Best player <strong id="best"></strong></span>
+            <span>Population mean <strong id="mean"></strong></span>
+          </div>
+          <svg id="curve" viewBox="0 0 440 155" role="img" aria-label="Scores by generation">
+            <g id="scale"></g>
+            <polyline id="mean-line"></polyline>
+            <polyline id="best-line"></polyline>
+            <path id="cursor"></path>
+            <circle id="marker" r="5"></circle>
+          </svg>
+          <label for="generation">Replay generation <strong id="current">20</strong></label>
+          <input type="range" min="0" max="20" value="20" id="generation">
+        </div>
+        <div class="comparison">
+          <h3>Average on 32 unseen games</h3>
+          <p><span>Initial leader <strong id="before"></strong></span> <span aria-hidden="true">→</span> <span>Final leader <strong id="after"></strong></span> <strong id="change"></strong></p>
+        </div>
+        <div class="line actions">
+          <button class="button" id="train">Train a new bot</button>
+          <button class="text-button" id="example" hidden>Restore example</button>
+        </div>
+      </section>
+      <section class="playback" aria-label="Replay the selected player">
+        <div class="line">
+          <h2 id="player">Generation 20</h2>
+          <button id="new-game" class="text-button">New game</button>
+        </div>
+        <div class="stats">
+          <span>Score <strong id="score">0</strong></span>
+          <span>Moves <strong id="moves">0</strong></span>
+          <span>Top tile <strong id="tile">2</strong></span>
+        </div>
+        <div id="grid" role="img" aria-label="Bot’s board"></div>
+        <p id="decision"></p>
+        <div class="controls">
+          <button class="button" id="watch">Watch bot</button>
+          <button class="button outline" id="step">Step</button>
+          <select aria-label="Replay speed" id="speed">
+            <option value="450">Slow</option>
+            <option value="90" selected>Fast</option>
+            <option value="16">Turbo</option>
+          </select>
+          <button class="text-button" id="replay">Restart</button>
+        </div>
+      </section>
+      <details id="policy">
+        <summary>Inspect the bot’s strategy</summary>
+        <div class="policy-grid">
+          <div>
+            <h3>Direction scores</h3>
+            <p>Each score describes the board after a move, before a new tile appears. The bot picks the highest legal score.</p>
+            <dl id="directions"></dl>
+          </div>
+          <div>
+            <h3>Weights for generation <span id="weight-generation"></span></h3>
+            <dl id="weights"></dl>
+            <a id="download" class="link" download="weights.txt">Download weights <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download"></use></svg></a>
+          </div>
+        </div>
+      </details>
+    </div>
+    <section class="block split method">
+      <h2>How it learns</h2>
+      <div class="rows">
+        <article><h3>Play six games per strategy</h3>
+          <p>Each of 32 players starts with seven random weights. They play the same six game seeds. Each player’s average final score determines its fitness.</p></article>
+        <article><h3>Keep two players and breed 30 more</h3>
+          <p>The two leaders survive. For each parent, three players compete and the fittest wins. Each child inherits weights from both parents. Every weight has a 25% chance of a random adjustment.</p></article>
+        <article><h3>Test on different games</h3>
+          <p>After 20 generations, the initial and final leaders play 32 other game seeds. Those scores never influence selection. A bot can improve during training and still do worse on new games.</p>
+          <p>Drag the generation slider to compare leaders on the same starting board. Training runs on your device. You can download a player’s weights for the C++ program before leaving the page.</p>
+          <div class="actions">
+            <a class="link" href="https://github.com/Harshalhellow/GenticAlgorithim2048">View C++ code <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#up-right"></use></svg></a>
+            <a class="link" href="games.html#tiles">Play Crop slide <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap" id="contact">
+    <div class="contact">
+      <div>
+        <h2>Get in touch<span class="accent">.</span></h2>
+        <p>Open to graduate roles in software engineering and applied AI.</p>
+      </div>
+      <a class="contact-email" href="mailto:hmishra123456789@gmail.com">hmishra123456789@gmail.com <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+    </div>
+    <div class="footer-row">
+      <span>© 2026 Harshal Mishra</span>
+      <div class="actions">
+        <a class="social" href="https://github.com/Harshalhellow"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#github"></use></svg> GitHub</a>
+        <a class="social" href="https://www.linkedin.com/in/harshal-mishra-507b77187/"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#linkedin"></use></svg> LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

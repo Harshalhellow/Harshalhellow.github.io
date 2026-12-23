@@ -120,14 +120,15 @@ const portfolio = {
     },
     {
       id: '2048',
-      title: '2048 move evaluator',
+      title: '2048 genetic algorithm',
       category: 'Game AI',
-      summary: 'Harshal developed a C++ prototype that scores potential moves in 2048.',
-      details: 'The agent simulates each legal move, weights tile positions on the resulting board and compares scores to pick a direction. Crop slide shows this scoring method in a smaller browser puzzle.',
-      role: 'Harshal experimented with how to represent a board strategy using a 4×4 matrix of weights.',
-      tech: ['C++', 'simulation', 'weighted scoring'],
-      aliases: ['2048', 'genetic', 'evolutionary', 'fitness', 'tile', 'tiles', 'crop slide'],
-      demo: { label: 'Play Crop slide', path: 'games.html#tiles' },
+      summary: 'Harshal built a genetic algorithm that trains a C++ player to choose moves in 2048.',
+      details: 'A population of 32 players evolves over 20 generations. Selection, crossover and mutation adjust seven weights for scoring possible moves. The trainer compares leaders on 32 games excluded from training. Crop slide is a separate puzzle with fixed position weights.',
+      role: 'Harshal extended a move evaluator into a genetic algorithm and made the C++ trainer run in the browser through WebAssembly.',
+      tech: ['C++', 'WebAssembly', 'JavaScript', 'genetic algorithms', 'weighted scoring'],
+      aliases: ['2048', 'genetic', 'evolutionary', 'fitness', 'tile', 'tiles', 'crop slide', 'train a bot', 'crossover', 'mutation'],
+      demo: { label: 'Train a 2048 bot', path: '2048.html' },
+      puzzle: { label: 'Play Crop slide', path: 'games.html#tiles' },
       url: 'https://harshalhellow.github.io/projects.html#2048',
       code: 'https://github.com/Harshalhellow/GenticAlgorithim2048'
     }

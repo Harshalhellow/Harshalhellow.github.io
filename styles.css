@@ -157,7 +157,7 @@ nav, .button, .link, .social, .menu-toggle {
 .try-links a:hover { border-color: currentColor; }
 .try-links .icon, .link.launch { color: var(--link); }
 .link.launch:hover { color: var(--ink); }
-@media (max-width: 1240px) {
+@media (max-width: 1380px) {
   .try-links :is(h2, h3) { width: 100%; margin-bottom: 3px; }
 }
 @media (max-width: 740px) {

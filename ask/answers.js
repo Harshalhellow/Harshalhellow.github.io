@@ -37,7 +37,8 @@ function portfolioAnswer(data, question, previous = null) {
   const metrics = asks(/\b(accuracy|auc|win rate|won|awards?|benchmark|metrics?|how many users|how much|f1|leaderboard rank|high score|results|outcomes?)\b/);
   const explicit = projects.filter(p => contains(p.title) || p.aliases.some(contains));
   const last = byId(previous);
-  const demoLinks = items => Object.fromEntries(items.filter(p => p.demo).map(p => [p.demo.label, p.demo.path]));
+  const demoLinks = items => Object.fromEntries(items.flatMap(p => [p.demo, p.puzzle])
+    .filter(Boolean).map(demo => [demo.label, demo.path]));
 
   function answerProject(p, focus = true) {
     const urls = { ...demoLinks([p]), [p.id === 'chatmate' ? 'View experience' : 'View project']: p.url };
@@ -77,7 +78,7 @@ function portfolioAnswer(data, question, previous = null) {
   if (asks(/\b(play|playable|try|demos?|interactive)\b/)) {
     if (last && asks(/\b(it|this|that|the game)\b/)) return answerProject(last);
     const games = asks(/\b(play|playable|games?)\b/);
-    return result('Challenge the battle bot, grow and sell crops in Market garden or compare moves in Crop slide.' +
+    return result('Train a 2048 bot, challenge the battle bot, grow crops in Market garden or compare moves in Crop slide.' +
       (games ? '' : ' You can also organise a volunteer event or see how a risk threshold changes rail alerts.'),
       demoLinks(projects.filter(p => !games || p.category.startsWith('Game'))),
       ['How does the bot work?', 'Tell me about Market garden', 'How does Crop slide score moves?']);

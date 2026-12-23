@@ -12,6 +12,7 @@ Run `python -m http.server 8000 --bind 127.0.0.1` in this directory and open [th
 - `projects.html` links to the demos, original code and research. The risk slider uses synthetic scores to illustrate the effect of a classification threshold. Keep section IDs in sync with the homepage.
 - `battle.html` adapts the [Python agent’s scoring](https://github.com/Harshalhellow/pokemon-showdown-aibestai-/blob/main/src/agents/heuristic_agent.py) for an original robot match. It uses single types, guaranteed hits and a 20-turn limit. The demo does not connect to a Showdown server.
 - `games.html` includes Market garden and Crop slide. These JavaScript adaptations explore the C++ farming game and move evaluator.
+- `2048.html` runs the [genetic trainer](https://github.com/Harshalhellow/GenticAlgorithim2048) in a Web Worker. To update it, follow the C++ repository’s WebAssembly build instructions, copy `trainer.wasm` into `learn/`, run `node learn/generate.mjs` for a new seed 42 example, then run `node --test`. The graph uses six training games per candidate. The before and after scores use 32 separate games.
 - `volunteer.html` uses fictional groups. Memberships, RSVPs and new events live only in the current page. There is no account or shared database.
 - `ask.html` runs Ask Harshal. Update public facts in `ask/portfolio.js` alongside project or résumé edits. Changes to those facts also require redeploying the Worker if it is enabled.
 - `writings.html` links to the two original university papers.

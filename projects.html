@@ -50,6 +50,7 @@
       <a href="battle.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bot"></use></svg>Battle the bot</a>
       <a href="volunteer.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#group"></use></svg>Volunteer platform</a>
       <a href="games.html#farming"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sprout"></use></svg>Market garden</a>
+      <a href="2048.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tiles"></use></svg>2048 AI</a>
       <a href="games.html#tiles"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tiles"></use></svg>Crop slide</a>
       <a href="#rail-demo"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#signal"></use></svg>Rail alerts</a>
     </section>
@@ -153,9 +154,10 @@
           </div>
         </article>
         <article id="2048">
-          <h3>2048 move evaluator</h3>
-          <p>For this C++ prototype, I simulated each legal move and scored the resulting board with a set of weights. The agent compares the scores to pick a direction.</p>
+          <h3>2048 genetic algorithm</h3>
+          <p>I built a C++ player that learns how to weigh seven features of a 2048 board. Train 32 players over 20 generations, replay any generation’s leader and compare its scores on games held out of training.</p>
           <div class="actions">
+            <a class="link launch" href="2048.html">Train a bot <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
             <a class="link launch" href="games.html#tiles">Play Crop slide <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
             <a class="link" href="https://github.com/Harshalhellow/GenticAlgorithim2048">View code on GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
           </div>

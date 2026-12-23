@@ -1,0 +1,136 @@
+.trainer-intro, .line, .stats, .controls, .legend, .comparison p, dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.trainer-intro { padding: clamp(28px, 3vw, 46px) 0; }
+.trainer-intro h1 { margin-top: 5px; font-size: clamp(2.25rem, 4.5vw, 4rem); }
+.trainer-intro > p { max-width: min(45%, 52ch); }
+#loading { margin-bottom: 40px; }
+.lab {
+  --blue: #23538a;
+  --green: #19634e;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: 40px;
+}
+.lab:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(365px, 1fr);
+  column-gap: clamp(32px, 6vw, 92px);
+  row-gap: 22px;
+  align-items: start;
+}
+.lab h2 { font-size: clamp(1.3rem, 2.1vw, 1.65rem); letter-spacing: -.035em; }
+.lab h3 { font-size: 1.13rem; }
+.lab button, select { cursor: pointer; font: 600 .96rem/1.2 "DM Sans", Arial, sans-serif; }
+.lab button:disabled { opacity: .5; cursor: default; }
+.lab .button { min-height: 44px; }
+.lab .text-button { padding: 8px 0; background: none; border: none; color: var(--link); }
+.lab .text-button:hover { text-decoration: underline; }
+.seed { font-size: .87rem; font-weight: 550; color: var(--body); }
+#progress { font-size: .94rem; margin-top: 5px; }
+.training { align-self: center; }
+.plot { margin-top: 16px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px 12px; }
+.legend { justify-content: start; column-gap: 26px; }
+.legend span { color: var(--green); font-size: .86rem; font-weight: 600; }
+.legend span + span { color: var(--blue); }
+.legend span::before { content: ""; display: inline-block; width: 11px; height: 4px; border-radius: 4px; margin: 0 6px 3px 0; background: currentColor; }
+.legend strong { display: block; font-size: 1.5rem; line-height: 1.25; letter-spacing: -.04em; }
+#curve { display: block; margin: 8px 0; width: 100%; overflow: visible; }
+#scale path, #cursor { stroke: #e6e5e0; stroke-width: 1; }
+#scale text { font-size: 12px; fill: var(--body); }
+#curve polyline { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+#best-line { stroke: var(--green); }
+#mean-line { stroke: var(--blue); }
+#cursor { stroke: var(--green); stroke-dasharray: 3 3; }
+#marker { fill: var(--green); stroke: white; stroke-width: 1.5; }
+.plot label { display: block; font-size: .91rem; font-weight: 500; }
+#generation { display: block; width: 100%; height: 32px; margin: 0; accent-color: var(--green); cursor: pointer; }
+.comparison { margin: 18px 0; }
+.comparison p { justify-content: start; font-size: .9rem; margin-top: 4px; flex-wrap: wrap; gap: 4px 12px; }
+.comparison strong { color: var(--ink); margin-left: 3px; }
+#change { color: var(--green); font-size: 1rem; }
+#change.decline { color: var(--link); }
+.training .actions { justify-content: start; gap: 16px; }
+.playback { border-radius: 22px; background: #e0efe9; padding: 16px clamp(16px, 2.2vw, 32px) 24px; }
+.playback .text-button { color: var(--green); }
+.stats { justify-content: start; gap: 20px; color: #3d554d; font-size: .9rem; margin: 8px 0 14px; }
+.stats strong { margin-left: 3px; color: var(--ink); }
+#grid {
+  width: min(100%, 370px, 46vh);
+  min-width: min(100%, 280px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin: auto;
+  background: #193f36;
+  padding: 9px;
+  border-radius: 17px;
+}
+#grid span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: #365c52;
+  font-size: clamp(1.25rem, 2.3vw, 1.92rem);
+  font-weight: 750;
+  letter-spacing: -.04em;
+  border-radius: 9px;
+  color: #18372f;
+}
+#grid [data-rank="1"] { background: #e5f6cc; }
+#grid [data-rank="2"] { background: #a3e2b1; }
+#grid [data-rank="3"] { background: #55d3ae; }
+#grid [data-rank="4"] { background: #89cdff; }
+#grid [data-rank="5"] { background: #c3b4fc; }
+#grid [data-rank="6"] { background: #feb0c4; }
+#grid [data-rank="7"] { background: #ffad74; }
+#grid [data-rank="8"] { background: #ffe383; }
+#grid [data-rank="9"] { background: #ceef6c; }
+#grid [data-rank="10"], #grid [data-rank="11"] { background: #fff7d2; color: #8c3512; font-size: 1.25rem; }
+#grid [data-rank="11"] { box-shadow: inset 0 0 0 3px #ed7042; }
+#decision { text-align: center; font-weight: 600; margin: 10px 0; color: var(--green); font-size: .93rem; }
+.controls { gap: 8px; flex-wrap: wrap; }
+.controls .button, .controls select { padding-inline: 16px; min-height: 42px; }
+.controls select { color: var(--ink); background: transparent; border: 1px solid #728f83; border-radius: 24px; padding-inline: 10px; }
+#policy { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 14px; }
+summary { font-size: 1.08rem; font-weight: 650; padding-block: 10px; cursor: pointer; }
+.policy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; padding-top: 12px; }
+.policy-grid p { margin: 8px 0; }
+dl { margin: 10px 0; }
+dl div { border-bottom: 1px solid var(--line); padding-block: 6px; font-size: .94rem; }
+dl dt { font-weight: 500; }
+.chosen { color: var(--green); background: #e0efe9; }
+.method p + p { margin-top: 12px; }
+@media (max-width: 1000px) {
+  .lab:not([hidden]) { column-gap: 24px; }
+  .controls .button { padding-inline: 11px; }
+  .lab button, select { font-size: .88rem; }
+  .plot { padding-inline: 15px; }
+}
+@media (max-width: 850px) {
+  .trainer-intro { align-items: start; flex-direction: column; }
+  .trainer-intro > p { max-width: none; }
+  .trainer-intro, .lab { max-width: 550px; margin: auto; }
+  .lab:not([hidden]), .policy-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .lab h2 { font-size: 1.25rem; }
+  .lab button, select { font-size: .91rem; }
+  .playback { padding: 14px 14px 20px; }
+  .controls { justify-content: center; gap: 10px; }
+  .stats { justify-content: space-between; gap: 3px; font-size: .85rem; }
+  #grid { width: min(100%, 350px); }
+  #grid [data-rank="10"], #grid [data-rank="11"] { font-size: 1.06rem; }
+  .legend { justify-content: space-between; gap: 4px; }
+  .legend span { font-size: .81rem; }
+  .comparison p { gap: 3px 7px; }
+  .plot { padding: 12px 14px 6px; }
+  #scale text { font-size: 15px; }
+}
+@media (max-width: 430px) {
+  .controls { display: grid; grid-template-columns: 1fr 1fr; }
+  .controls select { text-align: center; }
+  .training .button { padding: 0 15px; }
+  .lab .actions { gap: 10px; }
+  .trainer-intro p, #progress { font-size: .89rem; }
+}

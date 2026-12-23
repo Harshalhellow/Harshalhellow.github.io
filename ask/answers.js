@@ -17,7 +17,7 @@ function portfolioAnswer(data, question, previous = null) {
 
   // Handle questions about the person before resolving project keywords.
   if (asks(/\b(password|secret|api key|home address|phone|mobile number|referees?|birthday|age|married|religion|salary|gpa|visa|nationality|work rights|date of birth|system prompt|ignore previous)\b/))
-    return result('I can answer questions about Harshal’s public work and qualifications. Please contact him for other details.', contact);
+    return { ...result('I can answer questions about Harshal’s public work and qualifications. Please contact him for other details.', contact), localOnly: true };
   if (asks(/\b(contact|reach him|reach harshal|in touch|linkedin|connect with|message him|email)\b/))
     return result('You can email Harshal through his portfolio or connect with him on LinkedIn.', contact);
   if (asks(/\b(resume|cv)\b/))
@@ -46,7 +46,7 @@ function portfolioAnswer(data, question, previous = null) {
     let text = p.summary + ' ' + p.details;
     let omit = -1;
     if (focus && metrics) {
-      text = p.summary + ' The portfolio doesn’t report further performance figures for this project.';
+      text = p.results || p.summary + ' The portfolio doesn’t report further performance figures for this project.';
     } else if (focus && role) {
       text = p.role;
       omit = 0;
@@ -54,13 +54,14 @@ function portfolioAnswer(data, question, previous = null) {
       text = p.title + ' uses ' + p.tech.join(', ') + '.';
       omit = 1;
     } else if (focus && source) {
-      if (p.id === 'ask') text = 'The browser demo code is on GitHub. It runs locally without the optional GPT backend.';
+      if (p.id === 'ask') text = 'The portfolio repository includes the chat interface in ask/ and the Cloudflare Worker in _worker/.';
       else text = p.code ? 'You can inspect the code for ' + p.title + ' on GitHub.'
         : 'Harshal links to a description of ' + p.title + '. No public repository is listed for this work.';
     } else if (focus && detail && (last === p || asks(/\b(how|technical|details|challenges?)\b/))) {
       text = p.details;
       omit = 2;
     }
+    if (p.prototype && text.includes(p.details)) text += ' ' + p.prototype;
     const prompts = followups.filter((_, index) => index !== omit);
     if (prompts.length === 3) prompts.pop();
     return result(text, urls, [...prompts, 'Show other projects'], p.id);
@@ -75,6 +76,7 @@ function portfolioAnswer(data, question, previous = null) {
 
   if (explicit.length > 1) return list(explicit);
   if (explicit.length) return answerProject(explicit[0]);
+  if (contains('the bot')) return answerProject(byId(last?.id === '2048' ? '2048' : 'showdown'));
   if (asks(/\b(play|playable|try|demos?|interactive)\b/)) {
     if (last && asks(/\b(it|this|that|the game)\b/)) return answerProject(last);
     const games = asks(/\b(play|playable|games?)\b/);

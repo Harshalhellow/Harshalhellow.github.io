@@ -12,7 +12,8 @@ const quickInfo = info.textContent;
 const options = chat.querySelector('#model-options');
 const toggle = chat.querySelector('#switch-mode');
 const downloadInfo = chat.querySelector('#download-info');
-const endpoint = form.dataset.chatEndpoint;
+const endpoint = window.location.origin === new URL(window.PORTFOLIO.links.Portfolio).origin
+  ? form.dataset.chatEndpoint : '';
 const model = window.LanguageModel;
 let engine = null;
 let active = null;
@@ -26,12 +27,12 @@ function element(tag, text) {
 }
 
 function setMode(next) {
+  // Never send a question typed for local mode after switching to hosted AI.
+  if (next !== engine) clearChat();
   engine = next;
-  // Never forward messages entered in local mode after switching to a remote model.
-  historyTurns = [];
   mode.textContent = next === 'hosted' ? 'GPT‑OSS' : next === 'device' ? 'On-device AI' : 'Quick answers';
   info.textContent = next === 'hosted'
-    ? 'Cloudflare processes your question and up to two previous exchanges. Leave out personal information. AI can make mistakes.'
+    ? 'Cloudflare processes your question and up to two previous exchanges. Leave out personal information. AI can make mistakes. Switch to quick answers to start a private chat in your browser.'
     : next === 'device'
       ? 'AI runs on this device. Your questions stay in your browser. Check important details against the project links.'
       : quickInfo;
@@ -89,6 +90,14 @@ function showExchange(exchange) {
 async function ask(question) {
   if (active || !question) return;
   const answer = portfolioAnswer(window.PORTFOLIO, question, topic);
+  // Describe the active mode directly, without forwarding a privacy question.
+  if (/\b(privacy|private|where (?:do|does|are) (?:my |our )?(?:messages|questions|chats)|(?:store|save|share|send|keep) (?:my |our )?(?:messages|questions|data|chat))\b/i.test(question)) {
+    answer.text = info.textContent;
+    answer.localOnly = true;
+    answer.links = { 'How it works': 'projects.html#ask' };
+    answer.topic = 'ask';
+    answer.prompts = ['How does Ask Harshal work?', 'What can I play?'];
+  }
   topic = answer.topic;
   const exchange = document.createElement('section');
   const reply = element('p', 'Checking the portfolio…');
@@ -107,7 +116,7 @@ async function ask(question) {
 
   let text = answer.text;
   let note = 'Quick answer';
-  if (engine) {
+  if (engine && !answer.localOnly) {
     const request = new AbortController();
     active = request;
     toggle.disabled = true;
@@ -154,7 +163,7 @@ chat.addEventListener('click', event => {
   const suggestion = event.target.closest('.suggestions button');
   if (suggestion) ask(suggestion.textContent);
 });
-reset.addEventListener('click', () => {
+function clearChat() {
   if (active) {
     active.abort();
     active = null;
@@ -168,6 +177,10 @@ reset.addEventListener('click', () => {
   starters.hidden = false;
   input.value = '';
   submit.disabled = true;
+}
+
+reset.addEventListener('click', () => {
+  clearChat();
   input.focus();
 });
 

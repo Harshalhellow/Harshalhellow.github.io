@@ -12,20 +12,29 @@ test('recruiter questions lead to relevant examples and public links', () => {
   assert.match(experience.text, /10\+ tickets.*word limits.*filters/);
   assert.equal(experience.links['View experience'], data.links.Portfolio + '#chatmate');
   assert.match(ask('Which projects use machine learning?').text, /Rail Break Prediction.*colon cancer.*SadTalker/s);
-  assert.match(ask('What did Harshal build in Python?').text, /Chatmate.*Ask Harshal.*Showdown/s);
+  assert.match(ask('What did Harshal build in Python?').text, /Chatmate.*Showdown/s);
+  assert.doesNotMatch(ask('What did Harshal build in Python?').text, /Ask Harshal/);
   assert.match(ask('What was his role?').text, /Assistant Researcher and Software Developer/);
   assert.match(ask('What tools did he use?').text, /Python.*Django.*PyTorch/s);
   assert.match(ask('Which roles suit Harshal?').text, /graduate software engineering and applied AI/);
   assert.equal(ask('How do I contact Harshal?').links.LinkedIn, data.links.LinkedIn);
 });
 
-test('the public demo differentiates browser answers from the optional GPT server', () => {
+test('the public demo describes Cloudflare, quick answers and the separate Python server', () => {
   const demo = ask('How does Ask Harshal work?');
   assert.equal(demo.topic, 'ask');
+  assert.match(demo.text, /GPT‑OSS 20B runs on Cloudflare Workers AI/);
   assert.match(demo.text, /prepared portfolio facts.*your browser.*separate Python version.*Responses API/);
   assert.match(demo.links['View demo code'], /github\.com\/Harshalhellow\/Harshalhellow\.github\.io\/tree\/main\/ask$/);
   assert.equal(ask('Is this GPT?').topic, 'ask');
   assert.equal(ask('How does this work?').topic, 'ask');
+  assert.equal(ask('Where does Cloudflare fit in?').topic, 'ask');
+});
+
+test('training and evaluation questions link to the 2048 example', () => {
+  assert.equal(ask('Can I train the bot?').topic, '2048');
+  assert.equal(ask('How does the bot work?', '2048').topic, '2048');
+  assert.match(ask('What are the 2048 results?').text, /32 unseen games.*10\.6%/);
 });
 
 test('each project supports follow-ups and a topic change', () => {

@@ -17,10 +17,10 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="nav.js"></script>
   <link rel="stylesheet" href="ask/chat.css">
-  <script defer src="ask/portfolio.js"></script>
-  <script defer src="ask/answers.js"></script>
-  <script defer src="ask/ai.js"></script>
-  <script defer src="ask/chat.js"></script>
+  <script defer src="ask/portfolio.js?v=2"></script>
+  <script defer src="ask/answers.js?v=2"></script>
+  <script defer src="ask/ai.js?v=2"></script>
+  <script defer src="ask/chat.js?v=2"></script>
 </head>
 <body id="home">
   <a class="skip" href="#main-content">Skip to content</a>
@@ -67,7 +67,7 @@
         </div>
         <div class="history" role="log" aria-label="Conversation" aria-live="polite" tabindex="0" hidden></div>
         <div class="followups suggestions"></div>
-        <form id="ask-form" data-chat-endpoint="">
+        <form id="ask-form" data-chat-endpoint="https://ask-harshal.hmishra123456789.workers.dev/api/chat">
           <input type="text" id="question" maxlength="600" placeholder="Ask about Harshal’s work…" aria-label="Ask about Harshal’s work" autocomplete="off" required>
           <button type="submit" aria-label="Send question" disabled><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></button>
         </form>

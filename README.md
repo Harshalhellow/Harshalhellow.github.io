@@ -14,7 +14,7 @@ Run `python -m http.server 8000 --bind 127.0.0.1` in this directory and open [th
 - `games.html` includes Market garden and Crop slide. These JavaScript adaptations explore the C++ farming game and move evaluator.
 - `2048.html` runs the [genetic trainer](https://github.com/Harshalhellow/GenticAlgorithim2048) in a Web Worker. To update it, follow the C++ repository’s WebAssembly build instructions, copy `trainer.wasm` into `learn/`, run `node learn/generate.mjs` for a new seed 42 example, then run `node --test`. The graph uses six training games per candidate. The before and after scores use 32 separate games.
 - `volunteer.html` uses fictional groups. Memberships, RSVPs and new events live only in the current page. There is no account or shared database.
-- `ask.html` runs Ask Harshal. Update public facts in `ask/portfolio.js` alongside project or résumé edits. Changes to those facts also require redeploying the Worker if it is enabled.
+- `ask.html` runs Ask Harshal. Update public facts in `ask/portfolio.js` alongside project or résumé edits and redeploy the Worker to refresh the model’s context.
 - `writings.html` links to the two original university papers.
 - `resume.html` is the editable résumé. To refresh `resume.pdf`, print that page from Chrome on A4 at 100% with headers and footers off. Check it fits on one page and refresh the legacy download as well.
 
@@ -22,14 +22,16 @@ The pages share `styles.css`, `nav.js` and local assets. The font is [DM Sans](h
 
 ## Ask Harshal
 
-With an empty `data-chat-endpoint` in `ask.html`, questions stay in the browser. The [Prompt API](https://developer.chrome.com/docs/ai/prompt-api) uses an on-device model on supported devices. If a download is needed, visitors must choose it. Quick answers from `ask/answers.js` work without a model. Links always come from the public portfolio. The site does not save conversations.
+The published site uses GPT‑OSS through the Worker below. Quick answers from `ask/answers.js` work without a model. Links always come from the public portfolio. The site keeps conversation history in page memory only. Switching modes starts a fresh conversation.
 
-### Optional GPT‑OSS endpoint
+On a preview origin or with an empty `data-chat-endpoint` in `ask.html`, questions stay in the browser. The [Prompt API](https://developer.chrome.com/docs/ai/prompt-api) can use an on-device model on supported devices. If a download is needed, visitors must choose it.
+
+### Deploying the GPT‑OSS endpoint
 
 GitHub Pages continues to host the site. The optional Cloudflare Worker uses [GPT‑OSS 20B](https://developers.cloudflare.com/workers-ai/models/gpt-oss-20b/) through the AI binding. It needs no OpenAI key. Keep the account on **Workers Free** to avoid paid overages. Cloudflare currently allows [10,000 neurons a day](https://developers.cloudflare.com/workers-ai/platform/pricing/) across the account, with reset at 00:00 UTC. The [per-location rate limiter](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) slows repeated requests. It is approximate, and the endpoint is public. Origin checks alone cannot prevent quota abuse.
 
 1. Check the target account’s Workers plan in the [Cloudflare dashboard](https://dash.cloudflare.com/). Use a free account with an available workers.dev subdomain. Keep credentials out of Git and the site.
-2. With Node 22.19+ and npm, run `npx wrangler@4 login`, then `npx wrangler@4 whoami` to confirm the selected account.
+2. With Node 22.19+ and npm, run `npx wrangler@4 login --device --scopes account:read user:read workers_scripts:write ai:write`, then `npx wrangler@4 whoami` to confirm the selected account.
 3. Check the bundle with `npx wrangler@4 deploy --config _worker/wrangler.jsonc --dry-run`. Then run the same command without `--dry-run` to publish the Worker.
 4. Append `/api/chat` to the printed HTTPS Worker URL, put that URL in `data-chat-endpoint` and publish the updated `ask.html`. Only the published portfolio origin is allowed by the Worker. Check for a GPT‑OSS answer to a project question and a follow-up on the live page.
 

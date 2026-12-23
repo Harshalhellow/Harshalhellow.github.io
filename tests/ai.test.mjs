@@ -27,6 +27,7 @@ test('the local model sees the portfolio and follow-ups, and releases its sessio
     async create(options) {
       assert.equal(options.initialPrompts[0].role, 'system');
       assert.match(options.initialPrompts[0].content, /Databricks/);
+      assert.match(options.initialPrompts[0].content, /This chat uses an on-device/);
       assert.deepEqual(options.initialPrompts.slice(1), messages.slice(0, 2));
       return {
         prompt(question, options) {
@@ -52,7 +53,9 @@ test('browser and Worker exchange only validated conversation and final answer',
       run(model, config) {
         assert.equal(model, '@cf/openai/gpt-oss-20b');
         assert.deepEqual(config.messages.slice(1), messages);
-        assert.equal(config.messages[0].content, ai.instructions(data));
+        assert.equal(config.messages[0].content, ai.instructions(data, 'hosted'));
+        assert.match(config.messages[0].content, /This chat uses GPT-OSS 20B on Cloudflare Workers AI/);
+        assert.doesNotMatch(config.messages[0].content, /Responses API/);
         return { choices: [{ message: { content: answer, reasoning: 'private' } }] };
       }
     }

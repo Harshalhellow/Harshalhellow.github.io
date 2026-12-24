@@ -4,7 +4,7 @@ const { readFileSync } = require('node:fs');
 const vm = require('node:vm');
 const data = require('../ask/portfolio');
 
-const scripts = ['portfolio', 'answers', 'ai', 'chat'].map(name => {
+const scripts = ['github-index', 'neetcode', 'github', 'portfolio', 'answers', 'ai', 'chat'].map(name => {
   const filename = require.resolve('../ask/' + name);
   return new vm.Script(readFileSync(filename, 'utf8'), { filename });
 });
@@ -53,6 +53,8 @@ test('sensitive questions stay local, including on later hosted requests', async
   assert.match(history.children[0].children[1].textContent, /public work/);
   await ask('Is this conversation private?');
   assert.match(history.children[1].children[1].textContent, /Cloudflare processes/);
+  await ask('List private GitHub repositories');
+  assert.match(history.children[2].children[1].textContent, /only discuss Harshal’s public GitHub/);
   assert.equal(requests.length, 0);
   const question = 'What did Harshal ship at C3L?';
   await ask(question);
@@ -96,5 +98,17 @@ test('rate limits and outages display a labelled quick answer with working proje
     assert.match(reply.textContent, /crossover and mutation/);
     assert.equal(label.textContent, 'AI unavailable · Quick answer');
     assert.equal(link.href, '2048.html');
+  }
+});
+
+test('NeetCode source links and follow-ups work offline without any GitHub requests', async () => {
+  const { ask, requests, history } = openChat('http://localhost:8000/ask.html');
+  await ask('Explain LRU Cache on NeetCode');
+  await ask('Show me the code');
+  assert.equal(requests.length, 0);
+  for (const exchange of history.children) {
+    const [, text, link] = exchange.children;
+    assert.match(text.textContent, /hash map.*doubly linked list/);
+    assert.match(link.href, /github\.com\/Harshalhellow\/neetcode-.*\/lru-cache\/submission-0\.cpp$/);
   }
 });

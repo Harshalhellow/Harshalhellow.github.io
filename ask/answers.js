@@ -1,9 +1,9 @@
 // Deterministic browser demo. Only the supplied public facts can become answers.
 // The caller keeps the topic ID for the next turn and clears it for a new chat.
 function portfolioAnswer(data, question, previous = null) {
-  const { projects, links } = data;
-  const clean = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9+]+/g, ' ').trim();
+  const { projects, links, github } = data;
+  const { clean } = github;
+  const practice = { 'NeetCode submissions': links.GitHub + '/' + github.practice };
   const q = clean(question);
   const asks = pattern => pattern.test(q);
   const contains = term => term && (' ' + q + ' ').includes(' ' + clean(term) + ' ');
@@ -16,13 +16,16 @@ function portfolioAnswer(data, question, previous = null) {
   const followups = ['What was his role?', 'What tools did he use?', 'How does it work?'];
 
   // Handle questions about the person before resolving project keywords.
-  if (asks(/\b(password|secret|api key|home address|phone|mobile number|referees?|birthday|age|married|religion|salary|gpa|visa|nationality|work rights|date of birth|system prompt|ignore previous)\b/))
+  const personal = q.replace(/\bcombinations of a phone number\b/g, '');
+  if (/\b(password|secret|api key|home address|phone|mobile number|referees?|birthday|age|married|religion|salary|gpa|visa|nationality|work rights|date of birth|system prompt|ignore previous)\b/.test(personal))
     return { ...result('I can answer questions about Harshal’s public work and qualifications. Please contact him for other details.', contact), localOnly: true };
+  if (asks(/\bprivate (git ?hub )?(repos?|repository|repositories|code)\b/))
+    return { ...result('I can only discuss Harshal’s public GitHub work.', { GitHub: links.GitHub }), localOnly: true };
   if (asks(/\b(contact|reach him|reach harshal|in touch|linkedin|connect with|message him|email)\b/))
     return result('You can email Harshal through his portfolio or connect with him on LinkedIn.', contact);
   if (asks(/\b(resume|cv)\b/))
     return result('Read Harshal’s résumé online or download the one-page PDF from the résumé page.', resume);
-  if (asks(/\b(roles? (suit|fit)|suitable|why hire|why should|why would|fit for|good fit|strengths|bring to|could (he|harshal) contribute)\b/))
+  if (asks(/\b(roles? (suit|fit)|suitable|why hire|why should|why would|fit for|good fit|bring to|could (he|harshal) contribute)\b/))
     return result('Harshal’s experience fits graduate software engineering and applied AI roles. He shipped Django and JavaScript features at C3L and built Databricks pipelines for rail break prediction.',
       resume, ['What did Harshal ship at C3L?', 'What was his role on the rail project?', 'How do I contact Harshal?']);
   if (asks(/\b(hire|hiring|open to|available|availability|looking for|interests?|interested in|opportunities|career goals|seeking|graduate roles?)\b/))
@@ -33,9 +36,9 @@ function portfolioAnswer(data, question, previous = null) {
   const role = asks(/\b(roles?|contribut\w*|responsib\w*|his part|personally|ownership|did (he|harshal|you) do)\b/);
   const tech = asks(/\b(tech|stack|technologies|technology|tools?|languages?|frameworks?|used|using|built with|written in|made with|built in|libraries|database)\b/);
   const detail = asks(/\b(how|more|explain|details|deeper|challenges?|approach|features?|methods?|architecture|expand|technical|built it)\b/);
-  const source = asks(/\b(github|repo|repository|source|code)\b/);
+  const source = asks(/\b(git ?hub|repos?|repository|repositories|source|code)\b/);
   const metrics = asks(/\b(accuracy|auc|win rate|won|awards?|benchmark|metrics?|how many users|how much|f1|leaderboard rank|high score|results|outcomes?)\b/);
-  const explicit = projects.filter(p => contains(p.title) || p.aliases.some(contains));
+  const explicit = projects.filter(p => contains(p.title) || p.aliases.some(contains) || contains(p.code?.split('/')[4]));
   const last = byId(previous);
   const demoLinks = items => Object.fromEntries(items.flatMap(p => [p.demo, p.puzzle])
     .filter(Boolean).map(demo => [demo.label, demo.path]));
@@ -76,6 +79,9 @@ function portfolioAnswer(data, question, previous = null) {
 
   if (explicit.length > 1) return list(explicit);
   if (explicit.length) return answerProject(explicit[0]);
+  if (last && source && asks(/\b(it|its|that|this|the project)\b/)) return answerProject(last);
+  const githubAnswer = github.answer(data, q, previous);
+  if (githubAnswer) return githubAnswer;
   if (contains('the bot')) return answerProject(byId(last?.id === '2048' ? '2048' : 'showdown'));
   if (asks(/\b(play|playable|try|demos?|interactive)\b/)) {
     if (last && asks(/\b(it|this|that|the game)\b/)) return answerProject(last);
@@ -95,7 +101,15 @@ function portfolioAnswer(data, question, previous = null) {
     return list([byId('rail'), byId('volunteers')]);
 
   const tools = projects.filter(p => p.tech.some(t => contains(t) || (/\.js$/i.test(t) && contains(t.slice(0, -3)))));
-  if (tools.length) return list(tools);
+  if (tools.length) {
+    const reply = list(tools);
+    if (contains('C++')) {
+      reply.text += '\n• C++ workshops — inheritance, file handling and unit tests.\n• ' + github.summary;
+      Object.assign(reply.links, practice, { 'C++ workshops': links.GitHub + '/workshop1/branches' });
+      reply.prompts = ['What has he practised on NeetCode?', 'Show C++ workshops', 'How does 2048 work?'];
+    }
+    return reply;
+  }
   if (asks(/\b(machine learning|ml|deep learning|data science)\b/))
     return list(projects.filter(p => p.category === 'Machine learning'));
   if (asks(/\b(ai|artificial intelligence)\b/))
@@ -111,16 +125,22 @@ function portfolioAnswer(data, question, previous = null) {
   if (last && !asks(/\b(other|all|across|overall|skills|projects|experience|his tech stack)\b/) &&
       (role || tech || detail || source || metrics || asks(/\b(it|this|that|its|there|the project|the team|the game)\b/)))
     return answerProject(last);
-  if (asks(/\b(skills?|proficient|good at|toolkit|tooling|technical strengths|can he code)\b/) || tech) {
+  if (asks(/\b(skills?|proficient|good at|toolkit|tooling|strengths|can he code|programming experience|coding experience)\b/) || tech) {
     const text = Object.entries(data.skills).map(([area, names]) => area + ' — ' + names.join(', ')).join('\n');
-    return result(text, resume, ['Show Python projects', 'Show C++ projects', 'Tell me about his web development work']);
+    return result(text + '\n' + github.summary, { ...resume, ...practice, GitHub: links.GitHub },
+      ['What has he practised on NeetCode?', 'Show C++ projects', 'Show Python projects']);
   }
   if (role || asks(/\b(experience|shipped|ship)\b/))
     return result(data.experience, { 'View experience': byId('chatmate').url }, followups.slice(1), 'chatmate');
   if (source || asks(/\b(repositories|portfolio link|website|personal site)\b/))
     return result('See Harshal’s code on GitHub or browse his projects.', { GitHub: links.GitHub, Projects: links.Projects });
-  if (asks(/\b(projects?|built|build|made|created|developed|worked on|work samples)\b/))
-    return list(projects);
+  if (asks(/\b(projects?|built|build|made|created|developed|worked on|work samples)\b/)) {
+    const reply = list(projects);
+    reply.text += '\nHis public GitHub also includes C++ workshops, NeetCode submissions and an early Unreal Engine project.';
+    reply.links['GitHub repositories'] = links.GitHub + '?tab=repositories';
+    reply.prompts[2] = 'Show all GitHub repositories';
+    return reply;
+  }
   if (asks(/^(hello|hi|hey|howdy|who are you|what can you|thanks|thank you)\b/))
     return result('I’m Harshal’s portfolio assistant. Try a project name, a tool or a question about his experience.');
   if (asks(/\b(who is|whos|about|introduce|background|overview|summary|describe|what does)\b.*\b(harshal|mishra|him|yourself|he)\b/) ||

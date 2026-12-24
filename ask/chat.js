@@ -91,7 +91,7 @@ async function ask(question) {
   if (active || !question) return;
   const answer = portfolioAnswer(window.PORTFOLIO, question, topic);
   // Describe the active mode directly, without forwarding a privacy question.
-  if (/\b(privacy|private|where (?:do|does|are) (?:my |our )?(?:messages|questions|chats)|(?:store|save|share|send|keep) (?:my |our )?(?:messages|questions|data|chat))\b/i.test(question)) {
+  if (!answer.localOnly && /\b(privacy|private|where (?:do|does|are) (?:my |our )?(?:messages|questions|chats)|(?:store|save|share|send|keep) (?:my |our )?(?:messages|questions|data|chat))\b/i.test(question)) {
     answer.text = info.textContent;
     answer.localOnly = true;
     answer.links = { 'How it works': 'projects.html#ask' };

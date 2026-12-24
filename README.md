@@ -23,9 +23,17 @@ The pages share `styles.css`, `nav.js` and local assets. The font is [DM Sans](h
 
 ## Ask Harshal
 
-The published site uses GPT‑OSS through the Worker below. Quick answers from `ask/answers.js` work without a model. Links always come from the public portfolio. The site keeps conversation history in page memory only. Switching modes starts a fresh conversation.
+The published site uses GPT‑OSS through the Worker below. Quick answers from `ask/answers.js` work without a model. The browser supplies links from the portfolio and public GitHub snapshot. The site keeps conversation history in page memory only. Switching modes starts a fresh conversation.
 
 On a preview origin or with an empty `data-chat-endpoint` in `ask.html`, questions stay in the browser. The [Prompt API](https://developer.chrome.com/docs/ai/prompt-api) can use an on-device model on supported devices. If a download is needed, visitors must choose it.
+
+### Refreshing the GitHub snapshot
+
+Run `node scripts/update-github.mjs` with Node 22.19+ to regenerate `ask/github-index.js`. It reads the public repositories owned by Harshalhellow and the C++ submission paths in the NeetCode repository. It needs no token. Visitors’ questions never go to GitHub.
+
+Review the diff before publishing. Update the project or branch notes in `ask/portfolio.js` and `ask/github.js` where needed. For a new NeetCode problem, read the submission and add its folder name, submission number and a short explanation to the appropriate group in `ask/neetcode.js`. An unreviewed problem still links to its code. Multiple submissions may belong to one problem, and the files alone do not establish acceptance.
+
+Run `node --test`, redeploy the Worker and publish the updated Pages files together. Check “What skills does Harshal’s GitHub show?” and “How did he approach Sliding Window Maximum?” in both chat modes. Both models receive a compact list of topics and problems plus relevant reviewed examples selected from the conversation.
 
 ### Deploying the GPT‑OSS endpoint
 

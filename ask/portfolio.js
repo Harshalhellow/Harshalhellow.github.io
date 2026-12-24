@@ -1,5 +1,6 @@
 // Public portfolio facts only. Both the browser demo and the tests use this data.
 const portfolio = {
+  github: typeof module !== 'undefined' ? require('./github') : githubGuide,
   name: 'Harshal Mishra',
   location: 'Adelaide, Australia',
   intro: 'Harshal Mishra is a software developer and machine learning researcher based in Adelaide, Australia. He shipped features for C3L’s teaching platform and studies medical imaging at Adelaide University.',
@@ -8,6 +9,7 @@ const portfolio = {
   interests: 'Harshal is open to graduate roles in software engineering and applied AI. Contact him directly to discuss timing.',
   skills: {
     Languages: ['Python', 'C++', 'JavaScript', 'SQL'],
+    'C++ practice': ['data structures and algorithms', 'object-oriented programming', 'unit tests'],
     Web: ['Django', 'Vue.js', 'Node.js', 'Express.js', 'MySQL'],
     'Machine learning': ['PyTorch', 'scikit-learn', 'LightGBM', 'OpenCV'],
     'Data and experiments': ['Databricks', 'PySpark', 'Pandas', 'NumPy', 'MLflow']
@@ -36,8 +38,8 @@ const portfolio = {
       id: 'ask',
       title: 'Ask Harshal',
       category: 'Web development',
-      summary: 'Harshal built a portfolio assistant that answers questions about his work, understands follow-ups and links to relevant projects.',
-      details: 'GPT‑OSS 20B runs on Cloudflare Workers AI. When the daily AI allowance runs out, JavaScript matches questions to prepared portfolio facts in your browser. You can also choose quick answers at any time.',
+      summary: 'Harshal built a portfolio assistant that answers questions about his work, understands follow-ups and links to projects and C++ examples from his public GitHub repositories.',
+      details: 'GPT‑OSS 20B runs on Cloudflare Workers AI. When the daily AI allowance runs out, JavaScript matches questions to prepared portfolio facts and a snapshot of Harshal’s public GitHub work in your browser. You can also choose quick answers at any time.',
       prototype: 'The separate Python version uses OpenAI’s Responses API and runs independently of this site.',
       role: 'Harshal built the chat interface and local answer matching. He connected a Cloudflare Worker to GPT‑OSS and added request validation, rate limiting and a fallback for AI outages.',
       tech: ['JavaScript', 'HTML', 'CSS', 'Cloudflare Workers AI', 'GPT‑OSS 20B'],

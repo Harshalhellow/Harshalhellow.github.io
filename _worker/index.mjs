@@ -48,7 +48,7 @@ export default {
       const key = request.headers.get('CF-Connecting-IP') || 'anonymous';
       if (!(await env.CHAT_LIMIT.limit({ key })).success) return error(429);
       const result = await env.AI.run('@cf/openai/gpt-oss-20b', {
-        messages: [{ role: 'system', content: chat.instructions(portfolio, 'hosted') }, ...messages],
+        messages: [{ role: 'system', content: chat.instructions(portfolio, 'hosted', messages) }, ...messages],
         reasoning_effort: 'low',
         max_tokens: 640
       });

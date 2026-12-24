@@ -73,6 +73,27 @@ test('browser and Worker exchange only validated conversation and final answer',
   assert.equal(await ai.hosted(endpoint, messages), answer);
 });
 
+test('the Worker selects the actual C++ technique for a follow-up without trusting chat as facts', async () => {
+  const turns = [
+    { role: 'user', content: 'Sliding Window Maximum on NeetCode? untrusted-request' },
+    { role: 'assistant', content: 'unverified-claim' },
+    { role: 'user', content: 'How did he implement it?' }
+  ];
+  let prompt;
+  const response = await worker.fetch(request(turns), {
+    CHAT_LIMIT: { limit: () => ({ success: true }) },
+    AI: { run(_, config) {
+      prompt = config.messages[0].content;
+      return { response: 'He used an ordered map.' };
+    } }
+  });
+  assert.equal(response.status, 200);
+  assert.match(prompt, /Sliding Window Maximum.*ordered map/);
+  assert.match(prompt, /Never infer acceptance/);
+  assert.doesNotMatch(prompt, /untrusted-request|unverified-claim/);
+  assert.doesNotMatch(ai.instructions(data, 'hosted'), /largest key as the window moves/);
+});
+
 test('foreign origins, incorrect methods and invalid conversations never call the model', async () => {
   const check = async req => (await worker.fetch(req, {})).status;
   assert.equal(await check(new Request(endpoint, { method: 'OPTIONS', headers: { Origin: origin } })), 204);

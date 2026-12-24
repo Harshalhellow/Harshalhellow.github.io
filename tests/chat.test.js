@@ -112,3 +112,20 @@ test('NeetCode source links and follow-ups work offline without any GitHub reque
     assert.match(link.href, /github\.com\/Harshalhellow\/neetcode-.*\/lru-cache\/submission-0\.cpp$/);
   }
 });
+
+test('AI mode preserves reviewed implementations and counts, and remembers the example for follow-ups', async () => {
+  const { ask, requests, history } = openChat();
+  await ask('How many NeetCode problems did he solve?');
+  assert.match(history.children[0].children[1].textContent, /repeat attempts/);
+  await ask('Explain N-Queens');
+  const [, reply, label, link] = history.children[1].children;
+  assert.match(reply.textContent, /occupied columns and diagonals/);
+  assert.equal(label.textContent, 'GitHub snapshot');
+  assert.match(link.href, /n-queens\/submission-0\.cpp$/);
+  assert.equal(requests.length, 0);
+  await ask('How does this compare with his other C++ work?');
+  assert.equal(requests[0][3].content, reply.textContent);
+  await ask('Show all GitHub repositories');
+  assert.match(history.children[3].children[1].textContent, /Valobutbetter.*workshop1/s);
+  assert.equal(requests.length, 1);
+});

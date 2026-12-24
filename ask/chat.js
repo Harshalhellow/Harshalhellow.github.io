@@ -116,7 +116,17 @@ async function ask(question) {
 
   let text = answer.text;
   let note = 'Quick answer';
-  if (engine && !answer.localOnly) {
+  // Preserve the exact reviewed technique, counts and complete repository
+  // inventory. A model paraphrase can change what the linked code actually does.
+  const reviewed = (answer.topic?.startsWith('problem:') && !/\b(compare|comparison|versus|vs|similar|different)\b/i.test(question)) ||
+    (answer.topic === 'neetcode' && /\b(how many|count|solved|accepted|passed)\b/i.test(question)) ||
+    (answer.topic === 'github' && /\b(list|all|every|which)\b/i.test(question));
+  if (reviewed) {
+    note = 'GitHub snapshot';
+    // In AI mode a subsequent follow-up still needs the problem and its answer.
+    if (engine) historyTurns = [...historyTurns, { role: 'user', content: question },
+      { role: 'assistant', content: text }].slice(-4);
+  } else if (engine && !answer.localOnly) {
     const request = new AbortController();
     active = request;
     toggle.disabled = true;

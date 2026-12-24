@@ -1,10 +1,12 @@
 import portfolio from '../ask/portfolio.js';
 import chat from '../ask/ai.js';
+import buildIndex from '../ask/github-source.js';
 
+const snapshotKey = 'public-github-v1';
 const origin = new URL(portfolio.links.Portfolio).origin;
 const headers = {
   'Access-Control-Allow-Origin': origin,
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type',
   'Cache-Control': 'no-store',
   'Vary': 'Origin'
@@ -12,6 +14,15 @@ const headers = {
 
 function error(status) {
   return new Response(null, { status, headers });
+}
+
+async function loadSnapshot(env) {
+  try {
+    return await env.GITHUB_INDEX?.get(snapshotKey, 'json');
+  } catch {
+    // The bundled snapshot remains usable while KV is unavailable.
+    return null;
+  }
 }
 
 // Limit bytes even when Content-Length is absent. Only pass alternating chat
@@ -35,10 +46,23 @@ async function readMessages(request) {
 }
 
 export default {
+  async scheduled(controller, env) {
+    // Only a complete refresh replaces the previous value. Public requests
+    // can never trigger GitHub traffic or supply their own repository data.
+    const index = await buildIndex();
+    await env.GITHUB_INDEX.put(snapshotKey, JSON.stringify({ ...index, checkedAt: controller.scheduledTime }));
+  },
+
   async fetch(request, env) {
-    if (new URL(request.url).pathname !== '/api/chat') return error(404);
+    const { pathname } = new URL(request.url);
+    if (pathname !== '/api/chat' && pathname !== '/api/github') return error(404);
     if (request.headers.get('Origin') !== origin) return error(403);
     if (request.method === 'OPTIONS') return error(204);
+    if (pathname === '/api/github') {
+      if (request.method !== 'GET') return error(405);
+      const snapshot = await loadSnapshot(env);
+      return snapshot ? Response.json(snapshot, { headers }) : error(503);
+    }
     if (request.method !== 'POST') return error(405);
     if (request.headers.get('Content-Type')?.split(';')[0] !== 'application/json') return error(415);
 
@@ -47,14 +71,16 @@ export default {
     try {
       const key = request.headers.get('CF-Connecting-IP') || 'anonymous';
       if (!(await env.CHAT_LIMIT.limit({ key })).success) return error(429);
+      const snapshot = await loadSnapshot(env);
+      const data = snapshot ? { ...portfolio, github: portfolio.github.fromIndex(snapshot) } : portfolio;
       const result = await env.AI.run('@cf/openai/gpt-oss-20b', {
-        messages: [{ role: 'system', content: chat.instructions(portfolio, 'hosted', messages) }, ...messages],
+        messages: [{ role: 'system', content: chat.instructions(data, 'hosted', messages) }, ...messages],
         reasoning_effort: 'low',
         max_tokens: 640
       });
       const choice = result.choices?.[0];
       if (choice?.finish_reason === 'length') return error(503);
-      const answer = chat.groundedReply(choice?.message?.content ?? result.response, portfolio, messages);
+      const answer = chat.groundedReply(choice?.message?.content ?? result.response, data, messages);
       return Response.json({ answer }, { headers });
     } catch {
       // A quota error or failed model request should trigger the local answer.

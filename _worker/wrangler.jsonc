@@ -3,6 +3,10 @@
   "main": "index.mjs",
   "compatibility_date": "2026-01-01",
   "workers_dev": true,
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "kv_namespaces": [
+    { "binding": "GITHUB_INDEX", "id": "160ebba00c014d2ab423531f39c1d1f4" }
+  ],
   "ai": { "binding": "AI" },
   "ratelimits": [
     { "name": "CHAT_LIMIT", "namespace_id": "8427", "simple": { "limit": 8, "period": 60 } }

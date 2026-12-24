@@ -4,13 +4,15 @@ const { readFileSync } = require('node:fs');
 const vm = require('node:vm');
 const data = require('../ask/portfolio');
 
-const scripts = ['github-index', 'neetcode', 'github', 'portfolio', 'answers', 'ai', 'chat'].map(name => {
+const scripts = ['github-index', 'submission-languages', 'github-source', 'neetcode', 'github', 'portfolio', 'answers', 'ai', 'chat'].map(name => {
   const filename = require.resolve('../ask/' + name);
   return new vm.Script(readFileSync(filename, 'utf8'), { filename });
 });
 
-function openChat(url = data.links.Portfolio, status = 200) {
+function openChat(url = data.links.Portfolio, status = 200, snapshot = () => new Response(null, { status: 503 }), githubEndpoint = '/api/github') {
   const requests = [];
+  let now = Date.now();
+  let refresh;
   const elements = new Map();
   function element() {
     return {
@@ -26,14 +28,17 @@ function openChat(url = data.links.Portfolio, status = 200) {
     if (!elements.has(selector)) elements.set(selector, element());
     return elements.get(selector);
   }
-  querySelector('form').dataset = { chatEndpoint: 'https://example.test/api/chat' };
+  querySelector('form').dataset = { chatEndpoint: 'https://example.test/api/chat', githubEndpoint };
   querySelector('#model-options').hidden = true;
   querySelector('.history').hidden = true;
   const context = vm.createContext({
     URL, location: new URL(url), AbortController, setTimeout, clearTimeout,
-    document: { querySelector, createElement: element },
+    Date: class extends Date { static now() { return now; } },
+    setInterval(fn, delay) { refresh = () => { now += delay; fn(); }; },
+    document: { querySelector, createElement: element, addEventListener() {} },
     matchMedia: () => ({ matches: false }),
     async fetch(_, options) {
+      if (options.method === 'GET') return snapshot(_, options);
       requests.push(JSON.parse(options.body).messages);
       return Response.json({ answer: 'A hosted reply.' }, { status });
     }
@@ -42,6 +47,8 @@ function openChat(url = data.links.Portfolio, status = 200) {
   for (const script of scripts) script.runInContext(context);
   return {
     ask: context.ask, requests, history: querySelector('.history'),
+    githubStatus: querySelector('#github-status'),
+    advanceInterval: refresh,
     toggle: querySelector('#switch-mode'), options: querySelector('#model-options')
   };
 }
@@ -128,4 +135,76 @@ test('AI mode preserves reviewed implementations and counts, and remembers the e
   await ask('Show all GitHub repositories');
   assert.match(history.children[3].children[1].textContent, /Valobutbetter.*workshop1/s);
   assert.equal(requests.length, 1);
+});
+
+test('a fresh index arrives before the first answer and never receives visitor messages', async () => {
+  const index = {
+    practice: data.github.practice, checkedAt: Date.now(), problems: { 'house-robber': [2] },
+    repositories: [{ name: data.github.practice, language: 'C++' }, { name: 'orbit-sim', language: 'Rust' }]
+  };
+  const reads = [];
+  const { ask, requests, history, toggle } = openChat(data.links.Portfolio, 200, (url, options) => {
+    reads.push([url.href, options.method, options.body, options.credentials, options.referrerPolicy]);
+    return Response.json(index);
+  });
+  await ask('Explain House Robber');
+  assert.match(history.children[0].children[1].textContent, /1 C\+\+ submission for House Robber/);
+  await toggle.click();
+  await ask('What has he used Rust for?');
+  assert.match(history.children[0].children[1].textContent, /orbit-sim.*Rust/);
+  assert.deepEqual(reads, [['https://example.test/api/github', 'GET', undefined, 'omit', 'no-referrer']]);
+  assert.deepEqual(requests, []);
+});
+
+test('an unavailable Worker falls back to public GitHub metadata and protects fresh facts from stale AI replies', async () => {
+  const urls = [];
+  const { ask, requests, history, githubStatus } = openChat(data.links.Portfolio, 200, (url, options) => {
+    urls.push(String(url));
+    assert.equal(options.credentials, 'omit');
+    assert.equal(options.referrerPolicy, 'no-referrer');
+    assert.equal(options.body, undefined);
+    if (urls.length === 1) return new Response(null, { status: 503 });
+    return Response.json(['planet-renderer', data.github.practice].map(name => ({
+      owner: { login: 'Harshalhellow' }, name, fork: name === data.github.practice,
+      private: false, visibility: 'public', language: 'Rust', topics: ['graphics']
+    })));
+  });
+  await ask('Tell me about planet-renderer');
+  assert.match(history.children[0].children[1].textContent, /Rust.*graphics/);
+  assert.match(githubStatus.textContent, /2 public repositories/);
+  assert.deepEqual(urls, ['https://example.test/api/github', 'https://api.github.com/users/Harshalhellow/repos?type=owner&per_page=100&page=1']);
+  assert.equal(requests.length, 0);
+});
+
+test('an open chat picks up new repositories, problem attempts and removals and survives a rate limit', async () => {
+  let version = 0;
+  const { ask, requests, history, advanceInterval, githubStatus } = openChat(data.links.Portfolio, 200, url => {
+    if (version === 2) return new Response(null, { status: 429 });
+    if (url.includes('/users/')) {
+      return Response.json([data.github.practice, version ? 'orbit-sim' : 'old-project'].map(name => ({
+        owner: { login: 'Harshalhellow' }, name, fork: false,
+        private: false, visibility: 'public', language: name === data.github.practice ? 'C++' : 'Rust'
+      })));
+    }
+    const files = ['two-integer-sum/submission-3.cpp'];
+    if (version) files.push('two-integer-sum/submission-6.cpp', 'house-robber/submission-0.py');
+    return Response.json({ truncated: false, tree: files.map(path => ({
+      path: 'Data Structures & Algorithms/' + path, type: 'blob'
+    })) });
+  }, '');
+  await ask('How many NeetCode problems?');
+  assert.match(history.children[0].children[1].textContent, /1 C\+\+ submission across 1 distinct problem/);
+  version++;
+  advanceInterval();
+  await ask('List all repositories');
+  assert.match(history.children[1].children[1].textContent, /orbit-sim/);
+  assert.doesNotMatch(history.children[1].children[1].textContent, /old-project/);
+  await ask('How many NeetCode submissions?');
+  assert.match(history.children[2].children[1].textContent, /3 submissions.*2 distinct problems/);
+  assert.match(githubStatus.textContent, /2 NeetCode problems/);
+  version++;
+  advanceInterval();
+  await ask('Explain House Robber');
+  assert.match(history.children[3].children[1].textContent, /Python submission/);
+  assert.equal(requests.length, 0);
 });

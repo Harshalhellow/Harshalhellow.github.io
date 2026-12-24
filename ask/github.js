@@ -1,8 +1,20 @@
 // Only curated notes that still match the public snapshot can appear in answers.
-const githubGuide = (() => {
-  const { repositories, practice, problems } = typeof module !== 'undefined'
-    ? require('./github-index') : githubIndex;
+function createGithubGuide(index) {
+  const { repositories, practice, problems, otherSubmissions = {}, branch = 'main' } = index;
+  const languages = typeof module !== 'undefined' ? require('./submission-languages') : submissionLanguages;
   const notes = typeof module !== 'undefined' ? require('./neetcode') : neetcodeNotes;
+  const files = new Map(Object.entries(problems).map(([slug, ids]) =>
+    [slug, ids.map(id => 'submission-' + id + '.cpp')]));
+  for (const [slug, names] of Object.entries(otherSubmissions)) {
+    files.set(slug, [...(files.get(slug) || []), ...names]);
+  }
+  const languageOf = file => languages[file.split('.').at(-1)];
+  const submissions = [...files.values()].flat();
+  const practiceLanguages = [...new Set(submissions.map(languageOf))];
+  const repoLanguages = [...new Set(repositories.filter(r => !r.fork && r.language)
+    .map(r => r.language).concat(practiceLanguages))];
+  const hasPractice = repositories.some(r => !r.fork && r.name === practice);
+  const hasRepo = name => repositories.some(r => !r.fork && r.name === name);
 
   const repoNotes = {
     workshop1: 'Harshal’s C++ workshops cover inheritance, file I/O, exception handling and unit tests. Ship extends GameEntity, and another exercise handles invalid numbers read from a file.',
@@ -60,18 +72,24 @@ const githubGuide = (() => {
   const groups = {};
   for (const [topic, entries] of Object.entries(notes)) {
     for (const [slug, [id, approach]] of Object.entries(entries)) {
-      if (!problems[slug]?.includes(id)) continue;
+      if (!files.get(slug)?.includes('submission-' + id + '.cpp')) continue;
       byProblem.set(slug, { topic, id, approach });
       (groups[topic] ??= []).push(slug);
     }
   }
-  const slugs = Object.keys(problems);
+  const slugs = [...files.keys()];
   for (const slug of slugs) {
     if (!byProblem.has(slug)) (groups['Other practice'] ??= []).push(slug);
   }
-  const count = Object.values(problems).reduce((sum, ids) => sum + ids.length, 0);
-  const summary = 'Harshal’s public NeetCode repository contains ' + count + ' C++ submissions across ' +
-    slugs.length + ' distinct problems.';
+  function describeFiles(names) {
+    const types = [...new Set(names.map(languageOf))];
+    return names.length + (types.length === 1 ? ' ' + types[0] : '') +
+      (names.length === 1 ? ' submission' : ' submissions') +
+      (types.length > 1 ? ' in ' + types.join(', ') : '');
+  }
+  const summary = hasPractice ? 'Harshal’s public NeetCode repository contains ' + describeFiles(submissions) +
+    ' across ' + slugs.length + ' distinct ' + (slugs.length === 1 ? 'problem.' : 'problems.') :
+    'There is no public NeetCode repository in the current GitHub index.';
   const caveat = 'The files include repeat attempts, so they don’t establish how many problems he passed.';
   const titles = Object.fromEntries(slugs.map(slug => [slug, slug.split('-').map((word, i) => {
     if (/^(bst|lru|ii|2d)$/.test(word)) return word.toUpperCase();
@@ -82,7 +100,7 @@ const githubGuide = (() => {
 
   function clean(text) {
     return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9+]+/g, ' ').trim();
+      .toLowerCase().replace(/c#/g, 'csharp').replace(/['’]/g, '').replace(/[^a-z0-9+]+/g, ' ').trim();
   }
 
   function matchPractice(q) {
@@ -90,7 +108,7 @@ const githubGuide = (() => {
     // Prefer the full name, e.g. Two Sum II over Two Sum.
     let slug, length = 0;
     for (const key of slugs) {
-      for (const name of [clean(key), ...(aliases[key] || [])]) {
+      for (const name of [clean(key), ...(Object.hasOwn(aliases, key) ? aliases[key] : [])]) {
         if (name.length > length && query.includes(' ' + name + ' ')) {
           slug = key;
           length = name.length;
@@ -106,8 +124,11 @@ const githubGuide = (() => {
     if (repo.fork) return 'A fork. It provides no independent evidence of Harshal’s contributions.';
     if (repo.name === practice) return summary;
     const project = projects.find(p => p.code?.split('/')[4] === repo.name);
-    return project?.title || repoNotes[repo.name] || (repo.language
-      ? 'GitHub lists ' + repo.language + ' as the main language.' : 'No implementation details are indexed.');
+    if (project) return project.title;
+    if (Object.hasOwn(repoNotes, repo.name) && !repo.language) return repoNotes[repo.name];
+    if (repo.name === 'harshal.github.io') return repoNotes[repo.name];
+    return (repo.language ? 'GitHub lists ' + repo.language + ' as the main language.' :
+      'GitHub hasn’t identified a main language.') + (repo.topics?.length ? ' Topics include ' + repo.topics.join(', ') + '.' : '');
   }
 
   // Use user turns only to select reviewed examples. Never copy question text
@@ -124,12 +145,13 @@ const githubGuide = (() => {
     return {
       publicRepositories: Object.fromEntries(repositories.map(repo => [repo.name, describe(repo, projects)])),
       repositoryCount: repositories.length,
+      repoLanguages,
       neetcode: slugs.length ? {
         summary, caveat,
         problemsByTopic: Object.fromEntries(Object.entries(groups).map(([topic, keys]) =>
           [topic, keys.map(key => titles[key]).join(', ')])),
         examples: Object.fromEntries([...selected].slice(0, 4).map(key => [titles[key], {
-          submissions: problems[key].length,
+          submissions: files.get(key).length,
           approach: byProblem.get(key)?.approach
         }]))
       } : undefined
@@ -140,40 +162,50 @@ const githubGuide = (() => {
     const home = data.links.GitHub;
     const repoURL = home + '/' + practice;
     const overview = { 'Public repositories': home + '?tab=repositories' };
+    if (hasPractice) overview.NeetCode = repoURL;
     const all = 'Show all GitHub repositories';
     const dsa = 'What has he practised on NeetCode?';
-    const prompts = [dsa, 'Show C++ workshops', all];
+    const prompts = [hasPractice && dsa, hasRepo('workshop1') && 'Show C++ workshops', all].filter(Boolean);
     const result = (text, links, topic, suggestions = prompts) => ({ text, links, topic, prompts: suggestions });
     const contains = term => (' ' + q + ' ').includes(' ' + clean(term) + ' ');
     const github = /\b(git ?hub|repos?|repositories|repository|harshalhellow)\b/.test(q);
     const practiceQuery = /\b(neet ?code|leet ?code|dsa|data structures?|algorithms?|coding (problems?|questions?|challenges?|interviews?|practice)|problem solving|competitive programming|interview prep)\b/.test(q);
     const followup = /\b(it|its|this|that|there|those|these|which ones|how many|examples?|more|details?|approach|how did he|what (tools?|language)|show (me )?(the )?(code|source)|what else)\b/.test(q);
     const { slug, topic } = matchPractice(q);
-    const lastProblem = previous?.startsWith('problem:') ? previous.slice(8) : null;
-    const lastGroup = previous?.startsWith('group:') ? previous.slice(6) : null;
+    const lastProblem = previous?.startsWith('problem:') && files.has(previous.slice(8)) ? previous.slice(8) : null;
+    const lastGroup = previous?.startsWith('group:') && Object.hasOwn(groups, previous.slice(6)) ? previous.slice(6) : null;
     const afterPractice = lastProblem || lastGroup || previous === 'neetcode';
     const asksForCounts = /\b(solved?|pass(ed)?|accept(ed|ance)?|rank(ing)?|success|rating|score|how many)\b/.test(q);
     const morePractice = afterPractice && /\b(other|more|which|what) (questions?|problems?|topics?|examples?)\b/.test(q);
 
-    function submission(key) {
+    function submission(key, filename) {
       const note = byProblem.get(key);
-      const id = note?.id ?? problems[key].at(-1);
-      return repoURL + '/blob/main/Data%20Structures%20%26%20Algorithms/' + key + '/submission-' + id + '.cpp';
+      const file = filename || (note ? 'submission-' + note.id + '.cpp' : files.get(key).at(-1));
+      return repoURL + '/blob/' + branch.split('/').map(encodeURIComponent).join('/') +
+        '/Data%20Structures%20%26%20Algorithms/' + key + '/' + file;
     }
 
+    if (!slugs.length && practiceQuery) return result(summary, overview, 'github');
     if (slugs.length && (slug || topic || practiceQuery || morePractice || (afterPractice && followup && !github))) {
       const key = slug || (!topic && !practiceQuery && !morePractice && lastProblem);
       if (key) {
         const note = byProblem.get(key);
-        const n = problems[key].length;
-        const text = 'Harshal has ' + n + ' C++ submission' + (n === 1 ? '' : 's') + ' for ' + titles[key] +
-          ' on NeetCode. ' + (note?.approach || 'The repository links to his code.') +
+        const names = files.get(key);
+        const text = 'Harshal has ' + describeFiles(names) + ' for ' + titles[key] +
+          ' on NeetCode. ' + (note?.approach || 'You can inspect the submitted code on GitHub.') +
           (asksForCounts ? ' GitHub does not confirm an accepted result.' : '');
-        return result(text, { 'View C++ submission': submission(key), NeetCode: repoURL }, 'problem:' + key,
+        const links = {};
+        if (note) links['View C++ submission'] = submission(key);
+        for (const file of names) {
+          const label = 'View ' + languageOf(file) + ' submission';
+          if (!note || languageOf(file) !== 'C++') links[label] = submission(key, file);
+        }
+        if (names.length > 1) links['All attempts'] = submission(key).replace('/blob/', '/tree/').replace(/\/[^/]+$/, '');
+        return result(text, { ...links, NeetCode: repoURL }, 'problem:' + key,
           ['Show other NeetCode topics', 'Show C++ workshops', all]);
       }
       const area = topic || (!practiceQuery && (lastGroup || (morePractice && byProblem.get(lastProblem)?.topic)));
-      if (area) {
+      if (area && area !== 'Other practice') {
         const items = groups[area];
         const text = 'Harshal has C++ submissions for ' + items.length + ' NeetCode problems on ' +
           area.toLowerCase() + ', including ' + items.slice(0, 3).map(s => titles[s]).join(', ') + '. ' +
@@ -181,14 +213,21 @@ const githubGuide = (() => {
         return result(text, Object.fromEntries(items.slice(0, 3).map(s => [titles[s], submission(s)])),
           'group:' + area, items.slice(0, 2).map(s => 'Explain ' + titles[s]).concat(dsa));
       }
-      let text = summary + ' ' + (asksForCounts ? caveat :
-        'His practice covers ' + Object.keys(groups).join(', ').toLowerCase() + '.');
+      const topics = Object.keys(groups).filter(t => t !== 'Other practice');
+      let text = summary;
+      if (asksForCounts) text += ' ' + caveat;
+      else if (topics.length) text += ' His practice covers ' + topics.join(', ').toLowerCase() + '.';
       if (/\bleet ?code\b/.test(q)) text += ' I can’t verify a separate LeetCode record.';
       const links = { NeetCode: repoURL };
+      const unreviewed = (groups['Other practice'] || []).slice(0, 3);
+      if (unreviewed.length && !asksForCounts) {
+        text += ' Other submissions include ' + unreviewed.map(s => titles[s]).join(', ') + '.';
+        for (const s of unreviewed) links[titles[s]] = submission(s);
+      }
       for (const s of examples) links[titles[s]] = submission(s);
       if (examples.length && !asksForCounts) text += ' For ' + titles[examples[0]] + ', ' +
         byProblem.get(examples[0]).approach.replace(/^He /, 'he ');
-      return result(text, links, 'neetcode', examples.map(s => 'Explain ' + titles[s]));
+      return result(text, links, 'neetcode', [...examples, ...unreviewed].slice(0, 3).map(s => 'Explain ' + titles[s]));
     }
 
     const workshop = /\b(workshops?|cpp workshops?|oop|object oriented|inheritance|file (io|i o|handling)|exception handling|unit test(s|ing)?)\b/.test(q);
@@ -205,31 +244,45 @@ const githubGuide = (() => {
       const item = repo || lastRepo;
       const url = home + '/' + item.name;
       const links = { [item.name]: url };
-      for (const [label, path] of Object.entries(extraLinks[item.name] || {})) links[label] = url + '/' + path;
+      for (const [label, path] of Object.entries(Object.hasOwn(extraLinks, item.name) ? extraLinks[item.name] : {})) links[label] = url + '/' + path;
       return result(item.name + ' — ' + describe(item, data.projects), links, 'repo:' + item.name);
     }
-    if (!github && !(previous === 'github' && followup)) return null;
-    const languages = {
+    const newLanguage = repoLanguages.some(lang => contains(lang) &&
+      !data.projects.some(p => p.tech.includes(lang)));
+    if (!github && !newLanguage && !(previous === 'github' && followup)) return null;
+    const extraLanguages = {
       workshop1: ['C++'], Valobutbetter: ['C++'], 'harshal.github.io': ['JavaScript']
     };
-    const matches = repositories.filter(r => !r.fork && [r.language, ...(languages[r.name] || [])].some(lang =>
-      lang && contains(lang)));
+    const matches = repositories.filter(r => !r.fork && [r.language, ...(r.topics || []),
+      ...(r.name === practice ? practiceLanguages : []),
+      ...(Object.hasOwn(extraLanguages, r.name) ? extraLanguages[r.name] : [])].some(lang => lang && contains(lang)));
     if (matches.length) {
       return result(matches.map(r => '• ' + r.name + ' — ' + describe(r, data.projects)).join('\n'),
         Object.fromEntries(matches.map(r => [r.name, home + '/' + r.name])), 'github');
     }
     if (/\b(skills?|strengths?|experience|know|good at|languages?|technologies|examples?|evidence)\b/.test(q)) {
-      return result('Harshal’s C++ work includes inheritance and unit tests in workshop1, a genetic algorithm for 2048 and coding interview practice. ' +
-        summary + ' He also uses Python for the Showdown agent and JavaScript for the volunteer platform and this site.',
-        { ...overview, NeetCode: repoURL, 'C++ workshops': home + '/workshop1/branches' }, 'github');
+      const evidence = [];
+      if (hasRepo('workshop1')) {
+        evidence.push('Harshal practised C++ inheritance and unit tests in workshop1.');
+        overview['C++ workshops'] = home + '/workshop1/branches';
+      }
+      if (hasPractice) evidence.push(summary);
+      if (hasRepo('pokemon-showdown-aibestai-')) evidence.push('He built the Showdown agent in Python.');
+      if (hasRepo('VolunteeringWebsite')) evidence.push('He used JavaScript on the volunteer platform.');
+      const extra = repoLanguages.filter(lang => !evidence.some(fact => fact.includes(lang)));
+      if (extra.length) evidence.push('Other languages on GitHub include ' + extra.join(', ') + '.');
+      return result(evidence.join(' ') || 'No languages are listed for these repositories.', overview, 'github');
     }
     const rows = repositories.map(r => '• ' + r.name + ' — ' + (r.name === practice ? 'NeetCode practice' :
       r.fork ? 'fork' : describe(r, data.projects).split('. ')[0].replace(/\.$/, '')));
     return result('Harshal has ' + rows.length + ' public repositories on GitHub.\n' + rows.join('\n'),
-      { ...overview, NeetCode: repoURL }, 'github', [dsa, 'Show C++ workshops', 'Tell me about Valobutbetter']);
+      overview, 'github', [...prompts.filter(p => p !== all), 'What skills does his GitHub show?']);
   }
 
-  return { clean, answer, facts, practice, summary };
-})();
+  return { clean, answer, facts, practice, summary, hasPractice, hasRepo, repoLanguages,
+    problemCount: slugs.length, fromIndex: createGithubGuide };
+}
+
+const githubGuide = createGithubGuide(typeof module !== 'undefined' ? require('./github-index') : githubIndex);
 
 if (typeof module !== 'undefined') module.exports = githubGuide;

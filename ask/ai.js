@@ -35,7 +35,8 @@ const portfolioAI = (() => {
       'Do not attribute forks, empty repositories or README-only projects to him as engineering work.',
       'Reply in 2–4 short sentences in plain Australian English. No Markdown or URLs. The site supplies links.',
       JSON.stringify(evidence),
-      'Keep evidence attached to its source. The C++ unit tests and inheritance exercises are in workshop1. NeetCode counts include repeat attempts. Always mention that limitation when asked how many he solved.',
+      'Keep evidence attached to its source. ' + (data.github.hasRepo('workshop1') ? 'The C++ unit tests and inheritance exercises are in workshop1. ' : '') +
+        'NeetCode counts may include repeat attempts. Always mention that limitation when asked how many he solved.',
       ...(match ? ['For the GitHub part of this question, use these verified facts. Keep their attribution and qualifications. Do not add other skills or results.',
         JSON.stringify(match.text)] : [])
     ].join('\n');

@@ -3,7 +3,7 @@
 function portfolioAnswer(data, question, previous = null) {
   const { projects, links, github } = data;
   const { clean } = github;
-  const practice = { 'NeetCode submissions': links.GitHub + '/' + github.practice };
+  const practice = github.hasPractice ? { 'NeetCode submissions': links.GitHub + '/' + github.practice } : {};
   const q = clean(question);
   const asks = pattern => pattern.test(q);
   const contains = term => term && (' ' + q + ' ').includes(' ' + clean(term) + ' ');
@@ -127,7 +127,9 @@ function portfolioAnswer(data, question, previous = null) {
     return answerProject(last);
   if (asks(/\b(skills?|proficient|good at|toolkit|tooling|strengths|can he code|programming experience|coding experience)\b/) || tech) {
     const text = Object.entries(data.skills).map(([area, names]) => area + ' — ' + names.join(', ')).join('\n');
-    return result(text + '\n' + github.summary, { ...resume, ...practice, GitHub: links.GitHub },
+    const languages = github.repoLanguages.filter(lang => !data.skills.Languages.includes(lang));
+    const extras = languages.length ? '\nAlso on GitHub — ' + languages.join(', ') : '';
+    return result(text + extras + '\n' + github.summary, { ...resume, ...practice, GitHub: links.GitHub },
       ['What has he practised on NeetCode?', 'Show C++ projects', 'Show Python projects']);
   }
   if (role || asks(/\b(experience|shipped|ship)\b/))

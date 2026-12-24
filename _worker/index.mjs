@@ -49,8 +49,19 @@ export default {
   async scheduled(controller, env) {
     // Only a complete refresh replaces the previous value. Public requests
     // can never trigger GitHub traffic or supply their own repository data.
-    const index = await buildIndex();
-    await env.GITHUB_INDEX.put(snapshotKey, JSON.stringify({ ...index, checkedAt: controller.scheduledTime }));
+    const checkedAt = controller.scheduledTime;
+    try {
+      const index = await buildIndex();
+      await env.GITHUB_INDEX.put(snapshotKey, JSON.stringify({ ...index, checkedAt }));
+    } catch (cause) {
+      // Distinguish a missed invocation from GitHub rate limiting without
+      // persisting response bodies or exposing diagnostics on the public route.
+      const status = /^GitHub returned (\d+)/.exec(cause.message)?.[1];
+      await env.GITHUB_INDEX.put(snapshotKey + '-failure', JSON.stringify({
+        checkedAt, reason: status ? 'GitHub HTTP ' + status : cause.name
+      }), { expirationTtl: 3600 });
+      throw cause;
+    }
   },
 
   async fetch(request, env) {

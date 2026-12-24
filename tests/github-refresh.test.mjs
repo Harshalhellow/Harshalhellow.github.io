@@ -66,6 +66,7 @@ test('a background refresh feeds the browser and hosted model and a failed refre
   truncated = true;
   await assert.rejects(worker.scheduled({ scheduledTime: 2000 }, env), /Incomplete/);
   assert.deepEqual(await (await worker.fetch(get(), env)).json(), index);
+  assert.deepEqual(JSON.parse(values.get('public-github-v1-failure')), { checkedAt: 2000, reason: 'Error' });
   assert.equal((await worker.fetch(get({ Origin: 'https://example.test' }), env)).status, 403);
   assert.equal((await worker.fetch(new Request(get(), { method: 'POST' }), env)).status, 405);
 });

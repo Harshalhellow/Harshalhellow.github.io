@@ -124,7 +124,7 @@ const portfolio = {
       title: '2048 genetic algorithm',
       category: 'Game AI',
       summary: 'Harshal built a genetic algorithm that trains a C++ player to choose moves in 2048.',
-      results: 'In the seed 42 example, the best player’s average score on 32 unseen games rose from 14,283 to 15,795 (+10.6%) after 20 generations. Other runs can score lower.',
+      results: 'For one example run with seed 42, the generation 0 and generation 20 leaders averaged 14,283 and 15,795 points respectively on the same 32 unseen games (+10.6%). Other runs can score higher or lower. The project reports no all-time record or win rate.',
       details: 'A population of 32 players evolves over 20 generations. Selection, crossover and mutation adjust seven weights for scoring possible moves. The trainer compares leaders on 32 games excluded from training. Crop slide is a separate puzzle with fixed position weights.',
       role: 'Harshal extended a move evaluator into a genetic algorithm and made the C++ trainer run in the browser through WebAssembly.',
       tech: ['C++', 'WebAssembly', 'JavaScript', 'genetic algorithms', 'weighted scoring'],

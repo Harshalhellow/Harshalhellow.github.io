@@ -34,7 +34,7 @@ test('the public demo describes Cloudflare, quick answers and the separate Pytho
 test('training and evaluation questions link to the 2048 example', () => {
   assert.equal(ask('Can I train the bot?').topic, '2048');
   assert.equal(ask('How does the bot work?', '2048').topic, '2048');
-  assert.match(ask('What are the 2048 results?').text, /32 unseen games.*10\.6%/);
+  assert.match(ask('What are the 2048 results?').text, /seed 42.*32 unseen games.*10\.6%.*higher or lower/);
 });
 
 test('each project supports follow-ups and a topic change', () => {

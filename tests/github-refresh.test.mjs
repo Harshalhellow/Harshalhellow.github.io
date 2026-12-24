@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import worker from '../_worker/index.mjs';
 import portfolio from '../ask/portfolio.js';
 import answer from '../ask/answers.js';
@@ -12,6 +13,15 @@ const metadata = (name, language) => ({
 });
 const file = path => ({ path: 'Data Structures & Algorithms/' + path, type: 'blob' });
 const get = (headers = { Origin: origin }) => new Request('https://example.test/api/github', { headers });
+
+test('the deployed Worker has the five-minute schedule, snapshot binding and redirect support', () => {
+  const config = JSON.parse(readFileSync(new URL('../_worker/wrangler.jsonc', import.meta.url), 'utf8'));
+  assert.deepEqual(config.triggers.crons, ['*/5 * * * *']);
+  assert.ok(config.kv_namespaces.some(({ binding, id }) => binding === 'GITHUB_INDEX' && id));
+  // Without this flag the configured Workers runtime rejects redirect: 'error'
+  // before the first GitHub request, even though Node accepts it.
+  assert.ok(config.compatibility_flags.includes('fetch_redirect_error'));
+});
 
 test('a background refresh feeds the browser and hosted model and a failed refresh keeps the last good data', async t => {
   const values = new Map();

@@ -1,0 +1,65 @@
+name: Refresh Ask Harshal
+on:
+  schedule:
+    - cron: '2-59/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/ask-github.yml
+      - ask/github-source.js
+      - ask/submission-languages.js
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ask-harshal-public-index
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Read public repository metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'JS'
+          import buildIndex from './ask/github-source.js';
+          import { writeFile } from 'node:fs/promises';
+          const index = await buildIndex(async path => {
+            const res = await fetch('https://api.github.com/' + path, {
+              headers: { Authorization: 'Bearer ' + process.env.GH_TOKEN },
+              redirect: 'error', signal: AbortSignal.timeout(15000)
+            });
+            if (res.status !== 200) throw new Error('GitHub HTTP ' + res.status);
+            return res.json();
+          });
+          await writeFile(process.env.RUNNER_TEMP + '/snapshot.json', JSON.stringify(index) + '\n');
+          JS
+      - name: Publish only changed metadata on the data branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch=codex/ask-harshal-data
+          remote="https://github.com/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          cd "$RUNNER_TEMP"
+          git init -q -b "$branch" public-data
+          cd public-data
+          git remote add origin "$remote"
+          if git ls-remote --exit-code --heads origin "$branch"; then
+            git fetch --depth=1 origin "$branch"
+            git checkout -q -B "$branch" FETCH_HEAD
+          fi
+          cp ../snapshot.json index.json
+          git add -- index.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh public GitHub metadata"
+          git push origin "HEAD:refs/heads/$branch"

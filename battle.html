@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Battle the bot | Harshal Mishra</title>
-  <meta name="description" content="Challenge the scoring rules from my Pokémon Showdown AI in a three-on-three robot battle. See how the bot ranks each move.">
+  <meta name="description" content="Challenge RandSearchr9 to a Gen 9 Random Battle on Pokémon Showdown or try the three-on-three robot demo and inspect each move.">
   <link rel="canonical" href="https://harshalhellow.github.io/battle.html">
   <meta name="theme-color" content="#faf9f6">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="battle/game.css">
+  <link rel="stylesheet" href="battle/game.css?v=2">
   <script defer src="nav.js"></script>
+  <script defer src="battle/showdown.js"></script>
   <script defer src="battle/engine.js"></script>
   <script defer src="battle/game.js"></script>
 </head>
@@ -37,9 +38,28 @@
   <main id="main-content" class="wrap">
     <header class="battle-intro">
       <h1>Battle the bot<span class="accent">.</span></h1>
-      <p>This three-on-three robot battle uses scoring rules from my <a href="projects.html#showdown">Pokémon Showdown AI</a>. The whole match runs in your browser.</p>
+      <a class="link" href="projects.html#showdown">About the AI <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
     </header>
-    <noscript>Enable JavaScript to play, or <a class="link" href="projects.html#showdown">read about the agent</a>.</noscript>
+    <section id="showdown" aria-labelledby="showdown-title" data-bot-base="https://randsearchr9.onrender.com">
+      <div class="challenge">
+        <div>
+          <h2 id="showdown-title">Pokémon Showdown</h2>
+          <p>Choose a guest name in Showdown. Select <strong>[Gen 9] Random Battle</strong> and press <strong>Challenge</strong> to play against RandSearchr9.</p>
+          <p id="bot-status" role="status" aria-atomic="true">The bot accepts one unranked battle at a time.</p>
+        </div>
+        <div class="challenge-actions">
+          <button type="button" class="button" hidden id="play-here" aria-controls="showdown-client">Play here <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></button>
+          <button type="button" class="button outline" hidden id="end-session" aria-controls="showdown-client">Cancel</button>
+          <a class="link" id="challenge-link" href="https://play.pokemonshowdown.com/challenge-randsearchr9" target="_blank" rel="noopener noreferrer">Open in new tab <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+        </div>
+      </div>
+      <iframe id="showdown-client" hidden title="Pokémon Showdown challenge against RandSearchr9" referrerpolicy="no-referrer"></iframe>
+    </section>
+    <noscript>Enable JavaScript to play on this page, or open the challenge in a new tab.</noscript>
+    <div class="robot-intro">
+      <h2>Robot battle</h2>
+      <p>Try my scoring rules in a three-on-three match and see why the bot picked each move. This demo runs locally in your browser.</p>
+    </div>
     <div class="battle" hidden>
       <section aria-label="Robot battle">
         <div class="battle-bar">

@@ -54,7 +54,7 @@ export default {
       });
       const choice = result.choices?.[0];
       if (choice?.finish_reason === 'length') return error(503);
-      const answer = chat.checkReply(choice?.message?.content ?? result.response);
+      const answer = chat.groundedReply(choice?.message?.content ?? result.response, portfolio, messages);
       return Response.json({ answer }, { headers });
     } catch {
       // A quota error or failed model request should trigger the local answer.

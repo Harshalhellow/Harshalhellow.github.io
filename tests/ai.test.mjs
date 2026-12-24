@@ -89,9 +89,29 @@ test('the Worker selects the actual C++ technique for a follow-up without trusti
   });
   assert.equal(response.status, 200);
   assert.match(prompt, /Sliding Window Maximum.*ordered map/);
-  assert.match(prompt, /Never infer acceptance/);
+  assert.match(prompt, /Never infer solved counts, acceptance/);
   assert.doesNotMatch(prompt, /untrusted-request|unverified-claim/);
   assert.doesNotMatch(ai.instructions(data, 'hosted'), /largest key as the window moves/);
+});
+
+test('GitHub skills and solved-count questions get the same precise facts as quick answers', () => {
+  for (const content of ['What skills does his GitHub show?', 'How many NeetCode problems has he solved?']) {
+    const prompt = ai.instructions(data, 'hosted', [{ role: 'user', content }]);
+    const match = data.github.answer(data, data.github.clean(content));
+    assert.ok(prompt.endsWith(JSON.stringify(match.text)));
+    assert.match(prompt, /unit tests and inheritance exercises are in workshop1/);
+    assert.doesNotMatch(prompt, /https:\/\/|Django|Databricks/);
+  }
+});
+
+test('unsupported model claims of accepted submissions revert to the reviewed response', () => {
+  const skills = [{ role: 'user', content: 'What skills does his GitHub show?' }];
+  assert.match(ai.groundedReply('The NeetCode files demonstrate unit tests.', data, skills), /unit tests in workshop1/);
+  const count = [{ role: 'user', content: 'How many NeetCode problems has he solved?' }];
+  assert.match(ai.groundedReply('He solved them all.', data, count), /repeat attempts/);
+  const example = [{ role: 'user', content: 'Tell me about Sliding Window Maximum.' }];
+  assert.match(ai.groundedReply('His solution passed.', data, example), /ordered map/);
+  assert.equal(ai.groundedReply('He used an ordered map.', data, example), 'He used an ordered map.');
 });
 
 test('foreign origins, incorrect methods and invalid conversations never call the model', async () => {

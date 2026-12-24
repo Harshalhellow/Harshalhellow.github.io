@@ -3,6 +3,7 @@ import chat from '../ask/ai.js';
 import buildIndex from '../ask/github-source.js';
 
 const snapshotKey = 'public-github-v1';
+const mirror = 'https://raw.githubusercontent.com/Harshalhellow/Harshalhellow.github.io/codex/ask-harshal-data/index.json';
 const origin = new URL(portfolio.links.Portfolio).origin;
 const headers = {
   'Access-Control-Allow-Origin': origin,
@@ -22,6 +23,23 @@ async function loadSnapshot(env) {
   } catch {
     // The bundled snapshot remains usable while KV is unavailable.
     return null;
+  }
+}
+
+// GitHub's anonymous API quota can be shared with other Cloudflare users.
+// The site's GitHub Actions job uses the same indexer with a job-scoped token.
+async function refreshIndex() {
+  try {
+    return { ...await buildIndex(), source: 'api' };
+  } catch (cause) {
+    if (!/^GitHub returned (403|429) /.test(cause.message)) throw cause;
+    const response = await fetch(mirror, { redirect: 'error', signal: AbortSignal.timeout(10000) });
+    if (response.status !== 200) throw new Error('Mirror HTTP ' + response.status);
+    const index = await response.json();
+    if (index?.practice !== portfolio.github.practice || !Array.isArray(index.repositories) ||
+        !index.problems || Array.isArray(index.problems)) throw new Error('Invalid public index');
+    portfolio.github.fromIndex(index);
+    return { ...index, source: 'actions' };
   }
 }
 
@@ -51,7 +69,7 @@ export default {
     // can never trigger GitHub traffic or supply their own repository data.
     const checkedAt = controller.scheduledTime;
     try {
-      const index = await buildIndex();
+      const index = await refreshIndex();
       await env.GITHUB_INDEX.put(snapshotKey, JSON.stringify({ ...index, checkedAt }));
     } catch (cause) {
       // Distinguish a missed invocation from GitHub rate limiting without

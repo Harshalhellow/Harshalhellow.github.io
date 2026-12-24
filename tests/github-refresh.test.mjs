@@ -94,3 +94,20 @@ test('new files work without reviewed notes and stale topics cannot use deleted 
   assert.match(answer(data, 'House Robber').text, /1 C\+\+ submission/);
   assert.doesNotMatch(ai.instructions(data, 'hosted'), /N-Queens/);
 });
+
+test('the scheduled Worker reads the Actions mirror when GitHub rejects anonymous API access', async t => {
+  const saved = new Map();
+  const env = { GITHUB_INDEX: { put: (key, value) => saved.set(key, JSON.parse(value)) } };
+  let valid = true;
+  t.mock.method(globalThis, 'fetch', async url => {
+    if (url.startsWith('https://api.github.com/')) return new Response(null, { status: 403 });
+    assert.equal(url, 'https://raw.githubusercontent.com/Harshalhellow/Harshalhellow.github.io/codex/ask-harshal-data/index.json');
+    return Response.json(valid ? { repositories: [], practice: repo, problems: {} } : {});
+  });
+  await worker.scheduled({ scheduledTime: 1000 }, env);
+  const previous = saved.get('public-github-v1');
+  assert.equal(previous.source, 'actions');
+  valid = false;
+  await assert.rejects(worker.scheduled({ scheduledTime: 2000 }, env), /Invalid public index/);
+  assert.equal(saved.get('public-github-v1'), previous);
+});

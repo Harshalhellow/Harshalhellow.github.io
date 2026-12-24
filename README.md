@@ -29,7 +29,9 @@ On a preview origin or with an empty `data-chat-endpoint` in `ask.html`, questio
 
 ### Automatic GitHub updates
 
-Every five minutes a scheduled Worker checks the public repositories owned by Harshalhellow and the synced files under `Data Structures & Algorithms/<problem>/submission-<number>.<extension>`. It saves names, main languages, topic tags, fork status and recognised submission paths to Workers KV. Timeouts, rate limits and incomplete trees leave the last complete snapshot intact. GitHub receives no visitor questions. The job uses no GitHub token.
+Every five minutes a scheduled Worker checks the public repositories owned by Harshalhellow and the synced files under `Data Structures & Algorithms/<problem>/submission-<number>.<extension>`. It saves names, main languages, topic tags, fork status and recognised submission paths to Workers KV. GitHub receives no visitor questions.
+
+The [Refresh Ask Harshal workflow](https://github.com/Harshalhellow/Harshalhellow.github.io/actions/workflows/ask-github.yml) runs the same indexer with GitHub’s temporary job token. It checks every five minutes and commits only changed metadata to `index.json` on the `codex/ask-harshal-data` branch. The Worker uses that public mirror if GitHub refuses its anonymous request (403 or 429). No personal token is needed. Both schedules can incur delays. The response identifies the source as `api` or `actions`. Failed refreshes leave the last complete snapshot intact and record a short-lived diagnostic in KV under `public-github-v1-failure`.
 
 The live page reads `GET /api/github` from the Worker on load and every five minutes while visible. It also checks on return or before a question, at most once per minute. The Worker reads the snapshot independently before generating a reply. The chat displays the check time, public repository count and distinct problem count. The GET response includes `checkedAt` in Unix milliseconds.
 

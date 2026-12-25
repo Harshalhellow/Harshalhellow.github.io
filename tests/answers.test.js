@@ -12,7 +12,7 @@ test('recruiter questions lead to relevant examples and public links', () => {
   assert.match(experience.text, /10\+ tickets.*word limits.*filters/);
   assert.equal(experience.links['View experience'], data.links.Portfolio + '#chatmate');
   assert.match(ask('Which projects use machine learning?').text, /Rail Break Prediction.*colon cancer.*SadTalker/s);
-  assert.match(ask('What did Harshal build in Python?').text, /Chatmate.*Robot battle simulator/s);
+  assert.match(ask('What did Harshal build in Python?').text, /Chatmate.*Pokémon Showdown/s);
   assert.doesNotMatch(ask('What did Harshal build in Python?').text, /Ask Harshal/);
   assert.match(ask('What was his role?').text, /Assistant Researcher and Software Developer/);
   assert.match(ask('What tools did he use?').text, /Python.*Django.*PyTorch/s);
@@ -65,7 +65,7 @@ test('each project supports follow-ups and a topic change', () => {
 });
 
 test('aliases, skill search, team roles and education stay distinct', () => {
-  assert.match(ask('Python projects').text, /Robot battle simulator/);
+  assert.match(ask('Python projects').text, /Pokémon Showdown/);
   assert.match(ask('What tools did he use on rail?').text, /MLflow/);
   assert.match(ask('Which database does the volunteering site use?').text, /MySQL/);
   assert.match(ask('Which projects use C++?').text, /Farming simulator.*2048 genetic algorithm/s);
@@ -75,7 +75,10 @@ test('aliases, skill search, team roles and education stay distinct', () => {
   assert.match(ask('Tell me about teamwork.').text, /nine-person team.*Volunteer platform/s);
   assert.equal(ask('Can I see his résumé?').links['View résumé'], data.links.Résumé);
   assert.equal(ask('How does the pokemon agent score moves?').topic, 'showdown');
-  assert.equal(ask('How does the robot battle simulator work?').links['Battle the bot'], 'battle.html');
+  const challenge = ask('How do I challenge RandSearchr9?');
+  assert.equal(challenge.links['Battle the bot'], 'battle.html');
+  assert.match(challenge.text, /Play here.*guest name.*Pokémon Showdown.*Gen 9.*RandSearchr9/);
+  assert.equal(ask('Can I play it?', 'showdown').text, challenge.text);
   assert.equal(ask('Can I join Good Hands?').links['Visit Good Hands'], 'volunteer.html');
 });
 

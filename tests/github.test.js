@@ -34,9 +34,9 @@ test('skill and language questions include code beyond the featured projects', (
   assert.match(ask('C++ projects').text, /Farming simulator.*2048.*C\+\+ workshops.*NeetCode/s);
   const cpp = ask('Which GitHub repositories use C++?');
   assert.match(cpp.text, /NeetCode.*Unreal.*workshop1/s);
-  assert.doesNotMatch(cpp.text, /Robot battle simulator|fork|empty/);
+  assert.doesNotMatch(cpp.text, /Pokémon Showdown|fork|empty/);
   const python = ask('Show Python projects on GitHub');
-  assert.match(python.text, /Robot battle simulator.*SadTalker/s);
+  assert.match(python.text, /Pokémon Showdown.*SadTalker/s);
   assert.doesNotMatch(python.text, /C\+\+|C3L/);
 });
 

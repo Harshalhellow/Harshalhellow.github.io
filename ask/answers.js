@@ -50,7 +50,9 @@ function portfolioAnswer(data, question, previous = null) {
     if (p.code) urls[p.id === 'ask' ? 'View demo code' : 'View code'] = p.code;
     let text = p.summary + ' ' + p.details;
     let omit = -1;
-    if (focus && (metrics || (p.id === '2048' && trainerResults))) {
+    if (focus && p.instructions && asks(/\b(play|try|challenge|battle the bot|battle against)\b/)) {
+      text = p.instructions;
+    } else if (focus && (metrics || (p.id === '2048' && trainerResults))) {
       text = p.results || p.summary + ' The portfolio doesn’t report further performance figures for this project.';
     } else if (focus && role) {
       text = p.role;
@@ -72,8 +74,8 @@ function portfolioAnswer(data, question, previous = null) {
     const reply = result(text, urls, [...prompts, 'Show other projects'], p.id);
     // Pages and the hosted model deploy separately. Keep reported results,
     // papers and demo instructions paired with the links on this page.
-    reply.portfolioFact = text === p.results || Boolean(p.paper) ||
-      (Boolean(p.demo) && asks(/\b(play|try|demo|rsvp|good hands|robot|challenge)\b/));
+    reply.portfolioFact = text === p.results || Boolean(p.paper || p.instructions) ||
+      (Boolean(p.demo) && asks(/\b(play|try|demo|rsvp|good hands|challenge)\b/));
     return reply;
   }
 
@@ -93,7 +95,7 @@ function portfolioAnswer(data, question, previous = null) {
   if (asks(/\b(play|playable|try|demos?|interactive)\b/)) {
     if (last && asks(/\b(it|this|that|the game)\b/)) return answerProject(last);
     const games = asks(/\b(play|playable|games?)\b/);
-    const reply = result('Battle a team of robots, grow crops in Market garden or train a 2048 bot.' +
+    const reply = result('Challenge RandSearchr9 on Pokémon Showdown, grow crops in Market garden or train a 2048 bot.' +
       (games ? '' : ' You can also find a group or organise a volunteer event on Good Hands.'),
       demoLinks(projects.filter(p => !games || p.category.startsWith('Game'))),
       ['How does the battle bot work?', 'Tell me about Market garden', 'How does 2048 work?']);

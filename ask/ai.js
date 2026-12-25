@@ -11,8 +11,8 @@ const portfolioAI = (() => {
     const github = data.github.facts(data.projects, messages);
     const question = data.github.clean(messages.at(-1)?.content || '');
     const match = data.github.answer(data, question);
-    const projects = data.projects.map(({ title, summary, details, role, tech, results, code }) =>
-      ({ title, summary, details, role, tech, results, repository: code?.split('/')[4] }));
+    const projects = data.projects.map(({ title, summary, details, instructions, role, tech, results, code }) =>
+      ({ title, summary, details, instructions, role, tech, results, repository: code?.split('/')[4] }));
     // Keep unrelated résumé skills out of repository-specific answers.
     const mentionsProject = data.projects.some(p => [p.title, ...p.aliases, p.code?.split('/')[4]]
       .some(name => name && (' ' + question + ' ').includes(' ' + data.github.clean(name) + ' ')));

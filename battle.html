@@ -4,16 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Battle the bot | Harshal Mishra</title>
-  <meta name="description" content="Lead a team of three robots in a turn-based battle. See how the bot ranks its attacks, repairs and switches after each turn.">
+  <meta name="description" content="Challenge RandSearchr9 to an unranked Gen 9 Random Battle on Pokémon Showdown. Play here or open the official client in a new tab.">
   <link rel="canonical" href="https://harshalhellow.github.io/battle.html">
   <meta name="theme-color" content="#faf9f6">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="battle/game.css">
+  <link rel="stylesheet" href="battle/game.css?v=3">
   <script defer src="nav.js"></script>
-  <script defer src="battle/engine.js"></script>
-  <script defer src="battle/game.js"></script>
+  <script defer src="battle/showdown.js?v=3"></script>
 </head>
 <body id="home">
   <a class="skip" href="#main-content">Skip to content</a>
@@ -39,44 +38,22 @@
       <h1>Battle the bot<span class="accent">.</span></h1>
       <a class="link" href="projects.html#showdown">About the AI <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
     </header>
-    <noscript>Enable JavaScript to play the three-on-three robot battle in your browser.</noscript>
-    <div class="battle" hidden>
-      <section aria-label="Robot battle">
-        <div class="battle-bar">
-          <h2 id="turn"></h2>
-          <button id="restart" type="button">Restart</button>
+    <section id="showdown" aria-labelledby="showdown-title" data-bot-base="https://randsearchr9.onrender.com">
+      <div class="challenge">
+        <div>
+          <h2 id="showdown-title">Pokémon Showdown</h2>
+          <p>Choose a name in Showdown. Select <strong>[Gen 9] Random Battle</strong> and press <strong>Challenge</strong> to play against RandSearchr9.</p>
+          <p id="bot-status" role="status" aria-atomic="true">The bot accepts one unranked battle at a time.</p>
         </div>
-        <div class="arena">
-          <div id="you" class="team"></div>
-          <svg class="bolt" aria-hidden="true" viewBox="0 0 52 70">
-            <path d="M35 3 4 39h17l-5 28 32-38H31Z" fill="#ffca5d" stroke="#28251f" stroke-width="3.5" stroke-linejoin="round"/>
-          </svg>
-          <div id="bot" class="team"></div>
+        <div class="challenge-actions">
+          <button type="button" class="button" hidden id="play-here" aria-controls="showdown-client">Play here <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></button>
+          <button type="button" class="button outline" hidden id="end-session" aria-controls="showdown-client">Close game</button>
+          <a class="link" id="challenge-link" href="https://play.pokemonshowdown.com/challenge-randsearchr9" target="_blank" rel="noopener noreferrer">Open in new tab <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
         </div>
-        <p id="report" role="status" aria-atomic="true"></p>
-        <div class="battle-bar">
-          <h3 id="next"></h3>
-          <span id="order"></span>
-        </div>
-        <div id="controls" role="group" aria-labelledby="next"></div>
-      </section>
-      <aside aria-label="Bot decisions and rules">
-        <div class="battle-bar">
-          <h2>Inside the bot</h2>
-          <select id="history" aria-label="Review the bot’s decision" hidden></select>
-        </div>
-        <div id="analysis">
-          <p>The bot scores its options before it sees your choice. Play a turn to reveal what it picked and why.</p>
-        </div>
-        <section class="guide">
-          <h3>How to play</h3>
-          <p>Knock out all three rivals. If you reach the end of turn 20, the team with more total HP wins.</p>
-          <p><strong>Fire beats Grass, Grass beats Water, and Water beats Fire.</strong> Damage previews assume the bot stays in.</p>
-          <p>Switches go first, then Quick jab. Ties alternate each turn. Each robot can repair once. Replacing a knocked-out robot is free.</p>
-        </section>
-        <a class="link" href="https://github.com/Harshalhellow/pokemon-showdown-aibestai-/blob/main/src/agents/heuristic_agent.py">View the Python agent <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
-      </aside>
-    </div>
+      </div>
+      <iframe id="showdown-client" hidden title="Pokémon Showdown challenge against RandSearchr9" referrerpolicy="no-referrer"></iframe>
+    </section>
+    <noscript>Enable JavaScript to play on this page, or open the challenge in a new tab.</noscript>
   </main>
 
   <footer class="wrap" id="contact">

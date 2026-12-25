@@ -99,13 +99,16 @@ test('a preview on another origin never offers or calls the hosted model', async
 test('published figures, thesis and demo links stay current between Worker and Pages deployments', async () => {
   const { ask, requests, history } = openChat();
   await ask('What can I play?');
+  await ask('How do I challenge RandSearchr9?');
   await ask('Can I read the Honours thesis?');
   await ask('How do I RSVP on Good Hands?');
   await ask('What did the final 2048 bot reach on the 32 unseen games of seed 42?');
   await ask('What was the average score?');
   assert.equal(requests.length, 0);
-  const [demos, paper, volunteer, results, followup] = history.children;
+  const [demos, battle, paper, volunteer, results, followup] = history.children;
   assert.equal(demos.children[3].href, 'battle.html');
+  assert.match(battle.children[1].textContent, /Play here.*Gen 9.*RandSearchr9/);
+  assert.equal(battle.children[3].href, 'battle.html');
   assert.ok(paper.children.some(link => link.href === 'thesis.pdf'));
   assert.equal(volunteer.children[3].href, 'volunteer.html');
   const facts = data.projects.find(p => p.id === '2048').results;

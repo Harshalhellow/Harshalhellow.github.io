@@ -73,16 +73,17 @@ const portfolio = {
     },
     {
       id: 'showdown',
-      title: 'Robot battle simulator',
+      title: 'Pokémon Showdown AI',
       category: 'Game AI',
-      summary: 'Harshal adapted his Python agent’s scoring rules for a three-on-three robot battle in the browser.',
-      details: 'The bot ranks attacks, repairs and switches using type matchups, move power and remaining health. After each turn you can inspect the scores and reasons for its choices.',
-      role: 'Harshal implemented the scoring rules, tested forced switches and built an interactive replay of each decision.',
-      tech: ['Python', 'JavaScript'],
-      aliases: ['pokemon', 'showdown', 'battle', 'heuristic', 'battle bot', 'robot', 'poke'],
+      summary: 'Harshal built RandSearchr9, a Python bot you can challenge on Pokémon Showdown from the portfolio.',
+      details: 'The bot estimates the opponent’s team and simulates possible turns to choose between attacks and switches.',
+      instructions: 'Open Battle the bot and select Play here. Choose a guest name in the embedded Pokémon Showdown client, select [Gen 9] Random Battle and challenge RandSearchr9 when the bot is ready.',
+      role: 'Harshal implemented the battle agent, tested forced switches and disabled moves, and embedded the Showdown challenge on this site.',
+      tech: ['Python', 'asyncio', 'WebSockets'],
+      aliases: ['pokemon', 'showdown', 'battle', 'heuristic', 'battle bot', 'randsearchr9', 'poke'],
       demo: { label: 'Battle the bot', path: 'battle.html' },
       url: 'https://harshalhellow.github.io/projects.html#showdown',
-      code: 'https://github.com/Harshalhellow/pokemon-showdown-aibestai-/blob/main/src/agents/heuristic_agent.py'
+      code: 'https://github.com/Harshalhellow/pokemon-showdown-aibestai-'
     },
     {
       id: 'volunteers',

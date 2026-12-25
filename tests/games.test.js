@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { newFarm, tendPlot, nextDay, sellBasket, goal, puzzles, turnLimit, slide, evaluate } = require('../games/rules');
+const { newFarm, tendPlot, nextDay, sellBasket, goal } = require('../games/rules');
 
 test('planting charges for a seed, harvesting fills the basket and only selling pays out', () => {
   const farm = newFarm();
@@ -46,31 +46,4 @@ test('the market goal is reachable and winning ends the season', () => {
   tendPlot(farm, 0, 'Radish');
   nextDay(farm);
   assert.deepEqual(farm, won);
-});
-
-test('sliding merges each crop once and adds a seed only on valid moves', () => {
-  const board = [2, 2, 4, 0, 0, 0, 0, 0, 0];
-  assert.deepEqual(slide(board, 'Left'), [4, 4, 0, 0, 1, 0, 0, 0, 0]);
-  assert.deepEqual(slide(board, 'Right'), [0, 4, 4, 0, 1, 0, 0, 0, 0]);
-  assert.equal(slide(board, 'Up'), null);
-  assert.deepEqual(evaluate([1, 2, 1, 2, 1, 2, 1, 2, 1]), []);
-});
-
-test('the evaluator ranks weighted board totals without altering the current position', () => {
-  const board = Object.freeze([...puzzles[0]]);
-  const moves = evaluate(board);
-  assert.deepEqual(moves.map(m => [m.direction, m.score]), [
-    ['Down', 118], ['Left', 76], ['Right', 62], ['Up', 34]
-  ]);
-  assert.deepEqual(moves[0].next, [0, 1, 0, 0, 8, 0, 8, 2, 2]);
-});
-
-test('following the suggested moves delivers a pumpkin on every starting board', () => {
-  for (const start of puzzles) {
-    let board = start;
-    for (let turn = 0; turn < turnLimit && board[6] !== 16; turn++) {
-      board = evaluate(board)[0].next;
-    }
-    assert.equal(board[6], 16);
-  }
 });

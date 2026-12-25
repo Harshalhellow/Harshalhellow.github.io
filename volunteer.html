@@ -3,130 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Volunteer platform | Harshal Mishra</title>
-  <meta name="description" content="Try both sides of my volunteer platform. Join a sample community group, RSVP to a shift or create an event as an organiser.">
+  <title>Good Hands | Volunteering in Adelaide</title>
+  <meta name="description" content="Explore Good Hands, a sample volunteering website for Adelaide. Find a shift, join a community group or organise an event.">
   <link rel="canonical" href="https://harshalhellow.github.io/volunteer.html">
-  <meta name="theme-color" content="#faf9f6">
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#164738">
+  <link rel="icon" href="volunteer/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="volunteer/demo.css">
-  <script defer src="nav.js"></script>
   <script defer src="volunteer/groups.js"></script>
   <script defer src="volunteer/demo.js"></script>
 </head>
-<body id="home">
+<body>
   <a class="skip" href="#main-content">Skip to content</a>
-  <header class="site-header">
+  <header>
     <div class="wrap bar">
-      <a class="brand" href="./" aria-label="Harshal Mishra, home">HM<span>.</span></a>
-      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>
-        Menu <span aria-hidden="true"></span>
-      </button>
-      <nav id="navigation" aria-label="Main">
-        <a href="projects.html">Projects</a>
-        <a href="./#experience">Experience</a>
-        <a href="./#skills">Skills</a>
-        <a href="writings.html">Writing</a>
-        <a href="ask.html">Ask Harshal</a>
+      <a class="brand" href="volunteer.html"><img src="volunteer/mark.svg" alt="" width="43" height="43">Good Hands</a>
+      <nav aria-label="Volunteering">
+        <a href="volunteer.html" data-page="events">Find events</a>
+        <a href="?view=groups" data-page="groups">Groups</a>
+        <a href="?view=schedule" data-page="schedule">My schedule<span id="count" hidden></span></a>
       </nav>
-      <a class="button outline" href="resume.html">Résumé <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+      <a href="?view=create" data-page="create" class="button">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>Create event
+      </a>
     </div>
   </header>
 
-  <main id="main-content" class="wrap">
-    <div class="page-heading">
-      <div>
-        <p class="label">Interactive demo</p>
-        <h1>Volunteer platform<span class="accent">.</span></h1>
-        <p>Join a sample group or switch to organiser to create an event. Changes stay on this page and clear on refresh.</p>
-      </div>
-      <a class="link" href="projects.html#volunteers">About the project <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
-    </div>
-    <noscript>Enable JavaScript to try the volunteer platform.</noscript>
-    <section id="demo" aria-label="Volunteer platform demo" hidden>
-      <div class="toolbar">
-        <div id="roles" role="group" aria-label="Try the platform as">
-          <button type="button" aria-pressed="true">Volunteer</button>
-          <button type="button" aria-pressed="false" id="organiser">Organiser</button>
-        </div>
-        <button type="button" id="reset">Reset demo</button>
-      </div>
-      <div class="workspace">
-        <div class="directory" role="group" aria-label="Community groups">
-          <h2>Community groups</h2>
-          <button class="group" type="button">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8C12 5 8 6 3 5c0 6 3 9 9 9m0-4C12 5 17 3 21 3c0 6-3 9-9 9M6 21q6-5 12 0"/></svg>
-            <span><strong></strong><small></small></span>
-          </button>
-          <button class="group" type="button">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11h20a10 10 0 0 1-20 0ZM8 21h8M8 7q-2-2 0-4m4 4q-2-2 0-4m4 4q-2-2 0-4"/></svg>
-            <span><strong></strong><small></small></span>
-          </button>
-          <button class="group" type="button">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>
-            <span><strong></strong><small></small></span>
-          </button>
-          <button id="schedule" type="button">My schedule <span></span></button>
-        </div>
-        <div class="panel">
-          <div class="group-summary">
-            <div>
-              <h2 id="group-name"></h2>
-              <p id="description"></p>
-            </div>
-            <button type="button" class="button" id="join"></button>
-          </div>
-          <div class="event-heading">
-            <h3>Upcoming events</h3>
-            <button type="button" class="button" id="create" hidden>+ Create event</button>
-          </div>
-          <div id="events"></div>
-        </div>
-      </div>
-      <p role="status"></p>
-      <template id="event-row">
-        <article>
-          <div class="calendar" aria-hidden="true"><span></span><strong></strong></div>
-          <div>
-            <h4></h4>
-            <p><time></time> · <span></span></p>
-            <p class="attendance"></p>
-          </div>
-          <button type="button" class="button outline"></button>
-        </article>
-      </template>
-      <dialog aria-labelledby="dialog-heading">
-        <form method="dialog" autocomplete="off">
-          <h2 id="dialog-heading">Create event</h2>
-          <p></p>
-          <label>Event name<input name="title" required maxlength="60" pattern=".*\S.*" placeholder="Seed swap"></label>
-          <label>Location<input name="location" required maxlength="60" pattern=".*\S.*" placeholder="Community hall"></label>
-          <label>Date and time<input name="start" type="datetime-local" required></label>
-          <div class="actions">
-            <button class="button" type="submit">Add event</button>
-            <button id="cancel" type="button">Cancel</button>
-          </div>
-        </form>
-      </dialog>
-    </section>
+  <main id="main-content" class="wrap" tabindex="-1">
+    <noscript>Enable JavaScript to browse sample events and groups.</noscript>
   </main>
+  <div id="notice" role="status"></div>
 
-  <footer class="wrap" id="contact">
-    <div class="contact">
-      <div>
-        <h2>Get in touch<span class="accent">.</span></h2>
-        <p>Open to graduate roles in software engineering and applied AI.</p>
-      </div>
-      <a class="contact-email" href="mailto:hmishra123456789@gmail.com">hmishra123456789@gmail.com <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
-    </div>
-    <div class="footer-row">
-      <span>© 2026 Harshal Mishra</span>
-      <div class="actions">
-        <a class="social" href="https://github.com/Harshalhellow"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#github"></use></svg> GitHub</a>
-        <a class="social" href="https://www.linkedin.com/in/harshal-mishra-507b77187/"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#linkedin"></use></svg> LinkedIn</a>
+  <footer>
+    <div class="wrap">
+      <p>Good Hands is a sample site with fictional groups and events. <span id="storage">Changes stay in this browser.</span></p>
+      <div class="links">
+        <a href="projects.html#volunteers">Back to portfolio</a>
+        <a href="https://github.com/Harshalhellow/VolunteeringWebsite">Original project on GitHub</a>
+        <button type="button" id="reset">Reset demo</button>
       </div>
     </div>
   </footer>
+
+  <dialog aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="links">
+        <button type="submit" class="button outline" value="cancel" autofocus>Cancel</button>
+        <button type="submit" class="button" value="confirm"></button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>

@@ -36,10 +36,10 @@
   <main id="main-content" class="wrap">
     <header class="trainer-intro">
       <div>
-        <p class="label">Game AI · C++ and WebAssembly</p>
+        <p class="label">Game AI · C++, WebAssembly and JavaScript</p>
         <h1>Train a 2048 bot<span class="accent">.</span></h1>
       </div>
-      <p>Watch a trained player or evolve your own. Each generation mixes the strategies of high-scoring players and tries small changes to their weights.</p>
+      <p>Watch a trained player or evolve your own. When the board gets crowded, each bot looks ahead to see how it could respond to the next 2 or 4.</p>
     </header>
     <noscript>Enable JavaScript to run the trainer or <a href="https://github.com/Harshalhellow/GenticAlgorithim2048">explore the C++ code</a>.</noscript>
     <p id="loading" role="status">Loading the trainer…</p>
@@ -66,8 +66,14 @@
           <input type="range" min="0" max="20" value="20" id="generation">
         </div>
         <div class="comparison">
-          <h3>Average on 32 unseen games</h3>
-          <p><span>Initial leader <strong id="before"></strong></span> <span aria-hidden="true">→</span> <span>Final leader <strong id="after"></strong></span> <strong id="change"></strong></p>
+          <h3>Results on 32 unseen games</h3>
+          <table>
+            <thead><tr><th scope="col">Leader</th><th scope="col">Average score</th><th scope="col">Reached 2048</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Initial</th><td id="before"></td><td id="before-wins"></td></tr>
+              <tr><th scope="row">Final</th><td><span id="after"></span> <strong id="change"></strong></td><td id="after-wins"></td></tr>
+            </tbody>
+          </table>
         </div>
         <div class="line actions">
           <button class="button" id="train">Train a new bot</button>
@@ -91,7 +97,7 @@
           <button class="button outline" id="step">Step</button>
           <select aria-label="Replay speed" id="speed">
             <option value="450">Slow</option>
-            <option value="90" selected>Fast</option>
+            <option value="40" selected>Fast</option>
             <option value="16">Turbo</option>
           </select>
           <button class="text-button" id="replay">Restart</button>
@@ -102,7 +108,7 @@
         <div class="policy-grid">
           <div>
             <h3>Direction scores</h3>
-            <p>Each score describes the board after a move, before a new tile appears. The bot picks the highest legal score.</p>
+            <p>The bot picks the highest legal score. With four or fewer empty cells, it checks every possible spawn and averages its best replies, giving a 2 nine times the weight of a 4.</p>
             <dl id="directions"></dl>
           </div>
           <div>
@@ -117,15 +123,14 @@
       <h2>How it learns</h2>
       <div class="rows">
         <article><h3>Play six games per strategy</h3>
-          <p>Each of 32 players starts with seven random weights. They play the same six game seeds. Each player’s average final score determines its fitness.</p></article>
+          <p>Each of 32 players starts with seven random weights that favour open space, orderly rows and easy merges. They play the same six game seeds. Each player’s average final score determines its fitness.</p></article>
         <article><h3>Keep two players and breed 30 more</h3>
           <p>The two leaders survive. For each parent, three players compete and the fittest wins. Each child inherits weights from both parents. Every weight has a 25% chance of a random adjustment.</p></article>
         <article><h3>Test on different games</h3>
           <p>After 20 generations, the initial and final leaders play 32 other game seeds. Those scores never influence selection. A bot can improve during training and still do worse on new games.</p>
-          <p>Drag the generation slider to compare leaders on the same starting board. Training runs on your device. You can download a player’s weights for the C++ program before leaving the page.</p>
+          <p>Drag the generation slider to compare leaders on the same starting board. Training runs on your device. The original C++ engine handles the board, tile spawns and points. The browser version uses JavaScript for lookahead and evolution. Downloaded weights apply to this version.</p>
           <div class="actions">
             <a class="link" href="https://github.com/Harshalhellow/GenticAlgorithim2048">View C++ code <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#up-right"></use></svg></a>
-            <a class="link" href="games.html#tiles">Play Crop slide <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></a>
           </div>
         </article>
       </div>

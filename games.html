@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mini games | Harshal Mishra</title>
-  <meta name="description" content="Grow a market garden or try to beat a tile puzzle with a move evaluator. Play two browser games inspired by my C++ projects.">
+  <title>Market garden | Harshal Mishra</title>
+  <meta name="description" content="Plant, harvest and sell crops to turn $100 into $500. Play Market garden, a browser version of my C++ farming simulator.">
   <link rel="canonical" href="https://harshalhellow.github.io/games.html">
   <meta name="theme-color" content="#faf9f6">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
@@ -35,22 +35,13 @@
   </header>
 
   <main id="main-content" class="wrap">
-    <div class="page-heading">
-      <h1>Mini games<span class="accent">.</span></h1>
-      <div class="actions">
-        <a class="link" href="#farming">Market garden</a>
-        <a class="link" href="#tiles">Crop slide</a>
-        <a class="link" href="2048.html">Train a 2048 bot</a>
-        <a class="link" href="projects.html">All projects <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
-      </div>
-    </div>
-    <noscript>Enable JavaScript to play these mini games, or explore the original projects below.</noscript>
-    <section id="farming" class="block game" aria-labelledby="farm-heading">
-      <div class="intro">
-        <p class="label">Farming simulator · Browser edition</p>
-        <h2 id="farm-heading">Market garden</h2>
-        <p>How quickly can you turn $100 into $500? Pick a seed and tap an empty plot to plant it. Advance a day to grow your crops, then harvest and sell them.</p>
-      </div>
+    <section id="farming" class="game" aria-labelledby="farm-heading">
+      <header class="intro">
+        <p class="label">Farming simulator</p>
+        <h1 id="farm-heading">Market garden<span class="accent">.</span></h1>
+        <p>How quickly can you turn $100 into $500? Pick a seed and choose an empty plot to plant it. Advance a day to grow your crops, then harvest and sell them.</p>
+        <noscript>Enable JavaScript to play Market garden in your browser.</noscript>
+      </header>
       <div id="seeds" role="group" aria-label="Choose a seed" hidden></div>
       <div class="console" id="garden" hidden>
         <div class="toolbar">
@@ -67,33 +58,6 @@
         <p class="message" id="farm-status" role="status"></p>
       </div>
       <a class="link" href="https://github.com/Harshalhellow/Farming-Simulator-Game-">Original C++ game <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
-    </section>
-
-    <section id="tiles" class="block game" aria-labelledby="slide-heading">
-      <div class="intro">
-        <p class="label">Move evaluator · Browser puzzle</p>
-        <h2 id="slide-heading">Crop slide</h2>
-        <p>Slide the tiles to merge matching pairs. Get a pumpkin to the gold corner at the bottom left in eight moves or fewer. Each move adds a seed.</p>
-        <div id="pieces" hidden></div>
-      </div>
-      <div class="console" id="puzzle" hidden>
-        <div class="toolbar">
-          <select id="level" aria-label="Choose a puzzle"></select>
-          <strong id="remaining"></strong>
-          <button id="retry" type="button">Restart</button>
-        </div>
-        <div id="board" tabindex="0" role="group" aria-label="Crop slide board. Use arrow keys to play." aria-describedby="board-summary"></div>
-        <p class="message" id="slide-status" role="status" aria-atomic="true">
-          <span id="hint"></span>
-          <span id="board-summary" style="position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap"></span>
-        </p>
-      </div>
-      <div id="evaluator" hidden>
-        <h3>Choose a move</h3>
-        <div id="directions"></div>
-        <p>Swipe, tap a direction or focus the board to use the arrow keys. I adapted my C++ evaluator for this puzzle. It scores each possible move by multiplying each crop’s value by its square’s weight and adding the results.</p>
-      </div>
-      <a class="link launch" href="2048.html">Train a bot on the full 4×4 board <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
     </section>
   </main>
 

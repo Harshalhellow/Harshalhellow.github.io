@@ -12,7 +12,7 @@ test('recruiter questions lead to relevant examples and public links', () => {
   assert.match(experience.text, /10\+ tickets.*word limits.*filters/);
   assert.equal(experience.links['View experience'], data.links.Portfolio + '#chatmate');
   assert.match(ask('Which projects use machine learning?').text, /Rail Break Prediction.*colon cancer.*SadTalker/s);
-  assert.match(ask('What did Harshal build in Python?').text, /Chatmate.*Showdown/s);
+  assert.match(ask('What did Harshal build in Python?').text, /Chatmate.*Robot battle simulator/s);
   assert.doesNotMatch(ask('What did Harshal build in Python?').text, /Ask Harshal/);
   assert.match(ask('What was his role?').text, /Assistant Researcher and Software Developer/);
   assert.match(ask('What tools did he use?').text, /Python.*Django.*PyTorch/s);
@@ -34,7 +34,15 @@ test('the public demo describes Cloudflare, quick answers and the separate Pytho
 test('training and evaluation questions link to the 2048 example', () => {
   assert.equal(ask('Can I train the bot?').topic, '2048');
   assert.equal(ask('How does the bot work?', '2048').topic, '2048');
-  assert.match(ask('What are the 2048 results?').text, /seed 42.*32 unseen games.*10\.6%.*higher or lower/);
+  const { seed, history } = require('../learn/example.json');
+  const reply = ask('How often does it reach 2048?');
+  assert.equal(reply.links['Train a 2048 bot'], '2048.html');
+  assert.match(reply.text, /32 unseen games.*higher or lower/);
+  assert.ok(reply.text.includes('seed ' + seed));
+  assert.ok(reply.text.includes(history[0].wins + ' and ' + history.at(-1).wins));
+  for (const leader of [history[0], history.at(-1)]) {
+    assert.ok(reply.text.includes(Math.round(leader.validation).toLocaleString('en-AU')));
+  }
 });
 
 test('each project supports follow-ups and a topic change', () => {
@@ -56,7 +64,7 @@ test('each project supports follow-ups and a topic change', () => {
 });
 
 test('aliases, skill search, team roles and education stay distinct', () => {
-  assert.match(ask('Python projects').text, /Pokémon Showdown/);
+  assert.match(ask('Python projects').text, /Robot battle simulator/);
   assert.match(ask('What tools did he use on rail?').text, /MLflow/);
   assert.match(ask('Which database does the volunteering site use?').text, /MySQL/);
   assert.match(ask('Which projects use C++?').text, /Farming simulator.*2048 genetic algorithm/s);
@@ -66,6 +74,15 @@ test('aliases, skill search, team roles and education stay distinct', () => {
   assert.match(ask('Tell me about teamwork.').text, /nine-person team.*Volunteer platform/s);
   assert.equal(ask('Can I see his résumé?').links['View résumé'], data.links.Résumé);
   assert.equal(ask('How does the pokemon agent score moves?').topic, 'showdown');
+  assert.equal(ask('How does the robot battle simulator work?').links['Battle the bot'], 'battle.html');
+  assert.equal(ask('Can I join Good Hands?').links['Visit Good Hands'], 'volunteer.html');
+});
+
+test('Honours research answers link to the actual thesis and report external results', () => {
+  const reply = ask('Can I read his Honours thesis?');
+  assert.equal(reply.links['Read the Honours thesis (PDF)'], 'thesis.pdf');
+  assert.match(reply.text, /409 patients.*close to chance/);
+  assert.match(ask('What were the results?', reply.topic).text, /0\.506.*0\.494.*0\.509/);
 });
 
 test('unavailable personal details, unsupported performance figures and unknown topics', () => {
@@ -77,8 +94,9 @@ test('unavailable personal details, unsupported performance figures and unknown 
 
 test('visitors can launch each browser demo from chat and follow up about it', () => {
   const demos = ask('Which projects can I try here?');
-  assert.deepEqual(Object.values(demos.links), ['projects.html#rail-demo', 'battle.html', 'volunteer.html', 'games.html#farming', '2048.html', 'games.html#tiles']);
-  assert.deepEqual(Object.values(ask('What can I play?').links), ['battle.html', 'games.html#farming', '2048.html', 'games.html#tiles']);
+  assert.deepEqual(Object.values(demos.links), ['battle.html', 'volunteer.html', 'games.html#farming', '2048.html']);
+  assert.deepEqual(Object.values(ask('What can I play?').links), ['battle.html', 'games.html#farming', '2048.html']);
+  assert.deepEqual(Object.values(ask('Tell me about the rail project').links), [data.links.Projects + '#rail']);
   for (const { id, demo } of data.projects.filter(p => p.demo)) {
     const reply = ask(demo.label);
     assert.equal(reply.topic, id);

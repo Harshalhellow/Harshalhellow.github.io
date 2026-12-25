@@ -37,14 +37,15 @@ function portfolioAnswer(data, question, previous = null) {
   const tech = asks(/\b(tech|stack|technologies|technology|tools?|languages?|frameworks?|used|using|built with|written in|made with|built in|libraries|database)\b/);
   const detail = asks(/\b(how|more|explain|details|deeper|challenges?|approach|features?|methods?|architecture|expand|technical|built it)\b/);
   const source = asks(/\b(git ?hub|repos?|repository|repositories|source|code)\b/);
-  const metrics = asks(/\b(accuracy|auc|win rate|won|awards?|benchmark|metrics?|how many users|how much|f1|leaderboard rank|high score|results|outcomes?)\b/);
+  const metrics = asks(/\b(accuracy|auc|auroc|win rate|won|awards?|benchmark|metrics?|how many users|how much|how often|f1|leaderboard rank|high score|results|outcomes?)\b/);
   const explicit = projects.filter(p => contains(p.title) || p.aliases.some(contains) || contains(p.code?.split('/')[4]));
   const last = byId(previous);
-  const demoLinks = items => Object.fromEntries(items.flatMap(p => [p.demo, p.puzzle])
+  const demoLinks = items => Object.fromEntries(items.map(p => p.demo)
     .filter(Boolean).map(demo => [demo.label, demo.path]));
 
   function answerProject(p, focus = true) {
     const urls = { ...demoLinks([p]), [p.id === 'chatmate' ? 'View experience' : 'View project']: p.url };
+    if (p.paper) urls[p.paper.label] = p.paper.path;
     if (p.code) urls[p.id === 'ask' ? 'View demo code' : 'View code'] = p.code;
     let text = p.summary + ' ' + p.details;
     let omit = -1;
@@ -86,10 +87,10 @@ function portfolioAnswer(data, question, previous = null) {
   if (asks(/\b(play|playable|try|demos?|interactive)\b/)) {
     if (last && asks(/\b(it|this|that|the game)\b/)) return answerProject(last);
     const games = asks(/\b(play|playable|games?)\b/);
-    return result('Train a 2048 bot, challenge the battle bot, grow crops in Market garden or compare moves in Crop slide.' +
-      (games ? '' : ' You can also organise a volunteer event or see how a risk threshold changes rail alerts.'),
+    return result('Battle a team of robots, grow crops in Market garden or train a 2048 bot.' +
+      (games ? '' : ' You can also find a group or organise a volunteer event on Good Hands.'),
       demoLinks(projects.filter(p => !games || p.category.startsWith('Game'))),
-      ['How does the bot work?', 'Tell me about Market garden', 'How does Crop slide score moves?']);
+      ['How does the battle bot work?', 'Tell me about Market garden', 'How does 2048 work?']);
   }
   if (!last && asks(/\b(how does this work|how do you work|how are you built|are you ai)\b/))
     return answerProject(byId('ask'));

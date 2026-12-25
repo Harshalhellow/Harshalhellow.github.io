@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 196">
+  <defs>
+    <g id="tomato">
+      <circle r="31" fill="#eb5838"/>
+      <path d="M-29-5Q-36 24-6 31q23 4 34-21c-20 16-44 10-57-15Z" fill="#d6442b"/>
+      <path d="M-4-15q-8-4-16 0 2-6 9-7-5-5-13-6 10-3 17 0l-3-13 6-2 3 15q9-7 18-4l-9 6q7 1 13 9-9-3-16-1l2 8-8-8Z" fill="#246342"/>
+      <path d="M10-7q6 1 8 8" stroke="#ff9a67" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="greens">
+      <path fill="#39885e" d="M0 0q-37-4-32-33-25-6-16-30-14-21 5-26 9-21 32-4 19-6 19 17 14 5 5 25Q26-25 0 0Z"/>
+      <path d="M0 0q-4-56-29-81m10 57-16-21m18-16 4-19m0 49 12-21" stroke="#9ac279" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="carrot">
+      <path fill="#246a44" d="M-6 5q-12-31-3-43 8 5 11 30 4-29 15-28Q21-25 7-5q12-17 24-16 0 17-27 26Z"/>
+      <path d="M-23 22Q-27-10 0-4t18 30L-1 126Z" fill="#fc8837"/>
+      <path d="m-22 18 12 1m28 11H5m-19 16h17" fill="none" stroke="#d65d25" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="440" height="196" fill="#ffcfb0"/>
+  <circle cx="238" cy="122" r="101" fill="#ffb490"/>
+  <path d="M0 184q87-35 198-18t242-35v65H0Z" fill="#f5ad89"/>
+  <ellipse cx="225" cy="179" rx="124" ry="8" fill="#de8f67"/>
+  <path d="M122 114q12-78 77-89t116 80" stroke="#9d5435" stroke-width="10" fill="none"/>
+  <use href="#greens" transform="translate(206 109) rotate(-35)"/>
+  <use href="#greens" transform="translate(206 122) rotate(-4)"/>
+  <use href="#carrot" transform="translate(299 47) rotate(28)"/>
+  <use href="#carrot" transform="translate(329 74) rotate(48)"/>
+  <path fill="#ffdd82" d="M195 103q9-94 47-84t-7 98Z"/>
+  <path d="m214 47 12 12m-19 5 12 12m2-46 12 12" stroke="#dc9144" stroke-width="7" stroke-linecap="round"/>
+  <use href="#tomato" transform="translate(254 96) rotate(10)"/>
+  <use href="#tomato" transform="translate(175 98) rotate(-15) scale(1.16)"/>
+  <path fill="#e6a646" d="M124 106h195l-19 61q-3 11-13 11H157q-11 0-15-13Z"/>
+  <path d="m139 118 14 48m109-48-7 51m-71-51 4 51m-28-51 10 51m113-51-11 51m-65-51 1 51m23-51-1 51m72-51-12 51" stroke="#f5c772" stroke-width="9" fill="none"/>
+  <path d="M116 105q0-7 9-7h191q10 0 10 7v7q0 6-9 6H125q-9 0-9-6Z" fill="#9a522a"/>
+  <path d="M119 107h204" stroke="#c97b37" stroke-width="6"/>
+  <use href="#tomato" transform="translate(103 157) rotate(-23) scale(.9)"/>
+  <path d="M328 177q28-43 57-32-4 27-57 32Z" fill="#448954"/>
+  <path d="M328 177q-7-36 21-53 11 28-21 53Z" fill="#276c47"/>
+  <path d="m357 107 10-8m-7 17 19-6M107 91l-10-5m14-6-6-10" stroke="#b45431" stroke-width="4" stroke-linecap="round"/>
+</svg>

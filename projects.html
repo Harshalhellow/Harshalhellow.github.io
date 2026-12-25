@@ -4,20 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Harshal Mishra</title>
-  <meta name="description" content="Chat with my portfolio assistant, challenge my battle bot, play two games and try the volunteer platform in your browser.">
+  <meta name="description" content="Train a 2048 bot, play a robot battle, explore a volunteering website or read my Honours thesis on CT imaging.">
   <link rel="canonical" href="https://harshalhellow.github.io/projects.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Projects | Harshal Mishra">
-  <meta property="og:description" content="Chat with my portfolio assistant, challenge my battle bot, play two games and try the volunteer platform in your browser.">
+  <meta property="og:description" content="Train a 2048 bot, play a robot battle, explore a volunteering website or read my Honours thesis on CT imaging.">
   <meta property="og:url" content="https://harshalhellow.github.io/projects.html">
   <meta property="og:image" content="https://harshalhellow.github.io/profile.jpg">
   <meta name="theme-color" content="#faf9f6">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="rail/demo.css">
   <script defer src="nav.js"></script>
-  <script defer src="rail/demo.js"></script>
 </head>
 <body id="home">
   <a class="skip" href="#main-content">Skip to content</a>
@@ -51,8 +49,6 @@
       <a href="volunteer.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#group"></use></svg>Volunteer platform</a>
       <a href="games.html#farming"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sprout"></use></svg>Market garden</a>
       <a href="2048.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tiles"></use></svg>2048 AI</a>
-      <a href="games.html#tiles"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tiles"></use></svg>Crop slide</a>
-      <a href="#rail-demo"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#signal"></use></svg>Rail alerts</a>
     </section>
     <article class="block project" id="ask">
       <div class="art"><img src="assets/ask.svg" width="640" height="392" alt=""></div>
@@ -71,7 +67,7 @@
 
     <article class="block project" id="rail">
       <div class="art"><img src="assets/rail.svg" width="640" height="392" alt=""></div>
-      <div class="rail-copy">
+      <div>
         <p class="label">Applied machine learning · Team of nine</p>
         <h2>Rail break prediction</h2>
         <p>Our team used historical rail and sensor data to identify sections of track at risk of breaking. Breaks were rare, so the team had to account for an imbalance between positive and negative examples.</p>
@@ -79,30 +75,19 @@
         <p>I built separate Databricks stages for cleaning records, creating and selecting features, training models and submitting predictions to the leaderboard. We tracked runs in MLflow and used SHAP to see which features influenced predictions.</p>
         <ul class="tags" aria-label="Technologies"><li>Python</li><li>SQL</li><li>PySpark</li><li>LightGBM</li><li>MLflow</li></ul>
       </div>
-      <section id="rail-demo" aria-labelledby="rail-label" hidden>
-        <h3><label id="rail-label" for="rail-threshold">Alert threshold</label><span id="rail-value" aria-hidden="true"></span></h3>
-        <p id="rail-example">In this fictional example, 3 of 100 track sections break. Move the slider to flag risk scores at or above the threshold.</p>
-        <input id="rail-threshold" type="range" min="0" max="100" value="50" aria-describedby="rail-example">
-        <dl aria-live="polite" aria-atomic="true">
-          <div><dt>Breaks found</dt><dd><b id="rail-found"></b> / 3</dd></div>
-          <div><dt>Breaks missed</dt><dd><b id="rail-missed"></b> / 3</dd></div>
-          <div><dt>False alarms</dt><dd><b id="rail-false"></b> / 97</dd></div>
-        </dl>
-      </section>
     </article>
 
     <article class="block project" id="showdown">
       <div class="art"><img src="assets/showdown.svg" width="640" height="392" alt=""></div>
       <div>
         <p class="label">Game AI</p>
-        <h2>Pokémon Showdown AI</h2>
-        <p>My Python bot estimates what the opponent might have on their team, then simulates possible turns to decide whether to attack or switch.</p>
-        <p>Challenge <strong>RandSearchr9</strong> to a Gen 9 Random Battle on Showdown. The separate robot demo lets you inspect the scores behind my earlier agent’s decisions.</p>
-        <ul class="tags" aria-label="Technologies"><li>Python</li><li>asyncio</li><li>WebSockets</li></ul>
+        <h2>Robot battle simulator</h2>
+        <p>You and the bot each get three robots and 20 turns. Knock out the other team or finish with more health to win.</p>
+        <p>I adapted my Python agent’s scoring rules for the browser. After each turn you can see why the bot picked a move, what else it considered and how the type matchup affected its decision.</p>
+        <ul class="tags" aria-label="Technologies"><li>Python</li><li>JavaScript</li><li>Game AI</li></ul>
         <div class="actions">
           <a class="link launch" href="battle.html">Play against the bot <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
-          <a class="link" href="https://github.com/Harshalhellow/pokemon-showdown-aibestai-/blob/main/src/agents/heuristic_agent.py">Earlier agent code <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
-          <a class="link" href="https://github.com/Harshalhellow/pokemon-showdown-aibestai-/blob/main/tests/test_legal_actions.py">View tests <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+          <a class="link" href="https://github.com/Harshalhellow/Harshalhellow.github.io/blob/main/battle/engine.js">View scoring rules <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
         </div>
       </div>
     </article>
@@ -112,10 +97,13 @@
       <div>
         <p class="label">Honours research</p>
         <h2>AI for colon cancer staging</h2>
-        <p>Can a deep learning model predict whether colon cancer has spread to nearby lymph nodes using a preoperative CT scan? This is the question behind my Honours research at Adelaide University.</p>
-        <p>I’m studying Swin Transformer models in PyTorch and how to evaluate their predictions on scans from a separate patient cohort.</p>
-        <ul class="tags" aria-label="Technologies"><li>PyTorch</li><li>Python</li><li>Swin Transformer</li></ul>
-        <a class="link" href="writings.html#research">Research overview <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
+        <p>Can a CT scan taken before surgery reveal whether colon cancer has spread to nearby lymph nodes? For my Honours thesis at Adelaide University, I reviewed 18 studies and compared two ResNet-50 models with a Swin UNETR model.</p>
+        <p>On scans from 409 patients at a second hospital, all three models performed close to chance. The thesis explores why the results differed from those in the published studies.</p>
+        <ul class="tags" aria-label="Technologies"><li>PyTorch</li><li>Python</li><li>ResNet-50</li><li>Swin UNETR</li></ul>
+        <div class="actions">
+          <a class="link launch" href="thesis.pdf">Read the thesis (PDF) <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
+          <a class="link" href="writings.html#research">Research overview <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
+        </div>
       </div>
     </article>
 
@@ -125,10 +113,10 @@
         <p class="label">Full-stack development</p>
         <h2>Volunteer platform</h2>
         <p>I helped build a platform where volunteers sign in with Google, find community groups and browse events. Organisers can post updates and create events from a dashboard.</p>
-        <p>The Vue.js interface calls an Express API that stores group memberships, posts and notification preferences in MySQL.</p>
+        <p>Explore Good Hands, a version you can try without signing in. Browse sample events in Adelaide, join a group or create an event as an organiser. Your changes stay in this browser.</p>
         <ul class="tags" aria-label="Technologies"><li>Vue.js</li><li>Express.js</li><li>MySQL</li></ul>
         <div class="actions">
-          <a class="link launch" href="volunteer.html">Try both roles <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
+          <a class="link launch" href="volunteer.html">Visit Good Hands <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
           <a class="link" href="https://github.com/Harshalhellow/VolunteeringWebsite">View code on GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
         </div>
       </div>
@@ -155,10 +143,9 @@
         </article>
         <article id="2048">
           <h3>2048 genetic algorithm</h3>
-          <p>I built a C++ player that learns how to weigh seven features of a 2048 board. Train 32 players over 20 generations, replay any generation’s leader and compare its scores on games held out of training.</p>
+          <p>Train 32 players over 20 generations and watch them choose moves. When the board fills up, each bot checks where the next 2 or 4 could land and plans its reply. Compare how often the initial and final leaders reach 2048 on the same 32 unseen games.</p>
           <div class="actions">
             <a class="link launch" href="2048.html">Train a bot <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
-            <a class="link launch" href="games.html#tiles">Play Crop slide <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#right"></use></svg></a>
             <a class="link" href="https://github.com/Harshalhellow/GenticAlgorithim2048">View code on GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#up-right"></use></svg></a>
           </div>
         </article>

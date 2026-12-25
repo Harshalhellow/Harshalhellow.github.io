@@ -5,7 +5,7 @@ const label = (id, text) => { el(id).textContent = text; };
 const fmt = value => Math.round(value).toLocaleString('en-AU');
 const directions = ['Up', 'Down', 'Left', 'Right'];
 const traits = ['Empty cells', 'Smoothness', 'Matching neighbours', 'Ordered rows and columns',
-  'Largest tile in a corner', 'Snake pattern', 'Merge gain'];
+  'Large tiles near corners', 'Avoiding full lines', 'Merge gain'];
 const generation = el('generation');
 let module, example, run, lastCompleted, game, worker, timer;
 let boardSeed = 42;
@@ -59,15 +59,16 @@ function restart() {
   display();
 }
 
-function step() {
-  game.advance();
+function step(count = 1) {
+  for (let i = 0; i < count; i++) if (!game.advance()) break;
   display();
 }
 
 function watch() {
   if (el('step').disabled) restart();
   label('watch', 'Pause');
-  timer = setInterval(step, Number(el('speed').value));
+  const delay = Number(el('speed').value);
+  timer = setInterval(step, delay, delay === 16 ? 4 : 1);
 }
 
 // Scale both lines to the same training scores. The cursor tracks the player
@@ -124,6 +125,8 @@ function showRun() {
     (run === example ? 'Example run' : 'Your run') + ' · 32 players over 20 generations');
   label('before', fmt(first.validation));
   label('after', last.generation === 20 ? fmt(last.validation) : '…');
+  label('before-wins', first.wins + ' / 32');
+  label('after-wins', last.generation === 20 ? last.wins + ' / 32' : '…');
   const gain = last.generation === 20 ? 100 * (last.validation / first.validation - 1) : null;
   label('change', gain === null ? '' : (gain > 0 ? '+' : '') + gain.toFixed(1) + '%');
   el('change').classList.toggle('decline', gain < 0);

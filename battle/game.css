@@ -6,59 +6,6 @@
   padding: 38px 0;
 }
 .battle-intro h1 { font-size: clamp(2.25rem, 4.8vw, 4.15rem); }
-#showdown [hidden] { display: none; }
-.challenge, .robot-intro {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-.challenge {
-  border: 1px solid #eacbb9;
-  padding: clamp(20px, 3vw, 36px);
-  background: #fff0e7;
-  border-radius: 16px;
-}
-.challenge h2, .robot-intro h2 { font-size: clamp(1.55rem, 2.7vw, 2.15rem); }
-.challenge p { max-width: 60ch; margin-top: 10px; }
-.challenge strong { color: var(--ink); font-weight: 650; }
-.challenge-actions { flex: none; display: grid; justify-items: center; gap: 10px; }
-.challenge-actions button { font-family: inherit; min-width: 176px; cursor: pointer; }
-.challenge-actions a { min-height: 36px; }
-#bot-status { display: flex; align-items: baseline; gap: 10px; font-size: .93rem; font-weight: 550; }
-#bot-status::before {
-  content: "";
-  flex: none;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--indicator, #76726c);
-}
-#bot-status[data-state="busy"], #bot-status[data-state="starting"] { --indicator: #c26c13; }
-#bot-status[data-state="ready"] { --indicator: #248555; color: #195c3a; }
-#bot-status[data-state="error"] { --indicator: var(--link); }
-#showdown-client {
-  width: 100%;
-  display: block;
-  height: clamp(550px, 80vh, 850px);
-  height: clamp(550px, 80dvh, 850px);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #fff;
-  margin-top: 14px;
-}
-.robot-intro { margin: 36px 0 22px; }
-.robot-intro p { max-width: 58%; }
-@media (max-width: 740px) {
-  .challenge, .robot-intro { align-items: stretch; flex-direction: column; gap: 12px; }
-  .challenge-actions { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
-  .challenge-actions button { min-width: 0; }
-  .robot-intro { margin: 28px 0 18px; }
-  .robot-intro p { max-width: none; }
-  /* Use the available page width, excluding any vertical scrollbar. */
-  body { container-type: inline-size; }
-  #showdown-client { width: 100cqi; margin-inline: calc(50% - 50cqi); border-inline: none; border-radius: 0; }
-}
 .battle:not([hidden]) {
   display: grid;
   grid-template-columns: minmax(0, 1.8fr) minmax(305px, 1fr);
@@ -197,7 +144,7 @@
   .arena { padding: 12px 4% 5px; gap: 8%; }
   .readout { font-size: .76rem; padding: 6px; }
   .readout strong { font-size: 1rem; }
-  .robot-intro p, .challenge p, #bot-status, #report { font-size: .9rem; }
+  #report { font-size: .9rem; }
   .battle h2 { font-size: 1.22rem; }
   .battle .option { padding: 9px 8px; font-size: .875rem; }
   .option span { font-size: .8rem; }

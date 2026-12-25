@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 196">
+  <defs>
+    <path id="spark" d="M0-22Q2-2 16 0 2 3 0 22-2 2-16 0-2-3 0-22Z"/>
+    <g id="book">
+      <path d="M0-19h176q19 19 0 38H0Q7 1 0-19Z" fill="#fff9dd"/>
+      <path d="M10-6h152M18 7h142" stroke="#e7cba1" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-2-19h177q17 0 17 19t-17 19H-2" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      <path d="M136-19h33v38h-33Z" fill="currentColor"/>
+    </g>
+  </defs>
+  <rect width="440" height="196" fill="#d9d6fa"/>
+  <circle cx="219" cy="122" r="99" fill="#c1bcf4"/>
+  <path d="M0 177q85-29 200-13t240-18v50H0Z" fill="#bfb9f0"/>
+  <ellipse cx="220" cy="177" rx="128" ry="10" fill="#a19ad9"/>
+  <path d="M155 164q-51-32-55-88m199 84q27-52 72-90" stroke="#287759" stroke-width="4" fill="none"/>
+  <path fill="#448a68" d="M104 100q-40-27-17-53 29 15 17 53m9 22q-11-30 15-53 12 30-15 53m-1 2q-40 9-50-26 32-3 50 26m26 30q-46 23-62-15 33-9 62 15m201-50q-21-25-1-54 22 20 1 54m14-12q9-42 51-34-14 33-51 34m-21 24q34-30 62-5-29 22-62 5m-17 25q35-17 62 9-39 13-62-9"/>
+  <use href="#book" transform="translate(315 154) scale(-1.08 1)" color="#14604c"/>
+  <use href="#book" transform="translate(119 113)" color="#f37a50"/>
+  <path d="M146 112h27v36l-13-11-14 11Z" fill="#ffcb53"/>
+  <g transform="rotate(-10 222 77)">
+    <use href="#book" transform="translate(318 57) scale(-1 1)" color="#575398"/>
+    <path d="M238 49h18v33l-9-9-9 9Z" fill="#f37a50"/>
+  </g>
+  <use href="#spark" x="114" y="43" fill="#fffbe9"/>
+  <use href="#spark" x="357" y="29" fill="#fffbe9"/>
+  <use href="#spark" transform="translate(62 145) scale(.65)" fill="#fffbe9"/>
+  <use href="#spark" transform="translate(388 146) scale(.7)" fill="#fffbe9"/>
+  <path d="m154 40-11-8m19-1-7-16m21 15 1-10" stroke="#6d5ba1" stroke-width="4" stroke-linecap="round"/>
+</svg>

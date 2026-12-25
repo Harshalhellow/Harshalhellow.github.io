@@ -9,14 +9,13 @@ Run `python -m http.server 8000 --bind 127.0.0.1` in this directory and open [th
 ## Content
 
 - `index.html` introduces Harshal and lists selected work, experience and skills.
-- `projects.html` links to the demos, original code and research. The risk slider uses synthetic scores to illustrate the effect of a classification threshold. Keep section IDs in sync with the homepage.
-- `battle.html` offers an opt-in Pokémon Showdown challenge against RandSearchr9 and a separate 20-turn robot demo based on the [original scoring rules](https://github.com/Harshalhellow/pokemon-showdown-aibestai-/blob/main/src/agents/heuristic_agent.py). The robot demo runs entirely in the browser. The official Showdown client loads only when a visitor chooses to play.
-- The Showdown section’s `data-bot-base` holds the public HTTPS origin of the bot service. The portfolio checks [the bot’s status](https://randsearchr9.onrender.com/status) for readiness and opens the official challenge form. Local previews and an empty origin allow manual challenges without checking availability. Keep the bot password in the host’s environment only.
-- `games.html` includes Market garden and Crop slide. These JavaScript adaptations explore the C++ farming game and move evaluator.
-- `2048.html` runs the [genetic trainer](https://github.com/Harshalhellow/GenticAlgorithim2048) in a Web Worker. To update it, follow the C++ repository’s WebAssembly build instructions, copy `trainer.wasm` into `learn/`, run `node learn/generate.mjs` for a new seed 42 example, then run `node --test`. The graph uses six training games per candidate. The before and after scores use 32 separate games.
-- `volunteer.html` uses fictional groups. Memberships, RSVPs and new events live only in the current page. There is no account or shared database.
+- `projects.html` links to the demos, original code and research. Keep section IDs in sync with the homepage.
+- `battle.html` runs a three-on-three robot battle entirely in the browser. After each turn, players can inspect how the bot ranked each choice using the [original Python scoring rules](https://github.com/Harshalhellow/pokemon-showdown-aibestai-/blob/main/src/agents/heuristic_agent.py).
+- `games.html` hosts Market garden, a JavaScript adaptation of the C++ farming game.
+- `2048.html` uses the [C++ engine](https://github.com/Harshalhellow/GenticAlgorithim2048) compiled to WebAssembly for moves, tile spawns and points. JavaScript handles strategy and evolution in a Web Worker. The graph uses six training games per candidate. The initial and final leaders play the same 32 separate games to measure score and how often they reach 2048. Run `node learn/generate.mjs` to regenerate the seed 42 example, `node learn/benchmark.mjs` to assess the population and `node --test` to check the results.
+- `volunteer.html` opens Good Hands. Visitors can search sample Adelaide events, open individual listings, join groups, RSVP and create events. My schedule collects these changes. The site stores them locally in the browser and offers a reset in the footer. It has no accounts or shared database.
 - `ask.html` runs Ask Harshal. Update public facts in `ask/portfolio.js` alongside project or résumé edits and redeploy the Worker to refresh the model’s context.
-- `writings.html` links to the two original university papers.
+- `writings.html` links to the 38-page Honours thesis and two earlier university papers. The website copy of `thesis.pdf` omits the student ID on the cover.
 - `resume.html` is the editable résumé. To refresh `resume.pdf`, print that page from Chrome on A4 at 100% with headers and footers off. Check it fits on one page and refresh the legacy download as well.
 
 The pages share `styles.css`, `nav.js` and local assets. The font is [DM Sans](https://github.com/googlefonts/dm-fonts), distributed under the [SIL Open Font License](assets/OFL.txt). The mobile navigation also works without JavaScript.

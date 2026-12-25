@@ -51,55 +51,6 @@ function sellBasket(farm) {
     : `Sold for $${amount}. You need $${goal - farm.cash} more.`;
 }
 
-// Crop slide. Each row of indices runs from the leading edge of a slide.
-const lanes = {
-  Up:    [[0, 3, 6], [1, 4, 7], [2, 5, 8]],
-  Down:  [[6, 3, 0], [7, 4, 1], [8, 5, 2]],
-  Left:  [[0, 1, 2], [3, 4, 5], [6, 7, 8]],
-  Right: [[2, 1, 0], [5, 4, 3], [8, 7, 6]]
-};
-const weights = [1, 2, 1, 4, 3, 2, 9, 6, 4];
-const pieces = { 1: 'Seed', 2: 'Sprout', 4: 'Radish', 8: 'Carrot', 16: 'Pumpkin' };
-const puzzles = [
-  [0, 8, 0, 4, 2, 1, 4, 0, 1],
-  [1, 4, 4, 1, 1, 0, 1, 4, 0],
-  [0, 1, 0, 1, 2, 4, 1, 0, 4]
-];
-const turnLimit = 8;
-
-function slide(board, direction) {
-  const next = Array(9).fill(0);
-  for (const lane of lanes[direction]) {
-    const row = lane.map(index => board[index]).filter(Boolean);
-    let slot = 0;
-    for (let i = 0; i < row.length; i++) {
-      let value = row[i];
-      if (value < 16 && value === row[i + 1]) {
-        value *= 2;
-        i++; // A new crop can only merge again on the next turn.
-      }
-      next[lane[slot++]] = value;
-    }
-  }
-  if (next.every((value, index) => value === board[index])) return null;
-
-  // Use the same predictable seed placement for previews and actual moves.
-  const empty = [4, 1, 5, 7, 3, 0, 2, 8, 6].find(index => !next[index]);
-  next[empty] = 1;
-  return next;
-}
-
-function evaluate(board) {
-  const moves = [];
-  for (const direction of Object.keys(lanes)) {
-    const next = slide(board, direction);
-    if (!next) continue;
-    const score = next.reduce((sum, value, index) => sum + value * weights[index], 0);
-    moves.push({ direction, next, score });
-  }
-  return moves.sort((a, b) => b.score - a.score);
-}
-
 if (typeof module !== 'undefined') {
-  module.exports = { newFarm, tendPlot, nextDay, sellBasket, goal, puzzles, turnLimit, slide, evaluate };
+  module.exports = { newFarm, tendPlot, nextDay, sellBasket, goal };
 }

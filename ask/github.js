@@ -267,7 +267,7 @@ function createGithubGuide(index) {
         overview['C++ workshops'] = home + '/workshop1/branches';
       }
       if (hasPractice) evidence.push(summary);
-      if (hasRepo('pokemon-showdown-aibestai-')) evidence.push('He built the Showdown agent in Python.');
+      if (hasRepo('pokemon-showdown-aibestai-')) evidence.push('He built the battle agent in Python.');
       if (hasRepo('VolunteeringWebsite')) evidence.push('He used JavaScript on the volunteer platform.');
       const extra = repoLanguages.filter(lang => !evidence.some(fact => fact.includes(lang)));
       if (extra.length) evidence.push('Other languages on GitHub include ' + extra.join(', ') + '.');

@@ -38,6 +38,7 @@ function portfolioAnswer(data, question, previous = null) {
   const detail = asks(/\b(how|more|explain|details|deeper|challenges?|approach|features?|methods?|architecture|expand|technical|built it)\b/);
   const source = asks(/\b(git ?hub|repos?|repository|repositories|source|code)\b/);
   const metrics = asks(/\b(accuracy|auc|auroc|win rate|won|awards?|benchmark|metrics?|how many users|how much|how often|f1|leaderboard rank|high score|results|outcomes?)\b/);
+  const trainerResults = asks(/\b(average score|final score|wins?|success rate|how many games|unseen games|seed 42|points|scores|reached|reach 2048)\b/);
   const explicit = projects.filter(p => contains(p.title) || p.aliases.some(contains) || contains(p.code?.split('/')[4]));
   const last = byId(previous);
   const demoLinks = items => Object.fromEntries(items.map(p => p.demo)
@@ -49,7 +50,7 @@ function portfolioAnswer(data, question, previous = null) {
     if (p.code) urls[p.id === 'ask' ? 'View demo code' : 'View code'] = p.code;
     let text = p.summary + ' ' + p.details;
     let omit = -1;
-    if (focus && metrics) {
+    if (focus && (metrics || (p.id === '2048' && trainerResults))) {
       text = p.results || p.summary + ' The portfolio doesn’t report further performance figures for this project.';
     } else if (focus && role) {
       text = p.role;
@@ -68,7 +69,12 @@ function portfolioAnswer(data, question, previous = null) {
     if (p.prototype && text.includes(p.details)) text += ' ' + p.prototype;
     const prompts = followups.filter((_, index) => index !== omit);
     if (prompts.length === 3) prompts.pop();
-    return result(text, urls, [...prompts, 'Show other projects'], p.id);
+    const reply = result(text, urls, [...prompts, 'Show other projects'], p.id);
+    // Pages and the hosted model deploy separately. Keep reported results,
+    // papers and demo instructions paired with the links on this page.
+    reply.portfolioFact = text === p.results || Boolean(p.paper) ||
+      (Boolean(p.demo) && asks(/\b(play|try|demo|rsvp|good hands|robot|challenge)\b/));
+    return reply;
   }
 
   function list(items) {
@@ -87,10 +93,12 @@ function portfolioAnswer(data, question, previous = null) {
   if (asks(/\b(play|playable|try|demos?|interactive)\b/)) {
     if (last && asks(/\b(it|this|that|the game)\b/)) return answerProject(last);
     const games = asks(/\b(play|playable|games?)\b/);
-    return result('Battle a team of robots, grow crops in Market garden or train a 2048 bot.' +
+    const reply = result('Battle a team of robots, grow crops in Market garden or train a 2048 bot.' +
       (games ? '' : ' You can also find a group or organise a volunteer event on Good Hands.'),
       demoLinks(projects.filter(p => !games || p.category.startsWith('Game'))),
       ['How does the battle bot work?', 'Tell me about Market garden', 'How does 2048 work?']);
+    reply.portfolioFact = true;
+    return reply;
   }
   if (!last && asks(/\b(how does this work|how do you work|how are you built|are you ai)\b/))
     return answerProject(byId('ask'));
@@ -124,7 +132,8 @@ function portfolioAnswer(data, question, previous = null) {
 
   // A follow-up may refer back to one project. Broad queries start a new topic.
   if (last && !asks(/\b(other|all|across|overall|skills|projects|experience|his tech stack)\b/) &&
-      (role || tech || detail || source || metrics || asks(/\b(it|this|that|its|there|the project|the team|the game)\b/)))
+      (role || tech || detail || source || metrics || (last.id === '2048' && trainerResults) ||
+        asks(/\b(it|this|that|its|there|the project|the team|the game)\b/)))
     return answerProject(last);
   if (asks(/\b(skills?|proficient|good at|toolkit|tooling|strengths|can he code|programming experience|coding experience)\b/) || tech) {
     const text = Object.entries(data.skills).map(([area, names]) => area + ' — ' + names.join(', ')).join('\n');

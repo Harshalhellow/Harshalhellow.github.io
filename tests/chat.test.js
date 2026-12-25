@@ -96,6 +96,28 @@ test('a preview on another origin never offers or calls the hosted model', async
   assert.equal(requests.length, 0);
 });
 
+test('published figures, thesis and demo links stay current between Worker and Pages deployments', async () => {
+  const { ask, requests, history } = openChat();
+  await ask('What can I play?');
+  await ask('Can I read the Honours thesis?');
+  await ask('How do I RSVP on Good Hands?');
+  await ask('What did the final 2048 bot reach on the 32 unseen games of seed 42?');
+  await ask('What was the average score?');
+  assert.equal(requests.length, 0);
+  const [demos, paper, volunteer, results, followup] = history.children;
+  assert.equal(demos.children[3].href, 'battle.html');
+  assert.ok(paper.children.some(link => link.href === 'thesis.pdf'));
+  assert.equal(volunteer.children[3].href, 'volunteer.html');
+  const facts = data.projects.find(p => p.id === '2048').results;
+  for (const reply of [results, followup]) {
+    assert.equal(reply.children[1].textContent, facts);
+    assert.equal(reply.children[2].textContent, 'Portfolio facts');
+  }
+  await ask('How does the genetic algorithm work?');
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].at(-2).content, facts);
+});
+
 test('rate limits and outages display a labelled quick answer with working project links', async () => {
   for (const status of [429, 503]) {
     const { ask, requests, history } = openChat(data.links.Portfolio, status);

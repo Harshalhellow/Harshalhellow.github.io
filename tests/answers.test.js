@@ -34,6 +34,7 @@ test('the public demo describes Cloudflare, quick answers and the separate Pytho
 test('training and evaluation questions link to the 2048 example', () => {
   assert.equal(ask('Can I train the bot?').topic, '2048');
   assert.equal(ask('How does the bot work?', '2048').topic, '2048');
+  assert.match(ask('How does the 2048 bot score moves?').text, /seven weights/);
   const { seed, history } = require('../learn/example.json');
   const reply = ask('How often does it reach 2048?');
   assert.equal(reply.links['Train a 2048 bot'], '2048.html');
